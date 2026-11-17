@@ -4,6 +4,8 @@ import * as Speech from "expo-speech";
 import { normalize, personalize, type Challenge } from "../game/content";
 import { Action, Body, Card, Title, s } from "./ui";
 import { useGame } from "../game/store";
+import { useFeedback } from "./FeedbackProvider";
+import { Burst, FeedbackPanel, Reaction } from "./Playful";
 import { Character } from "./Character";
 export function Exercise({
   q,
@@ -27,6 +29,9 @@ export function Exercise({
   review?: boolean;
 }) {
   const { save } = useGame();
+  const { signal } = useFeedback();
+  const [attempt, setAttempt] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState("");
   const [phase, setPhase] = useState<"learn" | "try">(
     solved || review ? "try" : "learn",
   );
@@ -59,6 +64,10 @@ export function Exercise({
     if (submitted.current) return;
     const ok = normalize(value) === normalize(text(q.answer));
     submitted.current = ok;
+    setSelectedAnswer(value);
+    setAttempt((n) => n + 1);
+    void Speech.stop();
+    signal(ok ? "success" : "retry");
     onAnswer(ok, hint || transcript);
     setCorrect(ok);
     setFeedback(ok ? "¡Muy bien!" : "Let’s try again. Your progress is safe.");
@@ -66,137 +75,169 @@ export function Exercise({
   };
   return (
     <View style={{ gap: 18 }}>
-      <Card>
-        {phase === "learn" ? (
-          <>
-            <Title>Discover: {q.skill}</Title>
-            <Body>{text(q.spanish)}</Body>
-            {guided && <Body>{text(q.meaning)}</Body>}
-            {save.settings.audio && (
-              <Action label="Listen to the Spanish" secondary onPress={speak} />
-            )}
-            <Body>Say it out loud if you like. Speaking is optional.</Body>
-            <Action
-              label="Ready to try"
-              onPress={() => {
-                void Speech.stop();
-                setPhase("try");
-              }}
-            />
-          </>
-        ) : (
-          <>
-            <Title>{q.prompt}</Title>
-            {q.kind === "listen" && save.settings.audio && (
-              <Action label="Listen again" secondary onPress={speak} />
-            )}
-            {q.kind === "listen" && (
+      <Reaction
+        result={attempt ? (correct ? "success" : "retry") : null}
+        attempt={attempt}
+      >
+        <Card>
+          {phase === "learn" ? (
+            <>
+              <Title>Discover: {q.skill}</Title>
+              <Body>{text(q.spanish)}</Body>
+              {guided && <Body>{text(q.meaning)}</Body>}
+              {save.settings.audio && (
+                <Action
+                  label="Listen to the Spanish"
+                  secondary
+                  onPress={speak}
+                />
+              )}
+              <Body>Listen, then try it yourself!</Body>
               <Action
-                label={transcript ? "Words shown" : "Show words · use a clue"}
-                secondary
-                disabled={transcript || correct}
+                label="Ready to try"
                 onPress={() => {
-                  setTranscript(true);
+                  void Speech.stop();
+                  setPhase("try");
+                }}
+              />
+            </>
+          ) : (
+            <>
+              <Title>{q.prompt}</Title>
+              {q.kind === "listen" && save.settings.audio && (
+                <Action label="Listen again" secondary onPress={speak} />
+              )}
+              {q.kind === "listen" && (
+                <Action
+                  label={transcript ? "Words shown" : "Show words · use a clue"}
+                  secondary
+                  disabled={transcript || correct}
+                  onPress={() => {
+                    setTranscript(true);
+                    onHelp();
+                  }}
+                />
+              )}
+              {transcript && <Body>{text(q.spanish)}</Body>}
+              {q.kind === "cloze" ? (
+                <>
+                  <TextInput
+                    accessibilityLabel="Your Spanish answer"
+                    placeholder="Type your answer"
+                    autoCorrect={false}
+                    autoCapitalize="none"
+                    value={input}
+                    onChangeText={(v) => {
+                      setInput(v);
+                      setSelectedAnswer("");
+                    }}
+                    editable={!correct}
+                    style={[
+                      s.input,
+                      attempt > 0 && {
+                        borderWidth: 2,
+                        borderColor: correct ? "#21804b" : "#bc5637",
+                        backgroundColor: correct ? "#edf9ef" : "#fff1e9",
+                      },
+                    ]}
+                    onSubmitEditing={() => {
+                      if (input.trim()) submit(input);
+                    }}
+                  />
+                  <Action
+                    label="Check answer"
+                    disabled={!input.trim() || correct}
+                    onPress={() => submit(input)}
+                  />
+                </>
+              ) : q.kind === "sentence" ? (
+                <>
+                  <Body>
+                    {words.length
+                      ? words.map((i) => text(q.options[i])).join(" ")
+                      : "Tap each word in order."}
+                  </Body>
+                  <View style={s.wrap}>
+                    {q.options.map((o, i) => (
+                      <Action
+                        key={i}
+                        label={text(o)}
+                        secondary
+                        disabled={correct || words.includes(i)}
+                        onPress={() => setWords((w) => [...w, i])}
+                      />
+                    ))}
+                  </View>
+                  <Action
+                    label="Check sentence"
+                    disabled={correct || words.length !== q.options.length}
+                    onPress={() =>
+                      submit(words.map((i) => text(q.options[i])).join(" "))
+                    }
+                  />
+                  <Action
+                    label="Start sentence again"
+                    secondary
+                    disabled={correct}
+                    onPress={() => setWords([])}
+                  />
+                </>
+              ) : (
+                q.options.map((o) => (
+                  <Action
+                    key={o}
+                    label={text(o)}
+                    secondary
+                    tone={
+                      selectedAnswer === text(o)
+                        ? correct
+                          ? "success"
+                          : "retry"
+                        : "neutral"
+                    }
+                    disabled={correct}
+                    onPress={() => submit(text(o))}
+                  />
+                ))
+              )}
+              {!!feedback && (
+                <FeedbackPanel success={correct}>
+                  <Text style={s.body}>
+                    {correct
+                      ? "You helped your friend!"
+                      : "No rush. Listen again or try a clue."}
+                  </Text>
+                  {correct && <Burst key={attempt} seed={attempt} />}
+                </FeedbackPanel>
+              )}
+              {!!spelling && <Body>Spanish spelling: {spelling}</Body>}
+              {hint && <Body>{q.hint}</Body>}
+              <Action
+                label="Give me a clue"
+                secondary
+                disabled={correct || hint}
+                onPress={() => {
+                  setHint(true);
                   onHelp();
                 }}
               />
-            )}
-            {transcript && <Body>{text(q.spanish)}</Body>}
-            {q.kind === "cloze" ? (
-              <>
-                <TextInput
-                  accessibilityLabel="Your Spanish answer"
-                  placeholder="Type your answer"
-                  autoCorrect={false}
-                  autoCapitalize="none"
-                  value={input}
-                  onChangeText={setInput}
-                  editable={!correct}
-                  style={s.input}
-                  onSubmitEditing={() => {
-                    if (input.trim()) submit(input);
+              {correct && (
+                <Action
+                  label="Continue"
+                  onPress={() => {
+                    if (submitted.current) {
+                      submitted.current = false;
+                      void Speech.stop();
+                      onNext();
+                    }
                   }}
                 />
-                <Action
-                  label="Check answer"
-                  disabled={!input.trim() || correct}
-                  onPress={() => submit(input)}
-                />
-              </>
-            ) : q.kind === "sentence" ? (
-              <>
-                <Body>
-                  {words.length
-                    ? words.map((i) => text(q.options[i])).join(" ")
-                    : "Tap each word in order."}
-                </Body>
-                <View style={s.wrap}>
-                  {q.options.map((o, i) => (
-                    <Action
-                      key={i}
-                      label={text(o)}
-                      secondary
-                      disabled={correct || words.includes(i)}
-                      onPress={() => setWords((w) => [...w, i])}
-                    />
-                  ))}
-                </View>
-                <Action
-                  label="Check sentence"
-                  disabled={correct || words.length !== q.options.length}
-                  onPress={() =>
-                    submit(words.map((i) => text(q.options[i])).join(" "))
-                  }
-                />
-                <Action
-                  label="Start sentence again"
-                  secondary
-                  disabled={correct}
-                  onPress={() => setWords([])}
-                />
-              </>
-            ) : (
-              q.options.map((o) => (
-                <Action
-                  key={o}
-                  label={text(o)}
-                  disabled={correct}
-                  onPress={() => submit(text(o))}
-                />
-              ))
-            )}
-            {!!feedback && (
-              <Text accessibilityRole="alert" style={s.body}>
-                {feedback}
-              </Text>
-            )}
-            {!!spelling && <Body>Spanish spelling: {spelling}</Body>}
-            {hint && <Body>{q.hint}</Body>}
-            <Action
-              label="Give me a clue"
-              secondary
-              disabled={correct || hint}
-              onPress={() => {
-                setHint(true);
-                onHelp();
-              }}
-            />
-            {correct && (
-              <Action
-                label="Continue"
-                onPress={() => {
-                  if (submitted.current) {
-                    submitted.current = false;
-                    void Speech.stop();
-                    onNext();
-                  }
-                }}
-              />
-            )}
-          </>
-        )}
-        {!!audioError && <Body>{audioError}</Body>}
-      </Card>
+              )}
+            </>
+          )}
+          {!!audioError && <Body>{audioError}</Body>}
+        </Card>
+      </Reaction>
       {phase === "try" && (
         <Character
           key={`${q.id}-${feedback}`}

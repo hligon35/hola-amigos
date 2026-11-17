@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { router, useLocalSearchParams } from "expo-router";
 import { Action, Body, Card, Screen, Title } from "../components/ui";
+import { Burst, Progress } from "../components/Playful";
 import { Exercise } from "../components/Exercise";
 import { useGame } from "../game/store";
 import { dueQuestions, reviewAnswer, skillKey } from "../game/model";
@@ -75,6 +76,7 @@ export default function Practice() {
     return (
       <Screen>
         <Title>Memory trail complete!</Title>
+        <Burst />
         <Body>
           Great practice. Your next reviews are scheduled on this device.
         </Body>
@@ -91,6 +93,7 @@ export default function Practice() {
       <Title>
         Memory trail · {index + 1} / {queue.length}
       </Title>
+      <Progress value={index} total={queue.length} label="Memory trail" />
       <Exercise
         review
         key={index}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Platform } from "react-native";
+import { Platform, View } from "react-native";
 import { useGame } from "../game/store";
 import {
   localDialogue,
@@ -7,6 +7,7 @@ import {
   type Character as CharacterName,
   type GameEvent,
 } from "../game/dialogue";
+import { Mascot, Enter } from "./Playful";
 import { Action, Body, Card } from "./ui";
 import * as Speech from "expo-speech";
 export function Character({
@@ -30,7 +31,7 @@ export function Character({
     let timer: ReturnType<typeof setTimeout> | undefined;
     const controller = new AbortController();
     const started = Date.now();
-    const fallback = localDialogue(event,undefined,character);
+    const fallback = localDialogue(event, undefined, character);
     const deadline = setTimeout(() => controller.abort(), 2200);
     const run = async () => {
       let result = fallback;
@@ -87,15 +88,32 @@ export function Character({
     responseKey,
   ]);
   return (
-    <Card>
-      <Body>
-        {character === "axolotl"
-          ? "Your axolotl companion"
-          : character === "keeper"
-            ? "The market keeper"
-            : `Your ${character} friend`}
-      </Body>
-      <Body>{line || "Thinking…"}</Body>
+    <Card color="#eee7fa">
+      <View style={{ flexDirection: "row", gap: 16, alignItems: "center" }}>
+        <Mascot
+          small
+          kind={character}
+          mood={
+            !line
+              ? "thinking"
+              : event === "correct" || event === "rescue"
+                ? "celebrate"
+                : "happy"
+          }
+        />
+        <View style={{ flex: 1, gap: 8 }}>
+          <Body>
+            {character === "axolotl"
+              ? "Your axolotl companion"
+              : character === "keeper"
+                ? "The market keeper"
+                : `Your ${character} friend`}
+          </Body>
+          <Enter key={line || "thinking"}>
+            <Body>{line || "Thinking…"}</Body>
+          </Enter>
+        </View>
+      </View>
       {save.settings.audio && !!line && (
         <Action
           label="Hear your friend"

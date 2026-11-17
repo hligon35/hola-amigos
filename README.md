@@ -54,3 +54,9 @@ npx expo export --platform ios --output-dir dist-ios
 - `tests/`: curriculum consistency, migration, progression, rewards, review, and Worker guardrails
 
 Progress is stored only on the current device/browser and is not encrypted. Back up before moving devices or clearing storage. There are no ads, purchases, public chat, public leaderboards, or cloud profile services. The family view is shared and not PIN-protected. Native signing, real-device checks, live AI verification, and artwork remain release work.
+
+## Playful UI milestone
+
+Answer choices and typed answers use green success/coral retry feedback with symbols and encouraging text. Lessons bounce/wobble, progress bars fill, rewards fly toward the shell balance, and new badges appear in a nonblocking celebration. The journey is a six-island trail with a focused mission panel. The sanctuary has selectable pets, equipment slots, a compact wardrobe, and a collapsible shop. Character placeholders bob and speech bubbles enter gently. Sound effects, spoken audio, and gentle haptics have separate settings; app/device reduced motion disables decorative movement. Three original synthesized chimes are bundled locally.
+
+The full production artwork brief is [ARTWORK.md](docs/ARTWORK.md), with every proposed delivery filename in [ARTWORK-ASSETS.csv](docs/ARTWORK-ASSETS.csv). Artwork has not been created or wired into runtime image slots yet. Native sound, haptics, animations, and visual layouts still require an actual iPhone/iPad play-through; automated exports do not establish that verification.

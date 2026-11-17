@@ -38,6 +38,8 @@ export type Save = {
   players: Player[];
   settings: {
     audio: boolean;
+    sfx: boolean;
+    haptics: boolean;
     reducedMotion: boolean;
     ai: boolean;
     dailyGoal: number;
@@ -48,7 +50,14 @@ export const companions = ["Coral axolotl", "Moon axolotl", "Sunny axolotl"];
 export const emptySave = (): Save => ({
   version: 2,
   players: [],
-  settings: { audio: true, reducedMotion: false, ai: false, dailyGoal: 5 },
+  settings: {
+    sfx: true,
+    haptics: false,
+    audio: true,
+    reducedMotion: false,
+    ai: false,
+    dailyGoal: 5,
+  },
   siblingClaimed: false,
 });
 export const dayKey = (now = Date.now()) => {
@@ -300,6 +309,10 @@ export function decode(raw: string): Save {
     v.siblingClaimed = false;
     v.version = 2;
   }
+  if (v.settings && typeof v.settings === "object") {
+    if (v.settings.sfx === undefined) v.settings.sfx = true;
+    if (v.settings.haptics === undefined) v.settings.haptics = false;
+  }
   const fail = () => {
     throw new Error("Invalid save");
   };
@@ -311,6 +324,8 @@ export function decode(raw: string): Save {
   if (
     !obj(v.settings) ||
     typeof v.settings.audio !== "boolean" ||
+    typeof v.settings.sfx !== "boolean" ||
+    typeof v.settings.haptics !== "boolean" ||
     typeof v.settings.reducedMotion !== "boolean" ||
     typeof v.settings.ai !== "boolean" ||
     ![3, 5, 8].includes(v.settings.dailyGoal) ||

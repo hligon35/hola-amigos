@@ -54,3 +54,7 @@ Profiles, local persistence, adjustable English support, companion choice, five 
 ## Pre-artwork implementation milestone
 
 Six chapters and 35 challenges now use a shared exercise engine. Sequential unlocks, saved solved state, migration, recall scheduling, practice matching/listening, daily goals, sibling quest rewards, badges, shop/equipment, pet care, and validated backup/restore are implemented. Distinct character voices support timed local dialogue and an optional Workers AI director. The Worker serves the exported app, includes production/custom-domain and preview configs, and supports offline assets. AI activation and live Cloudflare deployment require account access. Free-form chat, automated pronunciation scoring, cloud sync, native distribution, and custom artwork are not claimed as implemented.
+
+## UI feedback milestone
+
+Implemented green/coral feedback states with symbols, answer bounce/wobble, procedural sparkles, animated lesson/review progress, shell/badge announcements, reward reveals, a winding colored island trail, interactive sanctuary pet selection and equipment slots, compact pet wardrobe/shop, character bobbing, speech-bubble/page entrances, optional game chimes and haptics, and reduced-motion handling. Custom artwork remains deferred; docs/ARTWORK.md and docs/ARTWORK-ASSETS.csv define the full delivery set.

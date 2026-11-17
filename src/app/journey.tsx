@@ -7,10 +7,9 @@ import {
   companions,
   dayKey,
   dueQuestions,
-  runFor,
-  unlocked,
 } from "../game/model";
-import { missions } from "../game/content";
+import { JourneyMap } from "../components/JourneyMap";
+import { Wallet, Progress } from "../components/Playful";
 import { Character } from "../components/Character";
 export default function Journey() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -34,16 +33,18 @@ export default function Journey() {
   return (
     <Screen>
       <Title>{p.name}’s adventure</Title>
+      <Wallet coins={p.coins} />
       <Body>
-        {p.companion} · {p.coins} shells · {p.pets.length} friends rescued
+        {p.companion} · {p.pets.length} friends rescued
       </Body>
       <Character event="welcome" />
       <Card>
         <Title>Your daily adventure</Title>
-        <Body>
-          {today} / {save.settings.dailyGoal} different challenges practiced
-          today. Missing a day never takes anything away.
-        </Body>
+        <Progress
+          value={today}
+          total={save.settings.dailyGoal}
+          label="Today’s quest"
+        />
         <Action
           label={
             p.dailyClaims.includes(dayKey())
@@ -72,42 +73,12 @@ export default function Journey() {
           onPress={() => router.push({ pathname: "/practice", params: { id } })}
         />
       </Card>
-      {missions.map((m, i) => {
-        const r = runFor(p, m.id);
-        const open = unlocked(p, m.id);
-        return (
-          <Card key={m.id}>
-            <Body>
-              {i + 1} · {m.place} ·{" "}
-              {r.completed ? "Rescued" : open ? "Unlocked" : "Locked"}
-            </Body>
-            <Title>{m.title}</Title>
-            <Body>{m.story}</Body>
-            <Body>
-              {m.challenges.length} challenges · {m.reward} shells on first
-              completion
-            </Body>
-            <Action
-              label={
-                !open
-                  ? "Finish the previous chapter"
-                  : r.completed
-                    ? "Visit again"
-                    : r.step
-                      ? "Continue mission"
-                      : "Explore mission"
-              }
-              disabled={!open}
-              onPress={() =>
-                router.push({
-                  pathname: "/mission",
-                  params: { id, mission: m.id },
-                })
-              }
-            />
-          </Card>
-        );
-      })}
+      <JourneyMap
+        player={p}
+        onOpen={(mission) =>
+          router.push({ pathname: "/mission", params: { id, mission } })
+        }
+      />
       <Action
         label="Practice playground"
         secondary

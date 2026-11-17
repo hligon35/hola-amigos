@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { useLocalSearchParams, router } from "expo-router";
 import { Action, Body, Card, Screen, Title } from "../components/ui";
+import { Burst, Progress, FeedbackPanel } from "../components/Playful";
+import { useFeedback } from "../components/FeedbackProvider";
 import { Exercise } from "../components/Exercise";
 import { useGame } from "../game/store";
 import { missions, type Challenge } from "../game/content";
@@ -18,6 +20,9 @@ export default function Games() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { player, update, ready } = useGame();
   const p = player(id);
+  const { signal } = useFeedback();
+  const [lastChoice, setLastChoice] = useState("");
+  const [result, setResult] = useState<boolean | null>(null);
   const [mode, setMode] = useState<"menu" | "match" | "listen">("menu");
   const [pairs, setPairs] = useState<Pair[]>([]);
   const [right, setRight] = useState<Pair[]>([]);
@@ -126,6 +131,7 @@ export default function Games() {
     return (
       <Screen>
         <Title>¡Buen trabajo!</Title>
+        <Burst />
         <Body>
           You practiced {pairs.length} phrases. Your memory trail has been
           updated.
@@ -154,6 +160,7 @@ export default function Games() {
         <Title>
           Listening hunt · {index + 1} / {pairs.length}
         </Title>
+        <Progress value={index} total={pairs.length} label="Listening hunt" />
         <Exercise
           review
           key={index}
@@ -180,9 +187,11 @@ export default function Games() {
   return (
     <Screen>
       <Title>Match the friends</Title>
-      <Body>
-        {matched.length} / {pairs.length} pairs found
-      </Body>
+      <Progress
+        value={matched.length}
+        total={pairs.length}
+        label="Pairs found"
+      />
       <Card>
         <Title>1 · Choose Spanish</Title>
         {pairs.map((pair) => (
@@ -191,7 +200,17 @@ export default function Games() {
             label={`${selected === pair.key ? "Selected: " : ""}${pair.q.spanish.replaceAll("{name}", p.name)}`}
             disabled={matched.includes(pair.key)}
             secondary
-            onPress={() => setSelected(pair.key)}
+            tone={
+              matched.includes(pair.key)
+                ? "success"
+                : selected === pair.key
+                  ? "selected"
+                  : "neutral"
+            }
+            onPress={() => {
+              setSelected(pair.key);
+              setLastChoice("");
+            }}
           />
         ))}
       </Card>
@@ -201,10 +220,21 @@ export default function Games() {
           <Action
             key={pair.key}
             label={pair.q.meaning.replaceAll("{name}", p.name)}
+            tone={
+              matched.includes(pair.key)
+                ? "success"
+                : lastChoice === pair.key && result === false
+                  ? "retry"
+                  : "neutral"
+            }
+            secondary
             disabled={!selected || matched.includes(pair.key)}
             onPress={() => {
               if (solved.current.has(selected)) return;
               const ok = pair.key === selected;
+              setLastChoice(pair.key);
+              setResult(ok);
+              signal(ok ? "success" : "retry");
               record(selected, ok);
               if (ok) {
                 solved.current.add(selected);
@@ -219,7 +249,12 @@ export default function Games() {
           />
         ))}
       </Card>
-      {!!feedback && <Body>{feedback}</Body>}
+      {!!feedback && (
+        <FeedbackPanel success={!!result}>
+          <Body>{feedback}</Body>
+          {result && <Burst seed={matched.length} />}
+        </FeedbackPanel>
+      )}
       <Action label="Leave game" secondary onPress={() => setMode("menu")} />
     </Screen>
   );

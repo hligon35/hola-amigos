@@ -12,6 +12,7 @@ import {
 } from "../game/model";
 import { getMission } from "../game/content";
 import { Exercise } from "../components/Exercise";
+import { Burst, Mascot, Progress, Wallet } from "../components/Playful";
 import { Character } from "../components/Character";
 export default function Mission() {
   const { id, mission = "dock" } = useLocalSearchParams<{
@@ -22,6 +23,7 @@ export default function Mission() {
   const p = player(id);
   const m = getMission(mission);
   const [finished, setFinished] = useState(false);
+  const [earned, setEarned] = useState(0);
   if (!ready)
     return (
       <Screen>
@@ -46,6 +48,14 @@ export default function Mission() {
     return (
       <Screen>
         <Title>A new friend is home!</Title>
+        <Mascot mood="celebrate" />
+        <Burst />
+        <Wallet coins={p.coins} />
+        <Body>
+          {earned
+            ? `+${earned} shells earned!`
+            : "A lovely adventure together!"}
+        </Body>
         <Character
           event="rescue"
           mission={mission}
@@ -85,9 +95,11 @@ export default function Mission() {
         {m.place} · {p.companion}
       </Body>
       <Title>{m.title}</Title>
-      <Body>
-        Challenge {r.step + 1} of {m.challenges.length}
-      </Body>
+      <Progress
+        value={r.step + Number(r.solved)}
+        total={m.challenges.length}
+        label="Rescue progress"
+      />
       <Exercise
         key={`${mission}-${r.step}`}
         q={q}
@@ -100,7 +112,10 @@ export default function Mission() {
         onNext={() => {
           const last = r.step === m.challenges.length - 1;
           change((x) => advance(x, mission));
-          if (last) setFinished(true);
+          if (last) {
+            setEarned(r.completed ? 0 : m.reward);
+            setFinished(true);
+          }
         }}
       />
       <Action

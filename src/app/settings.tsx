@@ -22,7 +22,27 @@ export default function Settings() {
       <Card>
         <Title>Learning preferences</Title>
         <Action
-          label={`Audio: ${save.settings.audio ? "on" : "off"}`}
+          label={`Game sounds: ${save.settings.sfx ? "on" : "off"}`}
+          secondary
+          onPress={() =>
+            update((v) => ({
+              ...v,
+              settings: { ...v.settings, sfx: !v.settings.sfx },
+            }))
+          }
+        />
+        <Action
+          label={`Gentle haptics: ${save.settings.haptics ? "on" : "off"}`}
+          secondary
+          onPress={() =>
+            update((v) => ({
+              ...v,
+              settings: { ...v.settings, haptics: !v.settings.haptics },
+            }))
+          }
+        />
+        <Action
+          label={`Spoken audio: ${save.settings.audio ? "on" : "off"}`}
           secondary
           onPress={() =>
             update((v) => ({
@@ -32,7 +52,7 @@ export default function Settings() {
           }
         />
         <Action
-          label={`Short response delays: ${save.settings.reducedMotion ? "on" : "off"}`}
+          label={`Reduce motion: ${save.settings.reducedMotion ? "on" : "off"}`}
           secondary
           onPress={() =>
             update((v) => ({

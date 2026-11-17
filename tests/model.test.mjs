@@ -184,3 +184,31 @@ test("content ids, sentence solutions, and answer choices are internally consist
     }
   }
 });
+
+test("older v2 saves gain independent sound/haptic defaults and reject invalid flags", () => {
+  const save = emptySave();
+  delete save.settings.sfx;
+  delete save.settings.haptics;
+  const restored = decode(JSON.stringify(save));
+  assert.equal(restored.settings.sfx, true);
+  assert.equal(restored.settings.haptics, false);
+  assert.throws(() =>
+    decode(
+      JSON.stringify({
+        ...restored,
+        settings: { ...restored.settings, sfx: "yes" },
+      }),
+    ),
+  );
+  const muted = {
+    ...restored,
+    settings: {
+      ...restored.settings,
+      sfx: false,
+      audio: true,
+      haptics: true,
+      reducedMotion: true,
+    },
+  };
+  assert.deepEqual(decode(JSON.stringify(muted)).settings, muted.settings);
+});
