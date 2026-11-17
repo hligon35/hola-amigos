@@ -1,0 +1,9 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { Action, Body, Card, Screen, Title } from '../components/ui';
+import { useGame } from '../game/store';
+import { companions } from '../game/model';
+export default function Journey() {
+ const { id } = useLocalSearchParams<{ id: string }>(); const { player, update } = useGame(); const p = player(id);
+ if (!p) return <Screen><Body>Choose an explorer first.</Body><Action label="Choose explorer" onPress={() => router.replace('/')} /></Screen>;
+ return <Screen><Title>Welcome to Critter Cove, {p.name}!</Title><Body>Your companion: {p.companion}</Body><Card><Title>1 · A friend at the dock</Title><Body>A shy puppy needs a friend and his missing red ball. Learn greetings, introduce yourself, and bring him home.</Body><Body>{p.completed ? 'Completed · 30 shells earned' : `Challenge ${p.step + 1} of 5 · 30-shell reward`}</Body><Action label={p.completed ? 'Replay adventure' : p.step ? 'Continue rescue' : 'Start rescue'} onPress={() => router.push({ pathname: '/mission', params: { id } })} /></Card><Card><Title>2 · Kitten café</Title><Body>Coming later: numbers, food, and a hungry kitten.</Body></Card><Action label="Visit sanctuary" onPress={() => router.push({ pathname: '/sanctuary', params: { id } })} /><Card><Title>Make it yours</Title>{companions.map(c => <Action key={c} label={`${p.companion === c ? 'Selected: ' : ''}${c}`} secondary onPress={() => update(v => ({ ...v, players: v.players.map(x => x.id === id ? { ...x, companion: c } : x) }))} />)}<Action label={p.guided ? 'English help: on · tap to turn off' : 'English help: off · tap to turn on'} secondary onPress={() => update(v => ({ ...v, players: v.players.map(x => x.id === id ? { ...x, guided: !x.guided } : x) }))} /></Card><Action label="Switch explorer" secondary onPress={() => router.replace('/')} /></Screen>;
+}

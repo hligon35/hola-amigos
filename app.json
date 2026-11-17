@@ -7,6 +7,10 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
-    }
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "scheme": "hola-amigos"
   }
 }

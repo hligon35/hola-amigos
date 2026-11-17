@@ -46,3 +46,7 @@ Family: parent progress view and cooperative sibling quests with individual goal
 - No public chat, ads, purchases, or public leaderboards in the personal version.
 - Do not claim pronunciation assessment until a real, tested service is integrated.
 - Artwork is replaceable without rewriting learning or progression logic.
+
+## Implementation update
+
+Profiles, local persistence, adjustable English support, companion choice, five dock challenges, device Spanish speech, saved mission position, rescue completion, one-time reward, pet naming, bed selection, and family attempt counts are implemented. Challenges are data-driven. Sanctuary currently uses text and simple controls. Automatic spaced review, full map scenes, food activities, sibling quests, and artwork remain future work.

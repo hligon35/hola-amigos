@@ -1,0 +1,29 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { decode, type Player, type Save } from './model';
+const KEY = 'hola-amigos.save.v1';
+type Store = { save: Save; ready: boolean; error: string; retry: () => void; update: (fn: (save: Save) => Save) => void; player: (id: string) => Player | undefined };
+const Context = createContext<Store | null>(null);
+export function GameProvider({ children }: { children: ReactNode }) {
+  const [save, setSave] = useState<Save>({ version: 1, players: [] });
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState('');
+  const [revision, setRevision] = useState(0);
+  const hydrated = useRef(false);
+  const queue = useRef(Promise.resolve());
+  useEffect(() => {
+    if (hydrated.current) return;
+    let live = true;
+    AsyncStorage.getItem(KEY).then(raw => {
+      const data = raw ? decode(raw) : { version: 1 as const, players: [] };
+      if (live) { setSave(data); hydrated.current = true; setReady(true); setError(''); }
+    }).catch(() => { if (live) setError('Your saved adventure could not be loaded. Retry to protect existing progress.'); });
+    return () => { live = false; };
+  }, [revision]);
+  useEffect(() => {
+    if (!ready || !hydrated.current) return;
+    queue.current = queue.current.then(() => AsyncStorage.setItem(KEY, JSON.stringify(save))).then(() => setError('')).catch(() => setError('Progress is on this screen but could not be saved. Tap Retry save before closing.'));
+  }, [save, ready, revision]);
+  return <Context.Provider value={{ save, ready, error, retry: () => setRevision(x => x + 1), update: fn => setSave(fn), player: id => save.players.find(p => p.id === id) }}>{children}</Context.Provider>;
+}
+export function useGame() { const context = useContext(Context); if (!context) throw new Error('Missing GameProvider'); return context; }
