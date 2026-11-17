@@ -30,7 +30,7 @@ test("all chapters unlock sequentially; rewards and pets are idempotent", () => 
   assert.equal(answer(p, true, "cafe"), p);
   assert.equal(advance(p), p);
   let expected = 0;
-  for (const m of missions) {
+  for (const m of missions.filter((m) => m.difficulty === "beginner")) {
     assert.equal(unlocked(p, m.id), true);
     p = finish(p, m.id);
     expected += m.reward + m.challenges.length * 5;
@@ -38,11 +38,14 @@ test("all chapters unlock sequentially; rewards and pets are idempotent", () => 
     p = finish(p, m.id);
     assert.equal(p.coins, expected);
   }
-  assert.equal(p.pets.length, missions.length);
+  assert.equal(
+    p.pets.length,
+    missions.filter((m) => m.difficulty === "beginner").length,
+  );
   assert.equal(
     decode(JSON.stringify({ ...emptySave(), players: [p] })).players[0].pets
       .length,
-    6,
+    missions.filter((m) => m.difficulty === "beginner").length,
   );
 });
 test("wrong answers and hints keep progress isolated and prevent mastery inflation", () => {

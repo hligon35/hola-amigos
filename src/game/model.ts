@@ -288,6 +288,16 @@ export function advance(p: Player, mission = "dock"): Player {
   const m = getMission(mission);
   const r = runFor(p, mission);
   if (!m || !r.solved || !unlocked(p, mission)) return p;
+  // Finale objectives must be recalled cleanly. Help is always available, but
+  // assisted success repeats this step instead of bypassing the checkpoint.
+  if (m.challenges[r.step].finale && (r.helped || r.misses > 0))
+    return {
+      ...p,
+      runs: {
+        ...p.runs,
+        [mission]: { ...r, solved: false, helped: false, misses: 0 },
+      },
+    };
   if (r.step < m.challenges.length - 1)
     return {
       ...p,
@@ -387,7 +397,11 @@ export function badges(p: Player) {
   return [
     count >= 1 ? "First rescue" : "",
     count >= 3 ? "Cove explorer" : "",
-    count === missions.length ? "Festival friend" : "",
+    ["dock", "cafe", "lagoon", "market", "park", "festival"].every(
+      (id) => p.runs[id]?.completed,
+    )
+      ? "Festival friend"
+      : "",
     Object.values(p.skills).some((x) => x.level >= 3) ? "Memory star" : "",
     difficultyProgress(p, "advanced").complete ? "World Voyager mastery" : "",
     p.inventory.length >= 3 ? "Sanctuary stylist" : "",
@@ -621,4 +635,29 @@ export function decode(raw: string): Save {
     }
   }
   return v as Save;
+}
+
+export function skillGroups(p: Player, difficulty: DifficultyId) {
+  const groups = new Map<
+    string,
+    { total: number; mastered: number; learned: number }
+  >();
+  for (const m of missions.filter((m) => m.difficulty === difficulty))
+    for (const q of m.challenges) {
+      const group = groups.get(q.skill) ?? {
+        total: 0,
+        mastered: 0,
+        learned: 0,
+      };
+      const progress = p.skills[skillKey(m.id, q.id)];
+      group.total++;
+      group.mastered += Number(isMastered(progress));
+      group.learned += Number((progress?.correct ?? 0) > 0);
+      groups.set(q.skill, group);
+    }
+  return [...groups].map(([name, group]) => ({
+    name,
+    ...group,
+    masteredGroup: group.mastered >= Math.ceil(group.total * 0.8),
+  }));
 }

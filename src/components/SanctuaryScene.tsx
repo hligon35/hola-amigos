@@ -2,13 +2,15 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
 import { Mascot } from "./Playful";
 import type { Player } from "../game/model";
-import { items } from "../game/content";
-export const petKind = (mission: string): "puppy" | "kitten" | "axolotl" =>
-  mission === "cafe" || mission === "park"
+import { getMission, items } from "../game/content";
+export const petKind = (mission: string): "puppy" | "kitten" | "axolotl" => {
+  const pet = getMission(mission)?.pet.toLowerCase() ?? "puppy";
+  return pet.includes("kitten")
     ? "kitten"
-    : mission === "lagoon" || mission === "festival"
+    : pet.includes("axolotl")
       ? "axolotl"
       : "puppy";
+};
 export function SanctuaryScene({
   player,
   selected,

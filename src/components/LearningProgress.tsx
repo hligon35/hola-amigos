@@ -7,6 +7,7 @@ import {
   difficultyProgress,
   masteryLabel,
   skillKey,
+  skillGroups,
   type Player,
 } from "../game/model";
 import { Action, Body, Card, Title, s } from "./ui";
@@ -30,8 +31,8 @@ export function LearningProgress({
         Spending in the shop never reduces this total.
       </Body>
       {levels
-        .filter((d) => levelsOpen || d.available)
-        .map((d, i) => (
+        .filter((d) => levelsOpen || d.unlocked)
+        .map((d) => (
           <View key={d.id} style={{ gap: 10, paddingVertical: 10 }}>
             <View
               style={{ flexDirection: "row", gap: 10, alignItems: "center" }}
@@ -50,7 +51,7 @@ export function LearningProgress({
                 ? "Completed!"
                 : d.unlocked
                   ? "Unlocked"
-                  : `Complete ${levels[i - 1]?.label} to unlock`}
+                  : `Complete ${difficulties[difficulties.findIndex((item) => item.id === d.id) - 1]?.label} to unlock`}
               {!d.available ? " · New lessons coming in a later phase" : ""}
             </Body>
             <Progress
@@ -67,7 +68,9 @@ export function LearningProgress({
                 </Body>
                 <Body>
                   {d.complete
-                    ? "Your next destination is unlocked."
+                    ? d.id === "advanced"
+                      ? "World Voyager mastery badge earned."
+                      : "Your next destination is unlocked."
                     : `Still needed: ${d.chapters - d.completed} chapters, ${Math.max(0, d.target - d.shells)} learning shells, ${Math.max(0, d.requiredMastered - d.mastered)} mastered phrases.`}
                 </Body>
               </>
@@ -109,21 +112,40 @@ export function LearningProgress({
             onPress={() => setExpanded((v) => !v)}
           />
           {expanded &&
-            missions.map((m) => (
-              <View key={m.id} style={{ gap: 8 }}>
-                <Text style={[s.body, { fontWeight: "800" }]}>{m.title}</Text>
-                {m.challenges.map((q) => {
-                  const progress = player.skills[skillKey(m.id, q.id)];
-                  return (
-                    <Body key={q.id}>
-                      {q.spanish.replaceAll("{name}", player.name)} ·{" "}
-                      {masteryLabel(progress)} ·{" "}
-                      {progress?.recallDays.length ?? 0}/3 review days
+            levels
+              .filter((d) => d.unlocked)
+              .map((d) => (
+                <View key={d.id} style={{ gap: 8 }}>
+                  <Text style={[s.body, { fontWeight: "800" }]}>
+                    {d.label} skill groups
+                  </Text>
+                  {skillGroups(player, d.id).map((group) => (
+                    <Body key={group.name}>
+                      {group.name}: {group.mastered}/{group.total} objectives
+                      mastered ·{" "}
+                      {group.masteredGroup ? "Group mastered" : "In progress"}
                     </Body>
-                  );
-                })}
-              </View>
-            ))}
+                  ))}
+                </View>
+              ))}
+          {expanded &&
+            missions
+              .filter((m) => player.unlockedDifficulties.includes(m.difficulty))
+              .map((m) => (
+                <View key={m.id} style={{ gap: 8 }}>
+                  <Text style={[s.body, { fontWeight: "800" }]}>{m.title}</Text>
+                  {m.challenges.map((q) => {
+                    const progress = player.skills[skillKey(m.id, q.id)];
+                    return (
+                      <Body key={q.id}>
+                        {q.spanish.replaceAll("{name}", player.name)} ·{" "}
+                        {masteryLabel(progress)} ·{" "}
+                        {progress?.recallDays.length ?? 0}/3 review days
+                      </Body>
+                    );
+                  })}
+                </View>
+              ))}
         </>
       )}
     </Card>

@@ -11,6 +11,7 @@ import {
   type Evidence,
 } from "../game/model";
 import { reviewChallenge } from "../game/review";
+import { adaptiveReview } from "../game/adaptive";
 import { missions } from "../game/content";
 export default function Practice() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -46,11 +47,11 @@ export default function Practice() {
       <Screen>
         <Title>Memory trail</Title>
         <Body>
-          Practice focuses on your weakest due phrases first. Review familiar words with fewer clues. Words return sooner when you
-          need help, and later as your memory grows. Scheduled reviews on new
-          days earn learning shells, up to five rewards per phrase. Free
-          practice is always available; early repeats do not earn shells or
-          mastery credit.
+          Practice focuses on your weakest due phrases first. Review familiar
+          words with fewer clues. Words return sooner when you need help, and
+          later as your memory grows. Scheduled reviews on new days earn
+          learning shells, up to five rewards per phrase. Free practice is
+          always available; early repeats do not earn shells or mastery credit.
         </Body>
         <Card>
           <Body>
@@ -61,26 +62,7 @@ export default function Practice() {
             label={due.length ? "Start due review" : "Practice learned words"}
             disabled={!due.length && !learned.length}
             onPress={() => {
-              setQueue(
-                [...(due.length ? due : learned)]
-                  .sort((a, b) => {
-                    const left = p.skills[skillKey(a.mission, a.q.id)];
-                    const right = p.skills[skillKey(b.mission, b.q.id)];
-                    return left.level - right.level ||
-                      left.correct / Math.max(1, left.attempts) - right.correct / Math.max(1, right.attempts) ||
-                      left.due - right.due;
-                  })
-                  .slice(0, 8)
-                  .map((x) => ({
-                    mission: x.mission,
-                    id: x.q.id,
-                    evidence: p.skills[
-                      skillKey(x.mission, x.q.id)
-                    ]?.forms.includes("recall")
-                      ? ("recognition" as const)
-                      : ("recall" as const),
-                  })),
-              );
+              setQueue(adaptiveReview(p));
               setStarted(true);
             }}
           />
@@ -125,7 +107,7 @@ export default function Practice() {
       <Exercise
         review
         key={index}
-        q={reviewChallenge(q, entry.evidence)}
+        q={reviewChallenge(q, entry.evidence, true)}
         name={p.name}
         guided={false}
         mission={entry.mission}

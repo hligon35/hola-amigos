@@ -1,8 +1,7 @@
 # Gameplay and implementation roadmap
 
 The current expansion is organized into four phases in
-[LEARNING-PHASES.md](LEARNING-PHASES.md). Phase 1 implements difficulty definitions,
-learning-shell progression and mastery visibility. The milestones below retain
+[LEARNING-PHASES.md](LEARNING-PHASES.md). Phases 1 and 2 implement difficulty progression, learning-shell rewards, mastery visibility, expanded curriculum, adaptive review and chapter finales. The milestones below retain
 the original project's history; the four-phase plan describes the next work.
 
 ## Product direction

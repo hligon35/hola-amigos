@@ -1,21 +1,23 @@
 # ¡Hola, Amigos!
 
-A modular beginner Spanish pet-rescue adventure for iPhone, iPad, and the web. Built with Expo 58, React Native, Expo Router, TypeScript, and a Cloudflare Worker.
+A modular three-difficulty Spanish pet-rescue learning adventure for iPhone, iPad, and the web. Built with Expo 58, React Native, Expo Router, TypeScript, and a Cloudflare Worker.
 
 ## Implemented
 
 - Separate explorers, companion choices, adjustable English support, persistent local progress, migration from the first save format, and validated backup/restore.
-- Six sequential chapters: dock rescue, kitten café, axolotl lagoon, market, playground trail, and friendship festival.
-- 35 data-driven challenges using listening, choices, sentence building, word matching, and fill-in answers. Accent-tolerant input shows canonical spelling after success.
+- Twenty chapters across Cove Explorer, Island Adventurer and World Voyager, with chapter finales and gated progression.
+- 189 data-driven learning objectives using listening, choices, sentence building, matching and written recall. Accent-tolerant input shows canonical spelling after success.
 - Memory review scheduling, hint-aware mastery, practice matching and listening mini-games, and daily goals without streak penalties.
-- Three themed difficulty definitions with 300/750/1,500 learning-shell targets, chapter and 80% mastery gates, bounded learning rewards, and a separate permanent progression total. The six existing chapters are beginner content; intermediate/advanced lessons are planned.
+- Three themed difficulty definitions with 300/750/1,500 learning-shell targets, chapter and 80% mastery gates, bounded learning rewards, and a separate permanent progression total. All three difficulties have curriculum: 51 beginner, 66 intermediate and 72 advanced objectives.
 - Journey/family learning progress, expandable phrase mastery, recognition/written-recall review variants, and save v3 migration preserving earlier adventures. See [the four-phase gameplay plan](docs/LEARNING-PHASES.md) for exact rules and remaining phases.
-- Six collectible pets, names, care activities, shell rewards, a shop, beds, outfits, decorations, badges, and a cooperative sibling quest.
+- Collectible chapter pets, names, care activities, shell rewards, a shop, beds, outfits, decorations, badges, and a cooperative sibling quest.
 - Family progress, audio settings, short-delay preference, and optional event-only AI consent.
 - Character-specific local dialogue and prepared Workers AI response/timing selection with local fallbacks.
 - Installable Safari web app shell and offline asset caching. Worker configuration targets `hola.alphazonelabs.com`.
 
 Artwork remains placeholders. External API activation is deferred: Workers AI is wired in code but disabled by default. The production hostname is configured, not yet deployed from this workspace because Cloudflare authentication is unavailable. See [deployment instructions](docs/DEPLOYMENT.md).
+
+Phase 2 adds grammar discovery cards, contextual recall, weaker-skill practice, alternating review formats, skill-group summaries, and independent chapter finales. See [the gameplay expansion plan](docs/LEARNING-PHASES.md) for curriculum scope and exact rules.
 
 ## Run
 

@@ -1,110 +1,103 @@
 # Four-phase gameplay expansion
 
-## Phase 1 — Progression and mastery (implemented)
+## Phases 1 and 2 — Progression, curriculum and adaptive learning (implemented)
 
-The existing six chapters and 35 learning objectives belong to Cove Explorer.
-Difficulty names are game milestones, not certified language-proficiency ratings.
+Difficulty labels describe game content, not certified language proficiency.
 
-| Difficulty | Theme | Learning shells earned within that difficulty | Completion |
-| --- | --- | --- | --- |
-| Beginner | Cove Explorer | 300 | Unlock Island Adventurer |
-| Intermediate | Island Adventurer | 750 | Unlock World Voyager |
-| Advanced | World Voyager | 1,500 | Earn World Voyager mastery badge |
+| Difficulty | Theme | Chapters | Objectives | Required mastered | Learning-shell target |
+| --- | --- | --- | --- | --- | --- |
+| Beginner | Cove Explorer | 8 | 51 | 41 | 300 |
+| Intermediate | Island Adventurer | 6 | 66 | 53 | 750 |
+| Advanced | World Voyager | 6 | 72 | 58 | 1,500 |
 
-Every difficulty requires all its chapters, its shell target, and mastery of at
-least 80% of its objectives (rounded up). Beginner therefore requires all six
-chapters, 300 learning shells and 28 of 35 objectives mastered. Higher difficulties
-have definitions and gates but no curriculum yet; they are explicitly labeled
-as coming later. An empty curriculum can never count as completed. Future
-missions carry a difficulty ID; model-level checks enforce both difficulty and
-chapter prerequisites, including direct route access.
+Every difficulty requires its chapters, shell target and 80% objective mastery,
+rounded up. First unassisted answers earn 5 learning shells; assisted first
+answers earn 2 instead. Scheduled unassisted reviews on new days earn 3 (five
+awards per objective); first mastery earns 10. These earnings enter the spendable
+wallet, but purchases never reduce permanent progression. Rescue, daily and sibling
+bonuses do not count toward difficulty targets. Immediate repeats do not earn
+extra progression shells. Maximum per objective is 30, or 27 with assisted first
+completion. Even with help on every first answer, available totals are 1,377,
+1,782 and 1,944 respectively. Advanced learners may need more scheduled reviews
+after reaching minimum mastery to reach the shell target.
 
-### Shell rules
+Mastery requires three scheduled successful review days, recognition and recall
+evidence, and memory level 3+. Errors can lower current mastery; earned shells
+and unlocked difficulties remain permanent. The system uses local device time;
+it is not a competitive, tamper-proof scoring service.
 
-| Learning event | Progression shells | Limit |
-| --- | --- | --- |
-| First correct answer without hints or earlier misses | 5 | Once per objective |
-| First correct answer with hints or retries | 2 | Once per objective; replaces the 5-shell award |
-| Scheduled unassisted review on a new calendar day | 3 | Five rewards per objective |
-| First mastery | 10 | Once per objective |
+### Curriculum
 
-These earnings also enter the spendable wallet. The progression total is derived
-from each objective's bounded reward ledger and is never reduced by purchases.
-Rescue bonuses, daily rewards, sibling rewards and pet care do not add to learning
-shell totals. Early repeats, helped reviews and multiple reviews of a phrase on
-the same calendar day do not earn additional learning shells. Mission replays can
-reinforce memory but do not earn scheduled-review rewards.
+Beginner retains the six original chapters and adds Home Harbor (articles,
+agreement and possession) and Morning Meadow (present tense, negation and likes).
+Intermediate adds travel, cooking, school projects, wellbeing conversations,
+nature and community scenarios. Concepts include plans, obligations, reasons,
+comparisons, completed past events and past background.
 
-An objective can supply up to 30 learning shells, or 27 if its first completion
-was assisted. All 35 beginner objectives together provide 945–1,050, so the
-300-shell requirement is attainable without perfect first attempts. The mastery
-requirement prevents accumulating shells on a small subset of objectives to skip
-the rest. Intermediate and advanced targets must be checked against their new
-curricula during phase 2.
+Advanced adds lighthouse narration, council opinions, future hypotheses, cultural
+explanation, sanctuary negotiation and reflection. Material includes imperfect
+versus preterite, past perfect, subjunctive patterns, conditionals, relative clauses
+and connected discourse. Discovery cards contain grammar explanations and worked
+Spanish/English examples. This is a structured practice curriculum, not proof of
+fluency or exhaustive coverage of a CEFR level.
 
-### Mastery and memory
+### Adaptive practice and varied contexts
 
-Mastery requires three successful scheduled unassisted reviews on distinct local
-calendar days, evidence of both recognition and recall, and memory level 3 or
-higher. Initial teaching answers establish exercise-format evidence but do not
-count toward the three retained-review days. Recall reviews require writing the
-Spanish phrase from its meaning; recognition reviews use listening with meaning
-choices. These are format variants of existing material; new contexts and broader
-skill transfer are phase 2 work. Matching/listening games also record recognition.
+Listening, meaning choices, scrambled sentence assembly and written recall share
+stable objective IDs. Recognition distractors favor related skills in the same
+difficulty. Answer positions vary. Contextual recall prompts put learned language
+into chapter situations. Explicit regional/paraphrased alternatives include
+billete/boleto; the engine does not claim to accept every valid translation.
+Input is case-, accent- and punctuation-tolerant; canonical spelling is displayed.
 
-Stages are Learning (no correct answer yet), Practicing, Confident (memory level
-2+), and Mastered. Mistakes reset the memory interval level; clues lower it.
-Current mastery may therefore drop, but previously awarded shells and unlocked
-difficulties are permanent. The review reward cap never prevents further practice
-or earning mastery later. Scheduling remains 1, 3, 7, 14 and 30 days as successful
-recall develops. This is a personal, offline progression system; device time and
-editable backups are not a tamper-proof competitive scoring system.
+Practice selects due material before optional early practice, then prioritizes weak
+memory levels and lower accuracy. It fills missing recognition/recall evidence
+first, then alternates formats. Queues contain at most eight objectives. Skill-group
+summaries aggregate multiple objectives, so one phrase does not certify a whole
+category. Early practice remains available without additional progression credit.
 
-### Existing saves
+### Finales and interface
 
-Save version 3 migrates versions 1 and 2 while retaining explorers, pets,
-equipment, wallet balance, chapter state and attempt history. An existing correct
-objective gets a conservative 2-shell progression credit because earlier saves
-cannot prove unassisted answers. This credit does not pay into the wallet again.
-Historical memory levels and schedules remain, but missing evidence is never
-invented: retained-review days and exercise formats start empty. New fields are
-validated on restore. The existing storage key stays in use.
+Each chapter ends with two finale steps. New chapters teach individual phrases
+first, then combine familiar material into longer contextual responses. Finales
+skip discovery and require independent success to advance. Clues and unlimited
+retries remain available; assisted success resets the same step for another
+attempt. Retries cannot duplicate rewards or pets. Pausing retains progress.
 
-### Visible experience
+Maps are divided by difficulty, with locked previews and model-level route guards.
+Journey and family views display shell requirements and mastery. Group summaries
+and phrase details are expandable. Sanctuary animal types follow chapter content.
+The Festival Friend badge remains tied to the original six rescues.
 
-Journey and family views expose learning-shell progress, chapter requirements and
-mastered-objective counts. Journey includes expandable difficulty rules and phrase
-mastery details. Current progression is visible without opening a separate screen;
-long rule explanations and phrase lists stay collapsed on mobile.
+### Saves and validation
 
-## Phase 2 — Curriculum and adaptive learning (planned)
+Save version 3, storage key and all previously released objective IDs are unchanged.
+Versions 1/2 retain their pets, equipment, wallet, chapter state and attempt history
+on migration. Historical correct objectives receive conservative 2-shell
+progression credit without paying the wallet again or inventing mastery evidence.
+Existing completed chapters and earned difficulty unlocks survive the curriculum
+expansion. New chapters are available to revisit; other learners use expanded
+requirements. No previously earned difficulty unlock is removed.
 
-- Expand beginner coverage and author intermediate/advanced curricula with actual
-  increases in vocabulary, grammar, sentence complexity and independence.
-- Extend the existing discovery step with visual explanations and worked examples.
-- Group objectives into transferable skills and introduce varied contexts and
-  question banks rather than treating one phrase as proof of a broad skill.
-- Target weak skills, balance review formats, and add chapter finales combining
-  several skills with fewer clues and unlimited retries.
-- Validate content, answer alternatives, shell budgets, difficulty gates and
-  migration when objective IDs or counts change; preserve earned unlocks.
+Tests cover the entire three-tier journey, assisted shell budgets, locked routes,
+finale resets, rewards, adaptive ordering/formats, content consistency and old-save
+preservation. Web/iOS exports check bundling. Physical-device play-throughs and
+learner evaluation remain release work.
 
 ## Phase 3 — Adventure, story and pets (planned)
 
-- Add multi-step missions: ordering food, following clues, making requests and
-  helping recurring characters through Spanish choices.
-- Connect destinations through a continuing story and meaningful discoveries.
-- Let pets understand learned commands, participate in missions and develop bonds.
-- Add cooperative family objectives while preserving individual learning progress.
+- Interactive multi-step scenes for ordering food, following clues and helping
+  recurring characters through Spanish choices.
+- A continuing story, connected discoveries and new destinations.
+- Pets that understand learned commands, participate in missions and develop bonds.
+- Cooperative family goals preserving individual progress.
 
 ## Phase 4 — Speaking, listening and release polish (planned)
 
-- Add optional listen-and-repeat recording and local playback with explicit
-  microphone permission and clear recording deletion controls.
-- Evaluate pronunciation feedback separately; do not claim scoring until verified.
-- Add varied voices, short conversations and progressively reduced English support.
-- Finish accessibility, original artwork integration, offline and update checks,
-  iPhone/iPad play-throughs and reward/learning balance based on real use.
+- Optional recording and playback, microphone consent and deletion controls.
+- Pronunciation feedback only after service validation.
+- Varied voices, short conversations and less English support.
+- Accessibility, artwork, offline/update checks, iPhone/iPad play-throughs and
+  learning/reward balance based on actual use.
 
-Only phase 1 is implemented by this change. No deployment, signed build or OTA
-publication is implied by committing the source.
+Committing source does not publish an OTA update or signed native build.

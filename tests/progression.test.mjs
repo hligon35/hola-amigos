@@ -23,7 +23,7 @@ const start = Date.UTC(2026, 0, 1, 12);
 const day = 86400000;
 function finishAll() {
   let p = createPlayer("A", "a");
-  for (const m of missions)
+  for (const m of missions.filter((m) => m.difficulty === "beginner"))
     for (const q of m.challenges)
       p = advance(answer(p, true, m.id, start), m.id);
   return p;
@@ -107,10 +107,11 @@ test("unlock requires chapters, shell target, and 80 percent mastery; remains un
   let p = finishAll();
   assert.equal(difficultyProgress(p, "beginner").complete, false);
   assert.deepEqual(p.unlockedDifficulties, ["beginner"]);
-  const keys = missions.flatMap((m) =>
-    m.challenges.map((q) => skillKey(m.id, q.id)),
-  );
-  for (const key of keys.slice(0, 27))
+  const required = difficultyProgress(p, "beginner").requiredMastered;
+  const keys = missions
+    .filter((m) => m.difficulty === "beginner")
+    .flatMap((m) => m.challenges.map((q) => skillKey(m.id, q.id)));
+  for (const key of keys.slice(0, required - 1))
     for (let i = 0; i < 3; i++) {
       const evidence = p.skills[key].forms.includes("recall")
         ? "recognition"
@@ -120,15 +121,15 @@ test("unlock requires chapters, shell target, and 80 percent mastery; remains un
   assert.ok(difficultyProgress(p, "beginner").shells >= 300);
   assert.equal(p.unlockedDifficulties.includes("intermediate"), false);
   for (let i = 0; i < 3; i++)
-    p = review(p, keys[27], i % 2 ? "recognition" : "recall");
-  assert.equal(difficultyProgress(p, "beginner").mastered, 28);
+    p = review(p, keys[required - 1], i % 2 ? "recognition" : "recall");
+  assert.equal(difficultyProgress(p, "beginner").mastered, required);
   assert.deepEqual(p.unlockedDifficulties, ["beginner", "intermediate"]);
   const unfinished = {
     ...p,
     runs: { ...p.runs, festival: { ...p.runs.festival, completed: false } },
   };
   assert.equal(difficultyProgress(unfinished, "beginner").complete, false);
-  assert.equal(difficultyProgress(p, "intermediate").available, false);
+  assert.equal(difficultyProgress(p, "intermediate").available, true);
   assert.equal(difficultyProgress(p, "intermediate").complete, false);
   const learning = difficultyProgress(p, "beginner").shells;
   p = buy(p, "castle");
@@ -160,7 +161,10 @@ test("migration preserves purchased items, pets, rewards and chapters without in
   assert.deepEqual(p.inventory, original.inventory);
   assert.deepEqual(p.runs, original.runs);
   assert.deepEqual(p.pets, original.pets);
-  assert.equal(difficultyProgress(p, "beginner").shells, 70);
+  assert.equal(
+    difficultyProgress(p, "beginner").shells,
+    Object.keys(original.skills).length * 2,
+  );
   assert.equal(difficultyProgress(p, "beginner").mastered, 0);
   assert.deepEqual(decode(JSON.stringify(migrated)), migrated);
   const before = difficultyProgress(p, "beginner").shells;

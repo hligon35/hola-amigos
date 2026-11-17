@@ -18,6 +18,7 @@ export function Exercise({
   onNext,
   mission,
   review = false,
+  nextLabel = "Continue",
 }: {
   q: Challenge;
   name: string;
@@ -28,13 +29,14 @@ export function Exercise({
   onNext: () => void;
   mission: string;
   review?: boolean;
+  nextLabel?: string;
 }) {
   const { save } = useGame();
   const { signal } = useFeedback();
   const [attempt, setAttempt] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState("");
   const [phase, setPhase] = useState<"learn" | "try">(
-    solved || review ? "try" : "learn",
+    solved || review || q.finale ? "try" : "learn",
   );
   const [words, setWords] = useState<number[]>([]);
   const [input, setInput] = useState("");
@@ -63,7 +65,9 @@ export function Exercise({
   };
   const submit = (value: string) => {
     if (submitted.current) return;
-    const ok = normalize(value) === normalize(text(q.answer));
+    const ok = [q.answer, ...(q.acceptedAnswers ?? [])].some(
+      (answer) => normalize(value) === normalize(text(answer)),
+    );
     submitted.current = ok;
     setSelectedAnswer(value);
     setAttempt((n) => n + 1);
@@ -90,7 +94,6 @@ export function Exercise({
               {save.settings.audio && (
                 <Action
                   label="Listen to the Spanish"
-
                   icon="volume-up"
                   secondary
                   onPress={speak}
@@ -99,7 +102,6 @@ export function Exercise({
               <Body>Listen, then try it yourself!</Body>
               <Action
                 label="Ready to try"
-
                 icon="mic"
                 onPress={() => {
                   void Speech.stop();
@@ -111,7 +113,12 @@ export function Exercise({
             <>
               <Title>{text(q.prompt)}</Title>
               {q.kind === "listen" && save.settings.audio && (
-                <Action label="Listen again" icon="volume-up" secondary onPress={speak} />
+                <Action
+                  label="Listen again"
+                  icon="volume-up"
+                  secondary
+                  onPress={speak}
+                />
               )}
               {q.kind === "listen" && (
                 <Action
@@ -152,7 +159,6 @@ export function Exercise({
                   />
                   <Action
                     label="Check answer"
-
                     icon="check"
                     disabled={!input.trim() || correct}
                     onPress={() => submit(input)}
@@ -178,7 +184,6 @@ export function Exercise({
                   </View>
                   <Action
                     label="Check sentence"
-
                     icon="check"
                     disabled={correct || words.length !== q.options.length}
                     onPress={() =>
@@ -224,7 +229,6 @@ export function Exercise({
               {hint && <Body>{q.hint}</Body>}
               <Action
                 label="Give me a clue"
-
                 icon="lightbulb"
                 secondary
                 disabled={correct || hint}
@@ -235,8 +239,7 @@ export function Exercise({
               />
               {correct && (
                 <Action
-                  label="Continue"
-
+                  label={nextLabel}
                   icon="arrow-forward"
                   onPress={() => {
                     if (submitted.current) {
@@ -262,4 +265,3 @@ export function Exercise({
     </View>
   );
 }
-

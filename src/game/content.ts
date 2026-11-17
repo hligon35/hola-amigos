@@ -1,6 +1,11 @@
 import type { DifficultyId } from "./difficulties.ts";
+import { expandedMissions } from "./curriculum.ts";
 export type Kind = "choice" | "sentence" | "listen" | "cloze" | "match";
 export type Challenge = {
+  acceptedAnswers?: string[];
+  explanation?: string;
+  context?: string;
+  finale?: boolean;
   id: string;
   skill: string;
   kind: Kind;
@@ -42,7 +47,7 @@ const q = (
   answer,
   hint,
 });
-export const missions: Mission[] = [
+const originalMissions: Mission[] = [
   {
     difficulty: "beginner",
     id: "dock",
@@ -499,6 +504,25 @@ export const missions: Mission[] = [
     ],
   },
 ];
+export const missions: Mission[] = [
+  ...originalMissions.map((m) => ({
+    ...m,
+    challenges: m.challenges.map((q, i) =>
+      i >= m.challenges.length - 2
+        ? {
+            ...q,
+            finale: true,
+            kind: "cloze" as const,
+            prompt: `Final rescue: write in Spanish, “${q.meaning}”`,
+            answer: q.spanish,
+            options: [],
+            context: `${m.story} Say this in Spanish: “${q.meaning}”`,
+          }
+        : { ...q, context: `${m.story} Say this in Spanish: “${q.meaning}”` },
+    ),
+  })),
+  ...expandedMissions,
+];
 export const challenges = missions[0].challenges;
 export const getMission = (id: string) => missions.find((m) => m.id === id);
 export const personalize = (value: string, name: string) =>
@@ -509,7 +533,7 @@ export const normalize = (v: string) =>
     .toLocaleLowerCase("es")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[¿?¡!.,]/g, "")
+    .replace(/\p{P}/gu, "")
     .replace(/\s+/g, " ");
 export const items = [
   { id: "ocean", name: "Ocean bed", cost: 15, type: "bed" },

@@ -24,6 +24,7 @@ export default function Mission() {
   const m = getMission(mission);
   const [finished, setFinished] = useState(false);
   const [earned, setEarned] = useState(0);
+  const [round, setRound] = useState(0);
   if (!ready)
     return (
       <Screen>
@@ -34,7 +35,11 @@ export default function Mission() {
     return (
       <Screen>
         <Body>This mission isn’t available yet.</Body>
-        <Action label="Choose explorer" icon="switch-account" onPress={() => router.replace("/")} />
+        <Action
+          label="Choose explorer"
+          icon="switch-account"
+          onPress={() => router.replace("/")}
+        />
       </Screen>
     );
   const r = runFor(p, mission);
@@ -75,7 +80,6 @@ export default function Mission() {
           </Body>
           <Action
             label="Visit sanctuary"
-
             icon="pets"
             onPress={() =>
               router.replace({ pathname: "/sanctuary", params: { id } })
@@ -83,7 +87,6 @@ export default function Mission() {
           />
           <Action
             label="Continue journey"
-
             icon="explore"
             secondary
             onPress={() =>
@@ -104,9 +107,24 @@ export default function Mission() {
         total={m.challenges.length}
         label="Rescue progress"
       />
+      {q.finale && (
+        <Card>
+          <Title>Chapter finale</Title>
+          <Body>
+            Use what you learned without the discovery card. Clues and retries
+            are always available. After using help, try the step again
+            independently to continue.
+          </Body>
+        </Card>
+      )}
       <Exercise
-        key={`${mission}-${r.step}`}
+        key={`${mission}-${r.step}-${round}`}
         q={q}
+        nextLabel={
+          q.finale && (r.helped || r.misses > 0)
+            ? "Try finale again without clues"
+            : "Continue"
+        }
         name={p.name}
         guided={p.guided}
         solved={r.solved}
@@ -115,8 +133,10 @@ export default function Mission() {
         onAnswer={(ok) => change((x) => answer(x, ok, mission))}
         onNext={() => {
           const last = r.step === m.challenges.length - 1;
+          const retryFinale = q.finale && (r.helped || r.misses > 0);
           change((x) => advance(x, mission));
-          if (last) {
+          setRound((value) => value + 1);
+          if (last && !retryFinale) {
             setEarned(r.completed ? 0 : m.reward);
             setFinished(true);
           }
@@ -124,7 +144,6 @@ export default function Mission() {
       />
       <Action
         label="Pause · keep my progress"
-
         icon="pause"
         secondary
         onPress={() => router.replace({ pathname: "/journey", params: { id } })}
