@@ -61,6 +61,8 @@ export default function Practice() {
         </Card>
         <Action
           label="Return to journey"
+
+          icon="explore"
           secondary
           onPress={() => router.back()}
         />
@@ -82,6 +84,8 @@ export default function Practice() {
         </Body>
         <Action
           label="Back to journey"
+
+          icon="explore"
           onPress={() =>
             router.replace({ pathname: "/journey", params: { id } })
           }
@@ -128,6 +132,8 @@ export default function Practice() {
       />
       <Action
         label="Finish practice later"
+
+        icon="pause"
         secondary
         onPress={() => router.back()}
       />

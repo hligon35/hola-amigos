@@ -72,6 +72,8 @@ export default function Family() {
           </Card>
           <Action
             label="Settings and backup"
+
+            icon="settings"
             secondary
             onPress={() => router.push("/settings")}
           />
@@ -79,6 +81,8 @@ export default function Family() {
       )}
       <Action
         label="Choose explorer"
+
+        icon="switch-account"
         secondary
         onPress={() => router.replace("/")}
       />

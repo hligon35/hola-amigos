@@ -1,3 +1,4 @@
+import { MaterialIcons } from "@expo/vector-icons";
 import { useEffect, useRef, useState } from "react";
 import { Animated, Text, View } from "react-native";
 import { useGame } from "../game/store";
@@ -87,11 +88,19 @@ export function RewardLayer() {
             {notice.text}
           </Text>
           {!!notice.badge && (
-            <Text
-              style={{ textAlign: "center", fontSize: 18, color: "#67480b" }}
+            <View
+              style={{
+                flexDirection: "row",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: 6,
+              }}
             >
-              ★ {notice.badge}
-            </Text>
+              <MaterialIcons name="military-tech" size={22} color="#67480b" />
+              <Text style={{ fontSize: 18, color: "#67480b" }}>
+                {notice.badge}
+              </Text>
+            </View>
           )}
           <ShellFlight key={notice.id} reduced={reduced} />
           <Burst key={notice.id} seed={notice.id} />
@@ -120,7 +129,6 @@ function ShellFlight({ reduced }: { reduced: boolean }) {
           style={{
             position: "absolute",
             fontSize: 24,
-            color: "#9a6c00",
             opacity: reduced
               ? 1
               : v.interpolate({
@@ -147,7 +155,7 @@ function ShellFlight({ reduced }: { reduced: boolean }) {
             ],
           }}
         >
-          ◉
+          <MaterialIcons name="stars" size={24} color="#9a6c00" />
         </Animated.Text>
       ))}
     </View>

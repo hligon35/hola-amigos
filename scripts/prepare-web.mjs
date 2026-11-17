@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 const root = "dist";
 const html = await readFile(join(root, "index.html"), "utf8");
 const additions =
-  '<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#166b58"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hola Amigos">';
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#166b58"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hola Amigos">';
 await writeFile(
   join(root, "index.html"),
   html.replace("</head>", `${additions}</head>`),

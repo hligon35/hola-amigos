@@ -1,3 +1,4 @@
+import { MaterialIcons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
 import { Mascot } from "./Playful";
 import type { Player } from "../game/model";
@@ -132,9 +133,12 @@ export function SanctuaryScene({
             gap: 6,
           }}
         >
-          <Text style={{ fontWeight: "800", color: "#614586" }}>
-            Decor slot ＋
-          </Text>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+            <Text style={{ fontWeight: "800", color: "#614586" }}>
+              Decor slot
+            </Text>
+            <MaterialIcons name="add-circle" size={18} color="#614586" />
+          </View>
           <Text style={{ color: "#614586" }}>
             {decoration?.name ?? "Choose a decoration"}
           </Text>

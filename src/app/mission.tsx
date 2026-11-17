@@ -34,7 +34,7 @@ export default function Mission() {
     return (
       <Screen>
         <Body>This mission isn’t available yet.</Body>
-        <Action label="Choose explorer" onPress={() => router.replace("/")} />
+        <Action label="Choose explorer" icon="switch-account" onPress={() => router.replace("/")} />
       </Screen>
     );
   const r = runFor(p, mission);
@@ -75,12 +75,16 @@ export default function Mission() {
           </Body>
           <Action
             label="Visit sanctuary"
+
+            icon="pets"
             onPress={() =>
               router.replace({ pathname: "/sanctuary", params: { id } })
             }
           />
           <Action
             label="Continue journey"
+
+            icon="explore"
             secondary
             onPress={() =>
               router.replace({ pathname: "/journey", params: { id } })
@@ -120,6 +124,8 @@ export default function Mission() {
       />
       <Action
         label="Pause · keep my progress"
+
+        icon="pause"
         secondary
         onPress={() => router.replace({ pathname: "/journey", params: { id } })}
       />

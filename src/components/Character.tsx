@@ -117,6 +117,8 @@ export function Character({
       {save.settings.audio && !!line && (
         <Action
           label="Hear your friend"
+
+          icon="volume-up"
           secondary
           onPress={() => {
             void Speech.stop();

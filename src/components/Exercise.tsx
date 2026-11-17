@@ -88,6 +88,8 @@ export function Exercise({
               {save.settings.audio && (
                 <Action
                   label="Listen to the Spanish"
+
+                  icon="volume-up"
                   secondary
                   onPress={speak}
                 />
@@ -95,6 +97,8 @@ export function Exercise({
               <Body>Listen, then try it yourself!</Body>
               <Action
                 label="Ready to try"
+
+                icon="mic"
                 onPress={() => {
                   void Speech.stop();
                   setPhase("try");
@@ -105,7 +109,7 @@ export function Exercise({
             <>
               <Title>{q.prompt}</Title>
               {q.kind === "listen" && save.settings.audio && (
-                <Action label="Listen again" secondary onPress={speak} />
+                <Action label="Listen again" icon="volume-up" secondary onPress={speak} />
               )}
               {q.kind === "listen" && (
                 <Action
@@ -146,6 +150,8 @@ export function Exercise({
                   />
                   <Action
                     label="Check answer"
+
+                    icon="check"
                     disabled={!input.trim() || correct}
                     onPress={() => submit(input)}
                   />
@@ -170,6 +176,8 @@ export function Exercise({
                   </View>
                   <Action
                     label="Check sentence"
+
+                    icon="check"
                     disabled={correct || words.length !== q.options.length}
                     onPress={() =>
                       submit(words.map((i) => text(q.options[i])).join(" "))
@@ -214,6 +222,8 @@ export function Exercise({
               {hint && <Body>{q.hint}</Body>}
               <Action
                 label="Give me a clue"
+
+                icon="lightbulb"
                 secondary
                 disabled={correct || hint}
                 onPress={() => {
@@ -224,6 +234,8 @@ export function Exercise({
               {correct && (
                 <Action
                   label="Continue"
+
+                  icon="arrow-forward"
                   onPress={() => {
                     if (submitted.current) {
                       submitted.current = false;

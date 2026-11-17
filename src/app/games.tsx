@@ -95,6 +95,8 @@ export default function Games() {
           <Body>Choose a Spanish phrase, then find its English meaning.</Body>
           <Action
             label="Play matching"
+
+            icon="extension"
             disabled={learned.length < 2}
             onPress={() => start("match")}
           />
@@ -107,6 +109,8 @@ export default function Games() {
           </Body>
           <Action
             label="Play listening hunt"
+
+            icon="hearing"
             disabled={learned.length < 2}
             onPress={() => start("listen")}
           />
@@ -118,6 +122,8 @@ export default function Games() {
         )}
         <Action
           label="Back to journey"
+
+          icon="explore"
           secondary
           onPress={() =>
             router.replace({ pathname: "/journey", params: { id } })
@@ -136,9 +142,11 @@ export default function Games() {
           You practiced {pairs.length} phrases. Your memory trail has been
           updated.
         </Body>
-        <Action label="Play another game" onPress={() => setMode("menu")} />
+        <Action label="Play another game" icon="sports-esports" onPress={() => setMode("menu")} />
         <Action
           label="Return to journey"
+
+          icon="explore"
           secondary
           onPress={() =>
             router.replace({ pathname: "/journey", params: { id } })
@@ -180,7 +188,7 @@ export default function Games() {
             setIndex((v) => v + 1);
           }}
         />
-        <Action label="Leave game" secondary onPress={() => setMode("menu")} />
+        <Action label="Leave game" icon="pause" secondary onPress={() => setMode("menu")} />
       </Screen>
     );
   }
@@ -255,7 +263,7 @@ export default function Games() {
           {result && <Burst seed={matched.length} />}
         </FeedbackPanel>
       )}
-      <Action label="Leave game" secondary onPress={() => setMode("menu")} />
+      <Action label="Leave game" icon="pause" secondary onPress={() => setMode("menu")} />
     </Screen>
   );
 }

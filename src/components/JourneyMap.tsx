@@ -1,3 +1,4 @@
+import { MaterialIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { missions } from "../game/content";
@@ -102,11 +103,19 @@ export function JourneyMap({
                     transform: [{ rotate: i % 2 ? "6deg" : "-6deg" }],
                   }}
                 >
-                  <Text
-                    style={{ fontSize: 30, color: "#fff", fontWeight: "900" }}
-                  >
-                    {r.completed ? "✓" : available ? i + 1 : "⌑"}
-                  </Text>
+                  {r.completed || !available ? (
+                    <MaterialIcons
+                      name={r.completed ? "check" : "lock"}
+                      size={34}
+                      color="#fff"
+                    />
+                  ) : (
+                    <Text
+                      style={{ fontSize: 30, color: "#fff", fontWeight: "900" }}
+                    >
+                      {i + 1}
+                    </Text>
+                  )}
                 </View>
                 <Text
                   style={{

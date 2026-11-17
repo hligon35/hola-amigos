@@ -84,6 +84,8 @@ function PetCard({
             {audio && (
               <Action
                 label="Listen to your pet"
+
+                icon="volume-up"
                 secondary
                 onPress={() => {
                   void Speech.stop();
@@ -135,6 +137,8 @@ function PetCard({
             />
             <Action
               label="Save name"
+
+              icon="save"
               disabled={!name.trim()}
               onPress={() => {
                 change((x) => ({
@@ -297,6 +301,8 @@ export default function Sanctuary() {
       )}
       <Action
         label="Return to adventure"
+
+        icon="explore"
         onPress={() => router.replace({ pathname: "/journey", params: { id } })}
       />
     </Screen>

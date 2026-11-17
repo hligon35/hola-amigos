@@ -1,3 +1,25 @@
 {
- "id":"/", "name":"¡Hola, Amigos!", "short_name":"Hola Amigos", "start_url":"/", "scope":"/", "display":"standalone", "background_color":"#eff9f6", "theme_color":"#166b58", "description":"A Spanish pet rescue adventure."
+ "id": "/",
+ "name": "¡Hola, Amigos!",
+ "short_name": "Hola Amigos",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#eff9f6",
+ "theme_color": "#166b58",
+ "description": "A Spanish pet rescue adventure.",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
 }

@@ -48,6 +48,8 @@ export default function Profiles() {
             />
             <Action
               label="Create explorer"
+
+              icon="person-add"
               disabled={!name.trim() || save.players.length >= 12}
               onPress={() => {
                 const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -62,6 +64,8 @@ export default function Profiles() {
           </Card>
           <Action
             label="Family progress"
+
+            icon="family-restroom"
             secondary
             onPress={() => router.push("/family")}
           />

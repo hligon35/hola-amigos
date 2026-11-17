@@ -1,3 +1,4 @@
+import { MaterialIcons } from "@expo/vector-icons";
 import { Enter } from "./Playful";
 import type { ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -56,13 +57,25 @@ export function Action({
   disabled = false,
   secondary = false,
   tone = "neutral",
+  icon,
 }: {
   label: string;
   onPress: () => void;
   disabled?: boolean;
   secondary?: boolean;
   tone?: "neutral" | "success" | "retry" | "selected";
+  icon?: keyof typeof MaterialIcons.glyphMap;
 }) {
+  const textColor = secondary
+    ? "#4a426a"
+    : tone === "success"
+      ? "#16532e"
+      : tone === "retry"
+        ? "#84351f"
+        : tone === "selected"
+          ? "#51368b"
+          : "#fff";
+  const glyph = icon ?? (tone === "success" ? "check-circle" : tone === "retry" ? "refresh" : undefined);
   return (
     <Pressable
       accessibilityRole="button"
@@ -88,33 +101,20 @@ export function Action({
         pressed && { transform: [{ translateY: 2 }], opacity: 0.85 },
       ]}
     >
-      <Text
-        style={[
-          s.buttonText,
-          secondary && { color: "#4a426a" },
-          tone !== "neutral" && {
-            color:
-              tone === "success"
-                ? "#16532e"
-                : tone === "retry"
-                  ? "#84351f"
-                  : "#51368b",
-          },
-        ]}
-      >
-        {tone === "success" ? "✓ " : tone === "retry" ? "↻ " : ""}
-        {label}
-      </Text>
+      <View style={s.buttonRow}>
+        {!!glyph && <MaterialIcons name={glyph} size={22} color={textColor} />}
+        <Text style={[s.buttonText, { color: textColor }]}>{label}</Text>
+      </View>
     </Pressable>
   );
 }
 export const s = StyleSheet.create({
-  page: { padding: 20, paddingBottom: 48 },
+  page: { padding: 16, paddingBottom: 48 },
   content: { width: "100%", maxWidth: 740, alignSelf: "center", gap: 18 },
-  title: { color: "#124e45", fontSize: 30, fontWeight: "800" },
-  body: { color: "#294d47", fontSize: 18, lineHeight: 28 },
+  title: { color: "#124e45", fontSize: 28, lineHeight: 34, fontWeight: "800" },
+  body: { color: "#294d47", fontSize: 17, lineHeight: 26 },
   card: {
-    padding: 22,
+    padding: 18,
     borderRadius: 24,
     backgroundColor: "#fff",
     gap: 14,
@@ -127,12 +127,20 @@ export const s = StyleSheet.create({
     borderWidth: 2,
     borderColor: "transparent",
     borderBottomWidth: 4,
-    padding: 16,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
     minHeight: 52,
     justifyContent: "center",
     borderRadius: 16,
   },
+  buttonRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+  },
   buttonText: {
+    flexShrink: 1,
     color: "#fff",
     fontSize: 18,
     fontWeight: "700",

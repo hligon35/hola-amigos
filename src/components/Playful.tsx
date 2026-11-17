@@ -1,3 +1,4 @@
+import { MaterialIcons } from "@expo/vector-icons";
 import { useEffect, useState, type ReactNode } from "react";
 import { Animated, Easing, StyleSheet, Text, View } from "react-native";
 import { useFeedback } from "./FeedbackProvider";
@@ -104,9 +105,11 @@ export function Burst({ seed = 0 }: { seed?: number }) {
   }, [v, seed, reduced]);
   if (reduced)
     return (
-      <Text style={{ color: "#8b5b00", fontSize: 24, textAlign: "center" }}>
-        ★ ★ ★
-      </Text>
+      <View style={{ flexDirection: "row", justifyContent: "center", gap: 6 }}>
+        {[0, 1, 2].map((i) => (
+          <MaterialIcons key={i} name="star" size={28} color="#8b5b00" />
+        ))}
+      </View>
     );
   return (
     <View
@@ -148,7 +151,7 @@ export function Burst({ seed = 0 }: { seed?: number }) {
             ],
           }}
         >
-          ✦
+          <MaterialIcons name="auto-awesome" size={20} color={["#ab79db", "#f0a528", "#21a38c"][i % 3]} />
         </Animated.Text>
       ))}
     </View>
@@ -333,15 +336,23 @@ export function FeedbackPanel({
         },
       ]}
     >
-      <Text
-        style={{
-          color: success ? "#16532e" : "#8a3924",
-          fontWeight: "800",
-          fontSize: 21,
-        }}
-      >
-        {success ? "✓ ¡Muy bien!" : "↻ Let’s try again"}
-      </Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <MaterialIcons
+          name={success ? "check-circle" : "refresh"}
+          size={26}
+          color={success ? "#16532e" : "#8a3924"}
+        />
+        <Text
+          style={{
+            flexShrink: 1,
+            color: success ? "#16532e" : "#8a3924",
+            fontWeight: "800",
+            fontSize: 21,
+          }}
+        >
+          {success ? "¡Muy bien!" : "Let’s try again"}
+        </Text>
+      </View>
       {children}
     </View>
   );
@@ -373,9 +384,12 @@ export function Wallet({ coins }: { coins: number }) {
         paddingHorizontal: 16,
       }}
     >
-      <Text style={{ fontSize: 19, color: "#70500d", fontWeight: "800" }}>
-        ◉ {coins} shells
-      </Text>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <MaterialIcons name="stars" size={22} color="#70500d" />
+        <Text style={{ fontSize: 19, color: "#70500d", fontWeight: "800" }}>
+          {coins} shells
+        </Text>
+      </View>
     </Animated.View>
   );
 }

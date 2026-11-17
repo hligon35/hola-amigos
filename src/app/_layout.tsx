@@ -24,6 +24,9 @@ function Navigation() {
         animation: reduced ? "none" : "slide_from_right",
         headerStyle: { backgroundColor: "#f5f1fc" },
         headerTintColor: "#124e45",
+        headerShadowVisible: false,
+        headerBackButtonDisplayMode: "minimal",
+        contentStyle: { backgroundColor: "#f5f1fc" },
         title: "¡Hola, Amigos!",
       }}
     />

@@ -142,6 +142,8 @@ export default function Settings() {
         </Body>
         <Action
           label="Show backup text"
+
+          icon="content-copy"
           secondary
           onPress={() => setBackup(JSON.stringify(save))}
         />
@@ -168,6 +170,8 @@ export default function Settings() {
         />
         <Action
           label="Validate backup"
+
+          icon="fact-check"
           disabled={!restore.trim()}
           secondary
           onPress={() => {
@@ -205,6 +209,8 @@ export default function Settings() {
             />
             <Action
               label="Cancel restore"
+
+              icon="close"
               secondary
               onPress={() => setConfirm(false)}
             />

@@ -97,6 +97,8 @@ function NativeUpdatePanel() {
               <Body>Save current progress and restart the app now?</Body>
               <Action
                 label="Save & restart now"
+
+                icon="save"
                 disabled={busy || !ready}
                 onPress={() => {
                   void restart();
@@ -104,6 +106,8 @@ function NativeUpdatePanel() {
               />
               <Action
                 label="Later"
+
+                icon="close"
                 secondary
                 disabled={busy}
                 onPress={() => setConfirm(false)}

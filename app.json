@@ -27,7 +27,8 @@
     "scheme": "hola-amigos",
     "web": {
       "output": "single",
-      "name": "¡Hola, Amigos!"
+      "name": "¡Hola, Amigos!",
+      "favicon": "./public/favicon-48.png"
     },
     "runtimeVersion": {
       "policy": "fingerprint"
@@ -53,6 +54,7 @@
       "permissions": [
         "android.permission.MODIFY_AUDIO_SETTINGS"
       ]
-    }
+    },
+    "icon": "./assets/favicon.png"
   }
 }
