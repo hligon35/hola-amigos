@@ -2,6 +2,7 @@ import { useState } from "react";
 import { TextInput } from "react-native";
 import { Action, Body, Card, Screen, Title, s } from "../components/ui";
 import { useGame } from "../game/store";
+import { UpdatePanel } from "../components/UpdatePanel";
 import { decode } from "../game/model";
 export default function Settings() {
   const { save, update, ready } = useGame();
@@ -19,6 +20,7 @@ export default function Settings() {
   return (
     <Screen>
       <Title>Family settings</Title>
+      <UpdatePanel />
       <Card>
         <Title>Learning preferences</Title>
         <Action

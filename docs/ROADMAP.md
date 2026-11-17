@@ -58,3 +58,7 @@ Six chapters and 35 challenges now use a shared exercise engine. Sequential unlo
 ## UI feedback milestone
 
 Implemented green/coral feedback states with symbols, answer bounce/wobble, procedural sparkles, animated lesson/review progress, shell/badge announcements, reward reveals, a winding colored island trail, interactive sanctuary pet selection and equipment slots, compact pet wardrobe/shop, character bobbing, speech-bubble/page entrances, optional game chimes and haptics, and reduced-motion handling. Custom artwork remains deferred; docs/ARTWORK.md and docs/ARTWORK-ASSETS.csv define the full delivery set.
+
+## Native installation and OTA milestone
+
+Added SDK-compatible expo-dev-client/expo-updates, standalone and debugging build profiles, fingerprint runtime compatibility, channel separation, real-project preflight validation, and a Family settings update panel. The panel does not reload during lessons and flushes saved progress before an explicit restart. Actual signed builds and live OTA publication remain blocked on Expo/Apple account access.

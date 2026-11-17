@@ -14,6 +14,7 @@ type Store = {
   ready: boolean;
   error: string;
   retry: () => void;
+  flush: () => Promise<void>;
   update: (fn: (save: Save) => Save) => void;
   player: (id: string) => Player | undefined;
 };
@@ -66,6 +67,18 @@ export function GameProvider({ children }: { children: ReactNode }) {
         ready,
         error,
         retry: () => setRevision((x) => x + 1),
+        flush: async () => {
+          if (!hydrated.current) throw new Error("Save not ready");
+          const write = queue.current.then(() =>
+            AsyncStorage.setItem(KEY, JSON.stringify(save)),
+          );
+          queue.current = write.catch(() => {
+            setError(
+              "Progress could not be saved. Keep the app open and retry.",
+            );
+          });
+          await write;
+        },
         update: (fn) => {
           if (hydrated.current) setSave(fn);
         },
