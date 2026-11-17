@@ -8,6 +8,8 @@ A modular beginner Spanish pet-rescue adventure for iPhone, iPad, and the web. B
 - Six sequential chapters: dock rescue, kitten café, axolotl lagoon, market, playground trail, and friendship festival.
 - 35 data-driven challenges using listening, choices, sentence building, word matching, and fill-in answers. Accent-tolerant input shows canonical spelling after success.
 - Memory review scheduling, hint-aware mastery, practice matching and listening mini-games, and daily goals without streak penalties.
+- Three themed difficulty definitions with 300/750/1,500 learning-shell targets, chapter and 80% mastery gates, bounded learning rewards, and a separate permanent progression total. The six existing chapters are beginner content; intermediate/advanced lessons are planned.
+- Journey/family learning progress, expandable phrase mastery, recognition/written-recall review variants, and save v3 migration preserving earlier adventures. See [the four-phase gameplay plan](docs/LEARNING-PHASES.md) for exact rules and remaining phases.
 - Six collectible pets, names, care activities, shell rewards, a shop, beds, outfits, decorations, badges, and a cooperative sibling quest.
 - Family progress, audio settings, short-delay preference, and optional event-only AI consent.
 - Character-specific local dialogue and prepared Workers AI response/timing selection with local fallbacks.

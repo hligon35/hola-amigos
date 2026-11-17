@@ -8,6 +8,7 @@ import {
   dayKey,
   dueQuestions,
 } from "../game/model";
+import { LearningProgress } from "../components/LearningProgress";
 import { JourneyMap } from "../components/JourneyMap";
 import { Wallet, Progress } from "../components/Playful";
 import { Character } from "../components/Character";
@@ -73,6 +74,7 @@ export default function Journey() {
           onPress={() => router.push({ pathname: "/practice", params: { id } })}
         />
       </Card>
+      <LearningProgress player={p} />
       <JourneyMap
         player={p}
         onOpen={(mission) =>

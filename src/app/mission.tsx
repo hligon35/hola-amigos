@@ -53,7 +53,7 @@ export default function Mission() {
         <Wallet coins={p.coins} />
         <Body>
           {earned
-            ? `+${earned} shells earned!`
+            ? `+${earned} rescue bonus shells!`
             : "A lovely adventure together!"}
         </Body>
         <Character
@@ -70,7 +70,7 @@ export default function Mission() {
         <Card>
           <Body>
             {r.completed
-              ? `${m.pet} has a cozy home in your sanctuary. First-time rescues earn ${m.reward} shells. Replays help your memory grow.`
+              ? `${m.pet} has a cozy home in your sanctuary. First-time rescues earn ${m.reward} bonus shells for the shop. Learning shells are earned separately through answers and scheduled reviews.`
               : ""}
           </Body>
           <Action

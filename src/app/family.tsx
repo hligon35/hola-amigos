@@ -1,6 +1,7 @@
 import { Action, Body, Card, Screen, Title } from "../components/ui";
 import { useGame } from "../game/store";
 import { badges, claimSibling, dueQuestions } from "../game/model";
+import { LearningProgress } from "../components/LearningProgress";
 import { missions } from "../game/content";
 import { router } from "expo-router";
 export default function Family() {
@@ -53,6 +54,7 @@ export default function Family() {
                   Memory levels: {stats.filter((x) => x.level >= 3).length}{" "}
                   phrases remembered across longer review intervals.
                 </Body>
+                <LearningProgress player={p} compact />
                 <Action
                   label={`Open ${p.name}’s journey`}
                   secondary

@@ -107,7 +107,7 @@ export function Exercise({
             </>
           ) : (
             <>
-              <Title>{q.prompt}</Title>
+              <Title>{text(q.prompt)}</Title>
               {q.kind === "listen" && save.settings.audio && (
                 <Action label="Listen again" icon="volume-up" secondary onPress={speak} />
               )}

@@ -1,3 +1,4 @@
+import type { DifficultyId } from "./difficulties.ts";
 export type Kind = "choice" | "sentence" | "listen" | "cloze" | "match";
 export type Challenge = {
   id: string;
@@ -11,6 +12,7 @@ export type Challenge = {
   answer: string;
 };
 export type Mission = {
+  difficulty: DifficultyId;
   id: string;
   title: string;
   place: string;
@@ -42,6 +44,7 @@ const q = (
 });
 export const missions: Mission[] = [
   {
+    difficulty: "beginner",
     id: "dock",
     title: "A friend at the dock",
     place: "Critter Cove",
@@ -108,6 +111,7 @@ export const missions: Mission[] = [
     ],
   },
   {
+    difficulty: "beginner",
     id: "cafe",
     title: "The kitten café",
     place: "Whisker Village",
@@ -185,6 +189,7 @@ export const missions: Mission[] = [
     ],
   },
   {
+    difficulty: "beginner",
     id: "lagoon",
     title: "Axolotl lagoon",
     place: "Bubble Lagoon",
@@ -262,6 +267,7 @@ export const missions: Mission[] = [
     ],
   },
   {
+    difficulty: "beginner",
     id: "market",
     title: "Market day",
     place: "Sunshine Market",
@@ -338,6 +344,7 @@ export const missions: Mission[] = [
     ],
   },
   {
+    difficulty: "beginner",
     id: "park",
     title: "The playground trail",
     place: "Rainbow Park",
@@ -414,6 +421,7 @@ export const missions: Mission[] = [
     ],
   },
   {
+    difficulty: "beginner",
     id: "festival",
     title: "The friendship festival",
     place: "Amigos Plaza",

@@ -33,7 +33,7 @@ test("all chapters unlock sequentially; rewards and pets are idempotent", () => 
   for (const m of missions) {
     assert.equal(unlocked(p, m.id), true);
     p = finish(p, m.id);
-    expected += m.reward;
+    expected += m.reward + m.challenges.length * 5;
     assert.equal(p.coins, expected);
     p = finish(p, m.id);
     assert.equal(p.coins, expected);
@@ -103,8 +103,8 @@ test("sibling quest requires two completions and pays once", () => {
   assert.equal(claimSibling(save), save);
   save = { ...save, players: save.players.map((p) => finish(p, "dock")) };
   save = claimSibling(save);
-  assert.equal(save.players[0].coins, 50);
-  assert.equal(save.players[1].coins, 50);
+  assert.equal(save.players[0].coins, 75);
+  assert.equal(save.players[1].coins, 75);
   assert.equal(claimSibling(save), save);
 });
 test("v1 migration preserves explorers, mission position, reward balance, pet and attempt totals", () => {
@@ -126,7 +126,7 @@ test("v1 migration preserves explorers, mission position, reward balance, pet an
     ],
   };
   const save = decode(JSON.stringify(legacy));
-  assert.equal(save.version, 2);
+  assert.equal(save.version, 3);
   assert.equal(save.players[0].pets[0].name, "Spot");
   assert.equal(save.players[0].coins, 30);
   assert.equal(save.players[0].skills["dock/hello"].attempts, 5);

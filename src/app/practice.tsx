@@ -4,7 +4,13 @@ import { Action, Body, Card, Screen, Title } from "../components/ui";
 import { Burst, Progress } from "../components/Playful";
 import { Exercise } from "../components/Exercise";
 import { useGame } from "../game/store";
-import { dueQuestions, reviewAnswer, skillKey } from "../game/model";
+import {
+  dueQuestions,
+  reviewAnswer,
+  skillKey,
+  type Evidence,
+} from "../game/model";
+import { reviewChallenge } from "../game/review";
 import { missions } from "../game/content";
 export default function Practice() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -12,7 +18,9 @@ export default function Practice() {
   const p = player(id);
   const [index, setIndex] = useState(0);
   const [started, setStarted] = useState(false);
-  const [queue, setQueue] = useState<{ mission: string; id: string }[]>([]);
+  const [queue, setQueue] = useState<
+    { mission: string; id: string; evidence: Evidence }[]
+  >([]);
   const helped = useRef(false);
   const missed = useRef(false);
   if (!ready)
@@ -39,7 +47,10 @@ export default function Practice() {
         <Title>Memory trail</Title>
         <Body>
           Review familiar words with fewer clues. Words return sooner when you
-          need help, and later as your memory grows.
+          need help, and later as your memory grows. Scheduled reviews on new
+          days earn learning shells, up to five rewards per phrase. Free
+          practice is always available; early repeats do not earn shells or
+          mastery credit.
         </Body>
         <Card>
           <Body>
@@ -53,7 +64,15 @@ export default function Practice() {
               setQueue(
                 (due.length ? due : learned)
                   .slice(0, 8)
-                  .map((x) => ({ mission: x.mission, id: x.q.id })),
+                  .map((x) => ({
+                    mission: x.mission,
+                    id: x.q.id,
+                    evidence: p.skills[
+                      skillKey(x.mission, x.q.id)
+                    ]?.forms.includes("recall")
+                      ? ("recognition" as const)
+                      : ("recall" as const),
+                  })),
               );
               setStarted(true);
             }}
@@ -61,7 +80,6 @@ export default function Practice() {
         </Card>
         <Action
           label="Return to journey"
-
           icon="explore"
           secondary
           onPress={() => router.back()}
@@ -84,7 +102,6 @@ export default function Practice() {
         </Body>
         <Action
           label="Back to journey"
-
           icon="explore"
           onPress={() =>
             router.replace({ pathname: "/journey", params: { id } })
@@ -101,7 +118,7 @@ export default function Practice() {
       <Exercise
         review
         key={index}
-        q={{ ...q, kind: q.kind === "sentence" ? "sentence" : q.kind }}
+        q={reviewChallenge(q, entry.evidence)}
         name={p.name}
         guided={false}
         mission={entry.mission}
@@ -118,6 +135,8 @@ export default function Practice() {
                     skillKey(entry.mission, q.id),
                     ok,
                     helped.current || hint || missed.current,
+                    Date.now(),
+                    entry.evidence,
                   )
                 : x,
             ),
@@ -132,7 +151,6 @@ export default function Practice() {
       />
       <Action
         label="Finish practice later"
-
         icon="pause"
         secondary
         onPress={() => router.back()}

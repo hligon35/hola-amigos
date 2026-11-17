@@ -1,5 +1,10 @@
 # Gameplay and implementation roadmap
 
+The current expansion is organized into four phases in
+[LEARNING-PHASES.md](LEARNING-PHASES.md). Phase 1 implements difficulty definitions,
+learning-shell progression and mastery visibility. The milestones below retain
+the original project's history; the four-phase plan describes the next work.
+
 ## Product direction
 
 Beginner Spanish for two siblings aged 9 and 12, with separate progress and adjustable support rather than fixed age gates. Short tap-to-explore adventures for iPhone and iPad. Interests: puppies, kittens, axolotls, avatar customization, and lovable mischievous original creatures. Use original characters and assets.

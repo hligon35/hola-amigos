@@ -65,6 +65,7 @@ export default function Games() {
     setSelected("");
     setIndex(0);
     setFeedback("");
+    helped.current = false;
     mistakes.current.clear();
     solved.current.clear();
     setMode(kind);

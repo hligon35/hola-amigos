@@ -2,6 +2,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { useEffect, useRef, useState } from "react";
 import { Animated, Text, View } from "react-native";
 import { useGame } from "../game/store";
+import { difficulties } from "../game/difficulties";
 import { badges } from "../game/model";
 import { Burst, Enter } from "./Playful";
 import { useFeedback } from "./FeedbackProvider";
@@ -27,7 +28,15 @@ export function RewardLayer() {
       const before = old.players.find((x) => x.id === p.id);
       if (!before) return [];
       const gain = p.coins - before.coins;
-      const earned = badges(p).filter((b) => !badges(before).includes(b));
+      const unlocked = difficulties.find(
+        (d) =>
+          p.unlockedDifficulties.includes(d.id) &&
+          !before.unlockedDifficulties.includes(d.id),
+      );
+      const earned = [
+        unlocked ? `${unlocked.label} unlocked!` : "",
+        ...badges(p).filter((b) => !badges(before).includes(b)),
+      ].filter(Boolean);
       return gain > 0 || earned.length
         ? [{ name: p.name, gain, badge: earned[0] ?? "" }]
         : [];
