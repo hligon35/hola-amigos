@@ -19,6 +19,8 @@ Artwork remains placeholders. External API activation is deferred: Workers AI is
 
 Phase 2 adds grammar discovery cards, contextual recall, weaker-skill practice, alternating review formats, skill-group summaries, and independent chapter finales. See [the gameplay expansion plan](docs/LEARNING-PHASES.md) for curriculum scope and exact rules.
 
+Phase 3 adds the friendship-map story, twenty three-step scenes, Spanish pet commands, persistent bonds and cooperative discovery rewards. Story rewards are shop-only and do not inflate mastery or learning shells.
+
 ## Run
 
 ```sh

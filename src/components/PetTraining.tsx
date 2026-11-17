@@ -1,0 +1,69 @@
+import { normalize } from "../game/content";
+import { useState } from "react";
+import { TextInput } from "react-native";
+import { Action, Body, Card, Title, s } from "./ui";
+import { bond, commands, trainPet } from "../game/adventure";
+import type { Player } from "../game/model";
+export function PetTraining({
+  player,
+  mission,
+  change,
+}: {
+  player: Player;
+  mission: string;
+  change: (fn: (p: Player) => Player) => void;
+}) {
+  const [selected, setSelected] = useState("come");
+  const [input, setInput] = useState("");
+  const [notice, setNotice] = useState("");
+  const command = commands.find((c) => c.id === selected)!;
+  return (
+    <Card>
+      <Title>Learn together</Title>
+      <Body>
+        Bond: {bond(player, mission).label} · {bond(player, mission).points}/4
+        discoveries. There is no penalty for time away.
+      </Body>
+      {commands.map((c) => (
+        <Action
+          key={c.id}
+          secondary
+          label={`${c.meaning}${player.training?.[mission]?.includes(c.id) ? " · learned" : ""}`}
+          onPress={() => {
+            setSelected(c.id);
+            setInput("");
+            setNotice("");
+          }}
+        />
+      ))}
+      <Body>
+        {command.spanish} means “{command.meaning}”. Type the command to teach
+        your friend.
+      </Body>
+      <TextInput
+        accessibilityLabel="Spanish pet command"
+        value={input}
+        onChangeText={setInput}
+        style={s.input}
+        autoCorrect={false}
+      />
+      <Action
+        label="Give command"
+        disabled={!input.trim()}
+        onPress={() => {
+          if (normalize(input) === normalize(command.spanish)) {
+            change((p) => trainPet(p, mission, selected, input));
+            setNotice(command.reaction);
+          } else
+            setNotice(
+              "Try the Spanish command shown above. You can practise as often as you like.",
+            );
+        }}
+      />
+      <Body>
+        {notice ||
+          "Commands build your bond; they do not earn learning shells."}
+      </Body>
+    </Card>
+  );
+}

@@ -27,6 +27,8 @@ export type Pet = {
   outfit: string;
 };
 export type Player = {
+  story?: Record<string, number>;
+  training?: Record<string, string[]>;
   id: string;
   name: string;
   guided: boolean;
@@ -43,6 +45,7 @@ export type Player = {
   care: Record<string, string[]>;
 };
 export type Save = {
+  familyQuests?: DifficultyId[];
   version: 3;
   players: Player[];
   settings: {
@@ -495,6 +498,15 @@ export function decode(raw: string): Save {
     typeof v.siblingClaimed !== "boolean"
   )
     fail();
+  if (
+    v.familyQuests !== undefined &&
+    (!Array.isArray(v.familyQuests) ||
+      v.familyQuests.some(
+        (id: unknown) => !difficulties.some((d) => d.id === id),
+      ) ||
+      new Set(v.familyQuests).size !== v.familyQuests.length)
+  )
+    fail();
   const ids = new Set();
   for (const p of v.players) {
     if (
@@ -522,6 +534,26 @@ export function decode(raw: string): Save {
       !text(p.decoration)
     )
       fail();
+    if (p.story !== undefined) {
+      if (!obj(p.story)) fail();
+      for (const [id, step] of Object.entries(p.story))
+        if (!getMission(id) || !integer(step, 3) || !p.runs[id]?.completed)
+          fail();
+    }
+    if (p.training !== undefined) {
+      if (!obj(p.training)) fail();
+      for (const [id, commands] of Object.entries(p.training))
+        if (
+          !p.pets.some((pet: Pet) => pet.mission === id) ||
+          !Array.isArray(commands) ||
+          commands.some(
+            (command: unknown) =>
+              !["come", "search", "rest"].includes(String(command)),
+          ) ||
+          new Set(commands).size !== commands.length
+        )
+          fail();
+    }
     ids.add(p.id);
     for (const [id, r] of Object.entries(p.runs) as [string, Run][]) {
       const m = getMission(id);

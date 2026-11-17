@@ -1,3 +1,4 @@
+import { PetTraining } from "../components/PetTraining";
 import { useState } from "react";
 import { TextInput } from "react-native";
 import { useLocalSearchParams, router } from "expo-router";
@@ -55,6 +56,7 @@ function PetCard({
           mood={answer.startsWith("¡Gracias") ? "celebrate" : "happy"}
         />
         <Title>{pet.name}</Title>
+        <PetTraining player={p} mission={pet.mission} change={change} />
         <Body>
           {getMission(pet.mission)?.pet} · {pet.bed} ·{" "}
           {items.find((x) => x.id === pet.outfit)?.name ?? "No outfit"}
@@ -84,7 +86,6 @@ function PetCard({
             {audio && (
               <Action
                 label="Listen to your pet"
-
                 icon="volume-up"
                 secondary
                 onPress={() => {
@@ -137,7 +138,6 @@ function PetCard({
             />
             <Action
               label="Save name"
-
               icon="save"
               disabled={!name.trim()}
               onPress={() => {
@@ -301,7 +301,6 @@ export default function Sanctuary() {
       )}
       <Action
         label="Return to adventure"
-
         icon="explore"
         onPress={() => router.replace({ pathname: "/journey", params: { id } })}
       />

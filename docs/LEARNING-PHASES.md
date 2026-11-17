@@ -84,7 +84,7 @@ finale resets, rewards, adaptive ordering/formats, content consistency and old-s
 preservation. Web/iOS exports check bundling. Physical-device play-throughs and
 learner evaluation remain release work.
 
-## Phase 3 — Adventure, story and pets (planned)
+## Phase 3 — Adventure, story and pets (implemented; details below)
 
 - Interactive multi-step scenes for ordering food, following clues and helping
   recurring characters through Spanish choices.
@@ -101,3 +101,28 @@ learner evaluation remain release work.
   learning/reward balance based on actual use.
 
 Committing source does not publish an OTA update or signed native build.
+
+## Phase 3 implementation update
+
+The friendship-map adventure now has a three-step Spanish-choice scene for every
+chapter, with recurring keeper/pet roles and sequential map-page discoveries.
+Scenes require completed lessons and the previous discovery. Correct choices move
+the scene forward; wrong choices have no penalty. Story completion pays 15 shop
+shells once and contributes to the chapter pet's bond. It never awards mastery or
+learning shells. Story progress resumes from saved steps.
+
+Rescued pets can learn Ven aquí, Busca la pelota and Descansa. Correct typed
+commands are recorded once. A pet that knows the search command can scout in its
+chapter's story, revealing a clue. Bond grows through three trained commands and
+one story discovery, reaching Adventure partner at four points. No bond decay or
+absence penalty is applied. There is no speech recognition in this phase.
+
+Each difficulty has a cooperative discovery quest: at least two different local
+explorers must independently finish one story scene in that difficulty. A one-time
+20-shop-shell reward goes to currently eligible explorers. Learning progress stays
+separate; profiles added after the reward is claimed do not receive it again.
+
+Optional validated story, training and familyQuests fields extend save v3 without
+changing existing keys or data. Older saves need no backfill. Tests cover pause/
+restore, prerequisites, retries, repeated claims, bonds and progression isolation.
+Phase 3 is implemented; physical-device verification remains phase 4 work.

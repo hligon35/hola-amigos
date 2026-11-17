@@ -2,6 +2,8 @@ import { Action, Body, Card, Screen, Title } from "../components/ui";
 import { useGame } from "../game/store";
 import { badges, claimSibling, dueQuestions } from "../game/model";
 import { LearningProgress } from "../components/LearningProgress";
+import { claimFamily, familyEligible } from "../game/adventure";
+import { difficulties } from "../game/difficulties";
 import { missions } from "../game/content";
 import { router } from "expo-router";
 export default function Family() {
@@ -32,6 +34,33 @@ export default function Family() {
               onPress={() => update(claimSibling)}
             />
           </Card>
+          {difficulties.map((difficulty) => {
+            const count = save.players.filter((p) =>
+              familyEligible(p, difficulty.id),
+            ).length;
+            return (
+              <Card key={difficulty.id}>
+                <Title>{difficulty.label} team discovery</Title>
+                <Body>
+                  Two different explorers each recover a story map page in this
+                  difficulty. {count}/2 explorers ready. Eligible explorers
+                  receive 20 shop shells once; individual learning progress
+                  stays separate.
+                </Body>
+                <Action
+                  label={
+                    save.familyQuests?.includes(difficulty.id)
+                      ? "Team reward collected"
+                      : "Collect discovery reward"
+                  }
+                  disabled={
+                    count < 2 || save.familyQuests?.includes(difficulty.id)
+                  }
+                  onPress={() => update((v) => claimFamily(v, difficulty.id))}
+                />
+              </Card>
+            );
+          })}
           {save.players.map((p) => {
             const stats = Object.values(p.skills);
             const correct = stats.reduce((n, x) => n + x.correct, 0);
@@ -74,7 +103,6 @@ export default function Family() {
           </Card>
           <Action
             label="Settings and backup"
-
             icon="settings"
             secondary
             onPress={() => router.push("/settings")}
@@ -83,7 +111,6 @@ export default function Family() {
       )}
       <Action
         label="Choose explorer"
-
         icon="switch-account"
         secondary
         onPress={() => router.replace("/")}

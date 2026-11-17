@@ -26,7 +26,11 @@ export default function Journey() {
     return (
       <Screen>
         <Body>Choose an explorer first.</Body>
-        <Action label="Choose explorer" icon="switch-account" onPress={() => router.replace("/")} />
+        <Action
+          label="Choose explorer"
+          icon="switch-account"
+          onPress={() => router.replace("/")}
+        />
       </Screen>
     );
   const due = dueQuestions(p).length;
@@ -75,6 +79,11 @@ export default function Journey() {
         />
       </Card>
       <LearningProgress player={p} />
+      <Action
+        label="The friendship map · story missions"
+        icon="auto-stories"
+        onPress={() => router.push({ pathname: "/adventure", params: { id } })}
+      />
       <JourneyMap
         player={p}
         onOpen={(mission) =>
@@ -83,14 +92,12 @@ export default function Journey() {
       />
       <Action
         label="Practice playground"
-
         icon="school"
         secondary
         onPress={() => router.push({ pathname: "/games", params: { id } })}
       />
       <Action
         label="Visit sanctuary"
-
         icon="pets"
         onPress={() => router.push({ pathname: "/sanctuary", params: { id } })}
       />
@@ -132,7 +139,6 @@ export default function Journey() {
       </Card>
       <Action
         label="Switch explorer"
-
         icon="switch-account"
         secondary
         onPress={() => router.replace("/")}
