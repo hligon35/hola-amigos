@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import * as Speech from "expo-speech";
 import { normalize, personalize, type Challenge } from "../game/content";
+import { teachingNote } from "../game/teaching";
 import { Action, Body, Card, Title, s } from "./ui";
 import { useGame } from "../game/store";
 import { useFeedback } from "./FeedbackProvider";
@@ -83,6 +84,7 @@ export function Exercise({
           {phase === "learn" ? (
             <>
               <Title>Discover: {q.skill}</Title>
+              <Body>{teachingNote(q)}</Body>
               <Body>{text(q.spanish)}</Body>
               {guided && <Body>{text(q.meaning)}</Body>}
               {save.settings.audio && (
@@ -260,3 +262,4 @@ export function Exercise({
     </View>
   );
 }
+

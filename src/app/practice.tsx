@@ -46,7 +46,7 @@ export default function Practice() {
       <Screen>
         <Title>Memory trail</Title>
         <Body>
-          Review familiar words with fewer clues. Words return sooner when you
+          Practice focuses on your weakest due phrases first. Review familiar words with fewer clues. Words return sooner when you
           need help, and later as your memory grows. Scheduled reviews on new
           days earn learning shells, up to five rewards per phrase. Free
           practice is always available; early repeats do not earn shells or
@@ -62,7 +62,14 @@ export default function Practice() {
             disabled={!due.length && !learned.length}
             onPress={() => {
               setQueue(
-                (due.length ? due : learned)
+                [...(due.length ? due : learned)]
+                  .sort((a, b) => {
+                    const left = p.skills[skillKey(a.mission, a.q.id)];
+                    const right = p.skills[skillKey(b.mission, b.q.id)];
+                    return left.level - right.level ||
+                      left.correct / Math.max(1, left.attempts) - right.correct / Math.max(1, right.attempts) ||
+                      left.due - right.due;
+                  })
                   .slice(0, 8)
                   .map((x) => ({
                     mission: x.mission,
