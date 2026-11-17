@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "¡Hola, Amigos!",
+    "name": "\u00a1Hola, Amigos!",
     "slug": "hola-amigos",
     "version": "0.3.0",
     "orientation": "default",
@@ -17,8 +17,8 @@
       [
         "expo-audio",
         {
-          "microphonePermission": false,
-          "recordAudioAndroid": false,
+          "microphonePermission": "Allow Hola Amigos to record your voice for optional local speaking practice.",
+          "recordAudioAndroid": true,
           "enableBackgroundRecording": false,
           "enableBackgroundPlayback": false
         }
@@ -27,7 +27,7 @@
     "scheme": "hola-amigos",
     "web": {
       "output": "single",
-      "name": "¡Hola, Amigos!",
+      "name": "\u00a1Hola, Amigos!",
       "favicon": "./public/favicon-48.png"
     },
     "runtimeVersion": {

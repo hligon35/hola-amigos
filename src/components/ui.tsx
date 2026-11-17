@@ -11,6 +11,7 @@ export function Screen({ children }: { children: ReactNode }) {
       <ScrollView
         contentContainerStyle={s.page}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
       >
         <View style={s.content}>
           {!!error && (
@@ -75,7 +76,13 @@ export function Action({
         : tone === "selected"
           ? "#51368b"
           : "#fff";
-  const glyph = icon ?? (tone === "success" ? "check-circle" : tone === "retry" ? "refresh" : undefined);
+  const glyph =
+    icon ??
+    (tone === "success"
+      ? "check-circle"
+      : tone === "retry"
+        ? "refresh"
+        : undefined);
   return (
     <Pressable
       accessibilityRole="button"

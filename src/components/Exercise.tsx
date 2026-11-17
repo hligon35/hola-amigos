@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import * as Speech from "expo-speech";
-import { normalize, personalize, type Challenge } from "../game/content";
+import {
+  normalize,
+  personalize,
+  getMission,
+  type Challenge,
+} from "../game/content";
 import { teachingNote } from "../game/teaching";
 import { Action, Body, Card, Title, s } from "./ui";
 import { useGame } from "../game/store";
@@ -47,18 +52,34 @@ export function Exercise({
   const [audioError, setAudioError] = useState("");
   const [spelling, setSpelling] = useState("");
   const submitted = useRef(solved);
+  const speechToken = useRef(0);
   useEffect(
     () => () => {
+      speechToken.current++;
       void Speech.stop();
     },
     [],
   );
   const text = (v: string) => personalize(v, name);
-  const speak = () => {
+  const speak = async () => {
+    const token = ++speechToken.current;
     void Speech.stop();
+    const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
+    if (speechToken.current !== token) return;
+    const spanish = voices.filter((voice) => voice.language.startsWith("es"));
+    const index = [...q.id].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+    const difficulty = getMission(mission)?.difficulty;
     Speech.speak(text(q.spanish), {
       language: "es-MX",
-      rate: 0.78,
+      voice: spanish.length
+        ? spanish[index % spanish.length].identifier
+        : undefined,
+      rate:
+        difficulty === "advanced"
+          ? 1
+          : difficulty === "intermediate"
+            ? 0.88
+            : 0.78,
       onError: () =>
         setAudioError("Audio is unavailable. Use Show words to keep playing."),
     });
@@ -69,6 +90,7 @@ export function Exercise({
       (answer) => normalize(value) === normalize(text(answer)),
     );
     submitted.current = ok;
+    speechToken.current++;
     setSelectedAnswer(value);
     setAttempt((n) => n + 1);
     void Speech.stop();

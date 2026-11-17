@@ -84,6 +84,18 @@ export default function Journey() {
         icon="auto-stories"
         onPress={() => router.push({ pathname: "/adventure", params: { id } })}
       />
+      <Action
+        label="Speaking studio"
+        icon="mic"
+        secondary
+        onPress={() => router.push({ pathname: "/speaking", params: { id } })}
+      />
+      <Action
+        label="Conversation corner"
+        icon="hearing"
+        secondary
+        onPress={() => router.push({ pathname: "/listening", params: { id } })}
+      />
       <JourneyMap
         player={p}
         onOpen={(mission) =>

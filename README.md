@@ -70,3 +70,13 @@ The full production artwork brief is [ARTWORK.md](docs/ARTWORK.md), with every p
 ## Standalone iOS + OTA
 
 An internal standalone profile (no Metro required), a development-client profile, and isolated update channels are configured in `eas.json`. Family settings includes native update checking/downloading and a save-before-restart action. Real Expo project linking and Apple signing remain required; no signed IPA or live OTA update has been produced in this workspace. Follow [IOS-OTA.md](docs/IOS-OTA.md) for account setup, device registration, builds, and publishing.
+
+
+## Speaking and listening
+
+The speaking studio provides optional local recording, playback and deletion.
+Conversation corner includes six short conversations, transcripts and translations.
+Microphone/file-system native settings require a new native build. Recordings are
+not uploaded or included in backups; no automated pronunciation score is claimed.
+See [phase 4 release checks](docs/PHASE4-RELEASE.md) for remaining physical-device
+and artwork work before release verification.

@@ -126,3 +126,11 @@ Optional validated story, training and familyQuests fields extend save v3 withou
 changing existing keys or data. Older saves need no backfill. Tests cover pause/
 restore, prerequisites, retries, repeated claims, bonds and progression isolation.
 Phase 3 is implemented; physical-device verification remains phase 4 work.
+
+## Phase 4 implementation update
+
+Speaking studio, six short conversations, available Spanish voice variation,
+difficulty-based speech rate and local recording controls are implemented. See
+[PHASE4-RELEASE.md](PHASE4-RELEASE.md) for privacy, native-build requirements and
+remaining release checks. Automated pronunciation scoring is not claimed. Physical
+iPhone/iPad verification and the full artwork set remain outstanding release work.
