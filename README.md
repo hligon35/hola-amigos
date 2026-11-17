@@ -1,48 +1,56 @@
 # ¡Hola, Amigos!
 
-A modular Spanish-learning pet rescue adventure for iPhone and iPad, built with Expo 58, React Native, TypeScript, and Expo Router.
+A modular beginner Spanish pet-rescue adventure for iPhone, iPad, and the web. Built with Expo 58, React Native, Expo Router, TypeScript, and a Cloudflare Worker.
 
-## Playable now
+## Implemented
 
-- Create separate local explorers with nicknames, choose an axolotl companion, and toggle English support.
-- Play the five-challenge dock mission: greetings, sentence ordering, colors, manners, and recall.
-- Listen to Spanish through device text-to-speech, request clues, and retry without penalties.
-- Resume an unfinished mission after relaunch (the current challenge restarts).
-- Rescue a puppy, receive a cozy bed and 30 shells once, name your puppy, and choose a bed style.
-- Replay for practice and view per-player attempts in the shared family overview.
+- Separate explorers, companion choices, adjustable English support, persistent local progress, migration from the first save format, and validated backup/restore.
+- Six sequential chapters: dock rescue, kitten café, axolotl lagoon, market, playground trail, and friendship festival.
+- 35 data-driven challenges using listening, choices, sentence building, word matching, and fill-in answers. Accent-tolerant input shows canonical spelling after success.
+- Memory review scheduling, hint-aware mastery, practice matching and listening mini-games, and daily goals without streak penalties.
+- Six collectible pets, names, care activities, shell rewards, a shop, beds, outfits, decorations, badges, and a cooperative sibling quest.
+- Family progress, audio settings, short-delay preference, and optional event-only AI consent.
+- Character-specific local dialogue and prepared Workers AI response/timing selection with local fallbacks.
+- Installable Safari web app shell and offline asset caching. Worker configuration targets `hola.alphazonelabs.com`.
 
-Artwork uses temporary labels and simple UI. Kitten café, spaced review, speaking assessment, sibling quests, and expanded curriculum remain planned.
+Artwork remains placeholders. External API activation is deferred: Workers AI is wired in code but disabled by default. The production hostname is configured, not yet deployed from this workspace because Cloudflare authentication is unavailable. See [deployment instructions](docs/DEPLOYMENT.md).
 
 ## Run
-
-Install Node.js LTS, clone this repository, then:
 
 ```sh
 npm ci
 npm start
 ```
 
-Scan with compatible Expo Go on iPhone or iPad. Turn silent mode off for Spanish audio. Voice quality and available voices depend on the device. Local profiles do not sync between phones and tablets. No account, backend, analytics, or audio recording is used. Removing the app can remove saved progress.
+Use a compatible Expo Go for native testing. For the complete web/Worker build:
 
-## Checks
+```sh
+npm run build:web
+npm run dev
+```
+
+## Validate
 
 ```sh
 npm run typecheck
 npm run lint
 npm test
-npx expo export --platform ios
+npm run build:web
+npm run worker:check
+npx expo export --platform ios --output-dir dist-ios
 ```
-
-Physical-device play testing and signed iOS distribution are still required. A successful bundle export does not validate device audio, keyboard layout, or persistence on an actual iPhone.
 
 ## Structure
 
-- `src/app/`: Expo Router screens
-- `src/components/`: accessible responsive UI primitives
-- `src/game/content.ts`: typed, independent challenge content
-- `src/game/model.ts`: progress, validation, and reward rules
-- `src/game/store.tsx`: versioned local saves, hydration protection, serialized writes
-- `tests/`: profile isolation, save validation, completion and replay reward checks
-- `docs/ROADMAP.md`: gameplay direction and future phases
+- `src/app/`: profile, journey, mission, practice, games, sanctuary, family, and settings routes
+- `src/components/`: reusable UI, exercise engine, character timing, and offline registration
+- `src/game/content.ts`: curriculum, mission definitions, and shop inventory
+- `src/game/model.ts`: progress, review scheduling, migration, validation, and reward rules
+- `src/game/store.tsx`: hydration protection and serialized local saves
+- `src/game/dialogue.ts`: character event types and approved dialogue
+- `worker/index.ts`: static hosting, health endpoint, validated AI response director
+- `wrangler.jsonc`: production/custom domain and isolated preview environment
+- `scripts/`: clean web export, offline precache, local Worker preview
+- `tests/`: curriculum consistency, migration, progression, rewards, review, and Worker guardrails
 
-The family overview is intentionally shared and has no parent PIN. Stored nicknames and learning progress are unencrypted local data; do not store sensitive information. Corrupt saves are preserved and blocked from automatic overwrite; load failures offer a retry.
+Progress is stored only on the current device/browser and is not encrypted. Back up before moving devices or clearing storage. There are no ads, purchases, public chat, public leaderboards, or cloud profile services. The family view is shared and not PIN-protected. Native signing, real-device checks, live AI verification, and artwork remain release work.

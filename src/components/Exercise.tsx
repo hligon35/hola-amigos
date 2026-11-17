@@ -1,0 +1,209 @@
+import { useEffect, useRef, useState } from "react";
+import { Text, TextInput, View } from "react-native";
+import * as Speech from "expo-speech";
+import { normalize, personalize, type Challenge } from "../game/content";
+import { Action, Body, Card, Title, s } from "./ui";
+import { useGame } from "../game/store";
+import { Character } from "./Character";
+export function Exercise({
+  q,
+  name,
+  guided,
+  solved = false,
+  onAnswer,
+  onHelp,
+  onNext,
+  mission,
+  review = false,
+}: {
+  q: Challenge;
+  name: string;
+  guided: boolean;
+  solved?: boolean;
+  onAnswer: (correct: boolean, helped: boolean) => void;
+  onHelp: () => void;
+  onNext: () => void;
+  mission: string;
+  review?: boolean;
+}) {
+  const { save } = useGame();
+  const [phase, setPhase] = useState<"learn" | "try">(
+    solved || review ? "try" : "learn",
+  );
+  const [words, setWords] = useState<number[]>([]);
+  const [input, setInput] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const [hint, setHint] = useState(false);
+  const [correct, setCorrect] = useState(solved);
+  const [transcript, setTranscript] = useState(false);
+  const [audioError, setAudioError] = useState("");
+  const [spelling, setSpelling] = useState("");
+  const submitted = useRef(solved);
+  useEffect(
+    () => () => {
+      void Speech.stop();
+    },
+    [],
+  );
+  const text = (v: string) => personalize(v, name);
+  const speak = () => {
+    void Speech.stop();
+    Speech.speak(text(q.spanish), {
+      language: "es-MX",
+      rate: 0.78,
+      onError: () =>
+        setAudioError("Audio is unavailable. Use Show words to keep playing."),
+    });
+  };
+  const submit = (value: string) => {
+    if (submitted.current) return;
+    const ok = normalize(value) === normalize(text(q.answer));
+    submitted.current = ok;
+    onAnswer(ok, hint || transcript);
+    setCorrect(ok);
+    setFeedback(ok ? "¡Muy bien!" : "Let’s try again. Your progress is safe.");
+    if (ok && value.trim() !== text(q.answer)) setSpelling(text(q.answer));
+  };
+  return (
+    <View style={{ gap: 18 }}>
+      <Card>
+        {phase === "learn" ? (
+          <>
+            <Title>Discover: {q.skill}</Title>
+            <Body>{text(q.spanish)}</Body>
+            {guided && <Body>{text(q.meaning)}</Body>}
+            {save.settings.audio && (
+              <Action label="Listen to the Spanish" secondary onPress={speak} />
+            )}
+            <Body>Say it out loud if you like. Speaking is optional.</Body>
+            <Action
+              label="Ready to try"
+              onPress={() => {
+                void Speech.stop();
+                setPhase("try");
+              }}
+            />
+          </>
+        ) : (
+          <>
+            <Title>{q.prompt}</Title>
+            {q.kind === "listen" && save.settings.audio && (
+              <Action label="Listen again" secondary onPress={speak} />
+            )}
+            {q.kind === "listen" && (
+              <Action
+                label={transcript ? "Words shown" : "Show words · use a clue"}
+                secondary
+                disabled={transcript || correct}
+                onPress={() => {
+                  setTranscript(true);
+                  onHelp();
+                }}
+              />
+            )}
+            {transcript && <Body>{text(q.spanish)}</Body>}
+            {q.kind === "cloze" ? (
+              <>
+                <TextInput
+                  accessibilityLabel="Your Spanish answer"
+                  placeholder="Type your answer"
+                  autoCorrect={false}
+                  autoCapitalize="none"
+                  value={input}
+                  onChangeText={setInput}
+                  editable={!correct}
+                  style={s.input}
+                  onSubmitEditing={() => {
+                    if (input.trim()) submit(input);
+                  }}
+                />
+                <Action
+                  label="Check answer"
+                  disabled={!input.trim() || correct}
+                  onPress={() => submit(input)}
+                />
+              </>
+            ) : q.kind === "sentence" ? (
+              <>
+                <Body>
+                  {words.length
+                    ? words.map((i) => text(q.options[i])).join(" ")
+                    : "Tap each word in order."}
+                </Body>
+                <View style={s.wrap}>
+                  {q.options.map((o, i) => (
+                    <Action
+                      key={i}
+                      label={text(o)}
+                      secondary
+                      disabled={correct || words.includes(i)}
+                      onPress={() => setWords((w) => [...w, i])}
+                    />
+                  ))}
+                </View>
+                <Action
+                  label="Check sentence"
+                  disabled={correct || words.length !== q.options.length}
+                  onPress={() =>
+                    submit(words.map((i) => text(q.options[i])).join(" "))
+                  }
+                />
+                <Action
+                  label="Start sentence again"
+                  secondary
+                  disabled={correct}
+                  onPress={() => setWords([])}
+                />
+              </>
+            ) : (
+              q.options.map((o) => (
+                <Action
+                  key={o}
+                  label={text(o)}
+                  disabled={correct}
+                  onPress={() => submit(text(o))}
+                />
+              ))
+            )}
+            {!!feedback && (
+              <Text accessibilityRole="alert" style={s.body}>
+                {feedback}
+              </Text>
+            )}
+            {!!spelling && <Body>Spanish spelling: {spelling}</Body>}
+            {hint && <Body>{q.hint}</Body>}
+            <Action
+              label="Give me a clue"
+              secondary
+              disabled={correct || hint}
+              onPress={() => {
+                setHint(true);
+                onHelp();
+              }}
+            />
+            {correct && (
+              <Action
+                label="Continue"
+                onPress={() => {
+                  if (submitted.current) {
+                    submitted.current = false;
+                    void Speech.stop();
+                    onNext();
+                  }
+                }}
+              />
+            )}
+          </>
+        )}
+        {!!audioError && <Body>{audioError}</Body>}
+      </Card>
+      {phase === "try" && (
+        <Character
+          key={`${q.id}-${feedback}`}
+          event={correct ? "correct" : feedback ? "retry" : "welcome"}
+          mission={mission}
+        />
+      )}
+    </View>
+  );
+}

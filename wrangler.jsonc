@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hola-amigos",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-16",
+  "workers_dev": true,
+  "routes": [{ "pattern": "hola.alphazonelabs.com", "custom_domain": true }],
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": true },
+  "ai": { "binding": "AI" },
+  "ratelimits": [{ "name": "DIALOGUE_LIMITER", "namespace_id": "681735921", "simple": { "limit": 12, "period": 60 } }],
+  "vars": { "APP_ORIGIN": "https://hola.alphazonelabs.com", "AI_ENABLED": "false", "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast" },
+  "observability": { "enabled": false },
+  "env": {
+    "preview": {
+      "name": "hola-amigos-preview",
+      "routes": [],
+      "ai": { "binding": "AI" },
+      "ratelimits": [{ "name": "DIALOGUE_LIMITER", "namespace_id": "681735922", "simple": { "limit": 12, "period": 60 } }],
+      "vars": { "AI_ENABLED": "false", "AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast" }
+    }
+  }
+}

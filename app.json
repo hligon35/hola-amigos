@@ -2,7 +2,7 @@
   "expo": {
     "name": "\u00a1Hola, Amigos!",
     "slug": "hola-amigos",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "orientation": "default",
     "userInterfaceStyle": "light",
     "ios": {
@@ -11,6 +11,10 @@
     "plugins": [
       "expo-router"
     ],
-    "scheme": "hola-amigos"
+    "scheme": "hola-amigos",
+    "web": {
+      "output": "single",
+      "name": "\u00a1Hola, Amigos!"
+    }
   }
 }

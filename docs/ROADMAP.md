@@ -50,3 +50,7 @@ Family: parent progress view and cooperative sibling quests with individual goal
 ## Implementation update
 
 Profiles, local persistence, adjustable English support, companion choice, five dock challenges, device Spanish speech, saved mission position, rescue completion, one-time reward, pet naming, bed selection, and family attempt counts are implemented. Challenges are data-driven. Sanctuary currently uses text and simple controls. Automatic spaced review, full map scenes, food activities, sibling quests, and artwork remain future work.
+
+## Pre-artwork implementation milestone
+
+Six chapters and 35 challenges now use a shared exercise engine. Sequential unlocks, saved solved state, migration, recall scheduling, practice matching/listening, daily goals, sibling quest rewards, badges, shop/equipment, pet care, and validated backup/restore are implemented. Distinct character voices support timed local dialogue and an optional Workers AI director. The Worker serves the exported app, includes production/custom-domain and preview configs, and supports offline assets. AI activation and live Cloudflare deployment require account access. Free-form chat, automated pronunciation scoring, cloud sync, native distribution, and custom artwork are not claimed as implemented.

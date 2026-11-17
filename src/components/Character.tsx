@@ -1,0 +1,111 @@
+import { useEffect, useState } from "react";
+import { Platform } from "react-native";
+import { useGame } from "../game/store";
+import {
+  localDialogue,
+  validDialogue,
+  type Character as CharacterName,
+  type GameEvent,
+} from "../game/dialogue";
+import { Action, Body, Card } from "./ui";
+import * as Speech from "expo-speech";
+export function Character({
+  event,
+  mission = "dock",
+  character = "axolotl",
+}: {
+  event: GameEvent;
+  mission?: string;
+  character?: CharacterName;
+}) {
+  const { save } = useGame();
+  const [response, setResponse] = useState<{
+    key: string;
+    text: string;
+  } | null>(null);
+  const responseKey = `${event}/${mission}/${character}/${save.settings.ai}/${save.settings.reducedMotion}`;
+  const line = response?.key === responseKey ? response.text : "";
+  useEffect(() => {
+    let live = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const controller = new AbortController();
+    const started = Date.now();
+    const fallback = localDialogue(event,undefined,character);
+    const deadline = setTimeout(() => controller.abort(), 2200);
+    const run = async () => {
+      let result = fallback;
+      if (save.settings.ai) {
+        try {
+          const base =
+            Platform.OS === "web"
+              ? ""
+              : (process.env.EXPO_PUBLIC_API_BASE_URL ??
+                "https://hola.alphazonelabs.com");
+          const response = await fetch(`${base}/api/dialogue`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              event,
+              character,
+              mission,
+              streakBand: "learning",
+            }),
+            signal: controller.signal,
+          });
+          if (response.ok) {
+            const data: unknown = await response.json();
+            if (validDialogue(data, event, character)) result = data;
+          }
+        } catch {
+          /* Local dialogue keeps the game playable offline. */
+        }
+      }
+      clearTimeout(deadline);
+      if (!live) return;
+      timer = setTimeout(
+        () => {
+          if (live) setResponse({ key: responseKey, text: result.line });
+        },
+        save.settings.reducedMotion
+          ? 0
+          : Math.max(0, result.delayMs - (Date.now() - started)),
+      );
+    };
+    void run();
+    return () => {
+      live = false;
+      clearTimeout(deadline);
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [
+    event,
+    mission,
+    character,
+    save.settings.ai,
+    save.settings.reducedMotion,
+    responseKey,
+  ]);
+  return (
+    <Card>
+      <Body>
+        {character === "axolotl"
+          ? "Your axolotl companion"
+          : character === "keeper"
+            ? "The market keeper"
+            : `Your ${character} friend`}
+      </Body>
+      <Body>{line || "Thinking…"}</Body>
+      {save.settings.audio && !!line && (
+        <Action
+          label="Hear your friend"
+          secondary
+          onPress={() => {
+            void Speech.stop();
+            Speech.speak(line, { language: "en-US", rate: 0.9 });
+          }}
+        />
+      )}
+    </Card>
+  );
+}
