@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "\u00a1Hola, Amigos!",
+    "name": "¡Hola, Amigos!",
     "slug": "hola-amigos",
     "version": "0.3.0",
     "orientation": "default",
@@ -27,7 +27,7 @@
     "scheme": "hola-amigos",
     "web": {
       "output": "single",
-      "name": "\u00a1Hola, Amigos!"
+      "name": "¡Hola, Amigos!"
     },
     "runtimeVersion": {
       "policy": "fingerprint"
@@ -35,7 +35,24 @@
     "updates": {
       "enabled": true,
       "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/f7ef97dc-ab2d-4a5e-973c-8c51a2f2375b"
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "f7ef97dc-ab2d-4a5e-973c-8c51a2f2375b"
+      }
+    },
+    "owner": "azlabsllc-prod",
+    "android": {
+      "permissions": [
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
     }
   }
 }
