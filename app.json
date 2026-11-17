@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "\u00a1Hola, Amigos!",
+    "slug": "hola-amigos",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    }
+  }
+}

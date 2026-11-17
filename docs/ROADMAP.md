@@ -1,0 +1,48 @@
+# Gameplay and implementation roadmap
+
+## Product direction
+
+Beginner Spanish for two siblings aged 9 and 12, with separate progress and adjustable support rather than fixed age gates. Short tap-to-explore adventures for iPhone and iPad. Interests: puppies, kittens, axolotls, avatar customization, and lovable mischievous original creatures. Use original characters and assets.
+
+Core loop: explore → learn → use Spanish in a mission → earn rewards → revisit skills.
+
+## First playable mission
+
+1. Choose a profile, avatar, and axolotl companion.
+2. Arrive at Critter Cove and meet a puppy.
+3. Hear and practice hola, me llamo…, and ¿cómo te llamas?
+4. Assemble an introduction; speaking can be skipped.
+5. Learn three colors and find la pelota roja.
+6. Receive helpful clues and unlimited retries.
+7. Rescue and name the puppy; earn a sanctuary bed.
+8. Complete recall prompts; schedule weaker skills for future review.
+
+## Modules
+
+Keep curriculum/content independent of UI. Define typed skill, exercise, mission, reward, pet, and progress data. Exercise renderers support matching, listening selection, sentence ordering, and recall first. Add speaking and interactive stories later.
+
+Adventure: map, mission objectives, scenes, and unlocks.
+Sanctuary: pet care, rooms, outfits, and decorations tied to learned Spanish.
+Practice: focused mini-games and review.
+Family: parent progress view and cooperative sibling quests with individual goals.
+
+## Implementation order
+
+1. Foundation (current): Expo/TypeScript starter, adaptive layout, documented scope.
+2. Profiles and content: local saved profiles, typed curriculum, lesson engine, correct/incorrect feedback and hints.
+3. First playable adventure: dock scene, greeting and color challenges, rescue, reward inventory, save/resume.
+4. Learning progression: recall-based mastery, spaced review, more exercise types, Spanish audio and accessible controls.
+5. Sanctuary and family: customization, parent view, cooperative quests, more worlds.
+6. Polish and delivery: offline behavior, device checks, accessibility, install/update workflow.
+7. Artwork last: original characters, islands, pets, animations, app icon, and sound polish replace temporary shapes and labels.
+
+## Principles and acceptance goals
+
+- Spanish must drive mission actions; decorative tapping alone does not count as learning.
+- Keep player progress isolated, persistent across relaunches, and resilient to interrupted lessons.
+- Grant mission rewards once; replays remain available.
+- Helpful retries; no lost lives, neglected pets, or erased achievements for missing days.
+- Optional speaking, readable text, audio replay, reduced motion, and touch-friendly controls.
+- No public chat, ads, purchases, or public leaderboards in the personal version.
+- Do not claim pronunciation assessment until a real, tested service is integrated.
+- Artwork is replaceable without rewriting learning or progression logic.
