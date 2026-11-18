@@ -8,7 +8,9 @@ import {
   type Challenge,
 } from "../game/content";
 import { teachingNote } from "../game/teaching";
+import { lessonArt } from "../game/artwork";
 import { Action, Body, Card, Title, s } from "./ui";
+import { Artwork } from "./Artwork";
 import { useGame } from "../game/store";
 import { useFeedback } from "./FeedbackProvider";
 import { Burst, FeedbackPanel, Reaction } from "./Playful";
@@ -67,6 +69,8 @@ export function Exercise({
     [],
   );
   const text = (v: string) => personalize(v, name);
+  // Illustrations appear while learning and after success; never beside open answer choices.
+  const illustration = lessonArt(mission, q.id);
   const speak = async () => {
     const token = ++speechToken.current;
     void Speech.stop();
@@ -117,6 +121,11 @@ export function Exercise({
             <>
               <Title>Discover: {q.skill}</Title>
               <Body>{teachingNote(q)}</Body>
+              {illustration && (
+                <View style={{ alignItems: "center" }}>
+                  <Artwork source={illustration} size={128} />
+                </View>
+              )}
               <Body>{text(q.spanish)}</Body>
               {guided && <Body>{text(q.meaning)}</Body>}
               {save.settings.audio && (
@@ -245,6 +254,11 @@ export function Exercise({
               )}
               {!!feedback && (
                 <FeedbackPanel success={correct}>
+                  {correct && illustration && (
+                    <View style={{ alignItems: "center" }}>
+                      <Artwork source={illustration} size={104} />
+                    </View>
+                  )}
                   <Text style={s.body}>
                     {correct
                       ? "You helped your friend!"

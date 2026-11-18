@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
+import { Pressable, StyleSheet, Switch, Text, View, type ImageSourcePropType } from "react-native";
+import { Artwork } from "./Artwork";
 import { colors, layout } from "./theme";
 
 function Label({ label, description }: { label: string; description?: string }) {
@@ -21,11 +22,12 @@ export function ToggleRow({ label, description, value, onValueChange }: {
   </SettingRow>;
 }
 
-export function ButtonRow({ label, description, icon = "chevron-right", onPress, disabled = false, selected }: {
-  label: string; description?: string; icon?: keyof typeof MaterialIcons.glyphMap; onPress: () => void; disabled?: boolean; selected?: boolean;
+export function ButtonRow({ label, description, icon = "chevron-right", artwork, onPress, disabled = false, selected }: {
+  label: string; description?: string; icon?: keyof typeof MaterialIcons.glyphMap; artwork?: ImageSourcePropType; onPress: () => void; disabled?: boolean; selected?: boolean;
 }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled, ...(selected === undefined ? {} : { selected }) }}
     disabled={disabled} onPress={onPress} style={({ pressed }) => [styles.row, selected && styles.selected, disabled && { opacity: 0.5 }, pressed && { backgroundColor: colors.lavender }]}>
+    {artwork && <Artwork source={artwork} size={40} />}
     <Label label={label} description={description} />
     <View style={styles.control}><MaterialIcons name={selected ? "check-circle" : icon} size={24} color={colors.purpleDark} /></View>
   </Pressable>;

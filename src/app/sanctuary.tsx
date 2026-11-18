@@ -42,7 +42,7 @@ function SanctuaryContent({ p }: { p: Player }) {
       </ScrollView>
       <PetCard key={active.mission} pet={active} p={p} change={change} audio={save.settings.audio} />
     </> : <Card color={colors.mint}>
-      <View style={{ alignItems: "center" }}><Artwork source={artwork.house} size={150} /></View>
+      <View style={{ alignItems: "center" }}><Artwork source={artwork.emptyPet} size={150} /></View>
       <Body>Your first puppy is waiting at the dock. Finish the rescue to welcome your friend home.</Body>
       <Action label="Meet your first friend" onPress={() => router.push({ pathname: "/explore", params: { id: p.id } })} />
     </Card>}

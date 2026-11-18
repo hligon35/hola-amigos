@@ -3,6 +3,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { Pressable, Text, TextInput, View } from "react-native";
 import * as Speech from "expo-speech";
 import { Action, Body, Card, Title, s } from "./ui";
+import { Artwork } from "./Artwork";
 import { Mascot, FeedbackPanel, Reaction } from "./Playful";
 import { petKind } from "./SanctuaryScene";
 import { useFeedback } from "./FeedbackProvider";
@@ -11,6 +12,7 @@ import { ButtonRow } from "./SettingsRow";
 import { Sheet } from "./Sheet";
 import { ActivityCard } from "./CompactCards";
 import { colors, layout } from "./theme";
+import { activities, bedArt, outfitArt, shopArt } from "../game/artwork";
 import { careFor, dayKey, type Pet, type Player } from "../game/model";
 import { items, getMission } from "../game/content";
 export function PetCard({
@@ -68,7 +70,11 @@ export function PetCard({
               style={{ flex: 1, minHeight: 82, borderRadius: 17, borderWidth: 1, borderColor: colors.line,
                 backgroundColor: done.includes(c) ? colors.mint : activity === c ? colors.lavender : colors.white,
                 alignItems: "center", justifyContent: "center", gap: 7, padding: 8 }}>
-              <MaterialIcons name={done.includes(c) ? "check-circle-outline" : c === "food" ? "restaurant" : c === "play" ? "sports-baseball" : "dark-mode"} size={24} color={colors.purpleDark} />
+              <View style={{ width: 34, height: 34, alignItems: "center", justifyContent: "center" }}>
+                {done.includes(c)
+                  ? <MaterialIcons name="check-circle-outline" size={24} color={colors.purpleDark} />
+                  : <Artwork source={c === "food" ? activities.eat : c === "play" ? activities.play : activities.rest} size={34} />}
+              </View>
               <Text style={{ fontSize: 13, color: colors.ink, fontWeight: "800", textAlign: "center" }}>{c === "food" ? "Snack" : c === "play" ? "Play" : "Rest"}</Text>
             </Pressable>
           ))}
@@ -122,6 +128,13 @@ export function PetCard({
           {panel === "training" && <PetTraining player={p} mission={pet.mission} change={change} />}
         </Sheet>
         <Sheet visible={panel === "wardrobe"} title={`${pet.name}’s cozy corner`} onClose={() => setPanel(null)}>
+          <View style={{ flexDirection: "row", justifyContent: "center", gap: 16 }}>
+            {bedArt(pet.bed) && <Artwork source={bedArt(pet.bed)!} size={76} label={pet.bed} />}
+            {outfitArt(pet.mission, pet.outfit) && (
+              <Artwork source={outfitArt(pet.mission, pet.outfit)!} size={76}
+                label={`${items.find((x) => x.id === pet.outfit)?.name} fitted for ${pet.name}`} />
+            )}
+          </View>
           <Body>{pet.bed} · {items.find((x) => x.id === pet.outfit)?.name ?? "No outfit"}</Body>
             <TextInput
               accessibilityLabel={`New name for ${pet.name}`}
@@ -157,6 +170,7 @@ export function PetCard({
               <ButtonRow
                 key={item.id}
                 label={`Use ${item.name}`}
+                artwork={shopArt(item.id)}
                 onPress={() =>
                   change((x) => ({
                     ...x,
