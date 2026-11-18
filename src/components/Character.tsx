@@ -145,7 +145,7 @@ export function Character({
             await Speech.stop();
             if (generation !== speechGeneration.current) return;
             const role: SpeechRole = character === "axolotl" && companion
-              ? `companion-${companion.trim().split(/\\s+/)[0].toLowerCase()}` as SpeechRole
+              ? `companion-${companion.trim().split(/\s+/)[0].toLowerCase()}` as SpeechRole
               : character;
             const profile = speechProfiles[role] ?? speechProfiles[character];
             const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
