@@ -1,0 +1,18 @@
+{
+  "id": "drink",
+  "path": "assets/Artwork/activities/drink.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "5764e1e299d823924668ed38f27f916d214c0a353f5c53a38c4c050a1d627339",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-fdf28c1a-6bb5-4b84-a096-ef5733c3fa5d.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "353ab0913443580aa0c9dd46b0115fab72d0de00dc7c74c93b40b880b89f2629",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. Approved dock puppy lowering muzzle to drink clear water from a teal bowl, visible water surface, calm posture. Export target 1024 by 1024.",
+  "references": [
+    "existing-style-reference.png",
+    "pet-dock-neutral.png"
+  ]
+}

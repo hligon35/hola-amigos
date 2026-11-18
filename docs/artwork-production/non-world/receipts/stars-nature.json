@@ -1,0 +1,12 @@
+{
+  "id": "stars-nature",
+  "path": "assets/Artwork/equipment/stars-nature.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "94509c791cdeea1a5dde37a76813e77e5ef3628ac39e0cae64ce6d52bd6e100d",
+  "mode": "reuse",
+  "recipe": 2,
+  "reusedFrom": "stars-lagoon",
+  "sourceSha256": "94509c791cdeea1a5dde37a76813e77e5ef3628ac39e0cae64ce6d52bd6e100d",
+  "note": "Same approved species, same neutral-pose canvas and attachment coordinates."
+}

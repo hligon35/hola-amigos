@@ -91,6 +91,8 @@ export const characters: Record<string, Poses> = {
     thinking: require("../../assets/runtime/Market Keeper/task-10/keeper-thinking.png"),
     encouraging: require("../../assets/runtime/Market Keeper/task-10/keeper-encouraging.png"),
     celebrate: require("../../assets/runtime/Market Keeper/task-10/keeper-celebrate.png"),
+    speaking: require("../../assets/runtime/Market Keeper/task-10/keeper-speaking.png"),
+    resting: require("../../assets/runtime/Market Keeper/task-10/keeper-resting.png"),
   },
 };
 

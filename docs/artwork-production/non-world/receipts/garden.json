@@ -1,0 +1,17 @@
+{
+  "id": "garden",
+  "path": "assets/Artwork/equipment/garden.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "adbbb252bb08b20a50bb60334b79afb4afa4fa2d0e9fa2aa78cd36aa80bff664",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-8759d26a-60dc-49e7-bdbe-2606504ddbce.png",
+  "sourceWidth": 1402,
+  "sourceHeight": 1122,
+  "sourceSha256": "7d80cbc48d2cdc7b82d22a79a88f45a6e688fd8b855b7f3116681889298ddf13",
+  "prompt": "One individual original HolaVerse 2D production asset matching reference: clean rounded plum outlines, gentle cel shading, warm coral, teal, lavender and gold. One compact sanctuary garden decoration sprite: curved raised flower bed, coral and lavender flowers, rounded leaves, a few stepping stones and tiny watering can. Three-quarter overhead view. Not an entire world. Transparent background with actual alpha. No text, checkerboard, watermark, contact sheet, environment or interface. Entire subject with 10 percent breathing room.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

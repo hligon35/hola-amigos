@@ -1,0 +1,17 @@
+{
+  "id": "cozy-bed",
+  "path": "assets/Artwork/equipment/cozy-bed.png",
+  "width": 1024,
+  "height": 768,
+  "sha256": "f4fb23091ce328159af7440b20bfd30f787680c16b9eed82663f2dcb219cf2e9",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-9a7c0aab-9192-48da-ad3c-cbf745ad177b.png",
+  "sourceWidth": 1402,
+  "sourceHeight": 1122,
+  "sourceSha256": "0470e78c5e5611ba8c2e7e349832bcdacd264ddc65a50f042248c4f9831d49c0",
+  "prompt": "One individual original HolaVerse 2D production asset, matching image1 style: clean rounded plum outlines, gentle cel shading, warm coral, teal, lavender and gold. One empty cozy oval pet bed, coral padded rim, lavender quilted cushion, teal seam accents, three-quarter front view, no pet, no floor. Preserve reference identity, proportions and colors. Transparent background with actual alpha. No words, labels, checkerboard, watermarks, contact sheet, environment or interface. Whole subject with 10 percent breathing room.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

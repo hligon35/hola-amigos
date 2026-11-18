@@ -1,0 +1,12 @@
+{
+  "id": "pwa-maskable",
+  "path": "assets/Artwork/brand/pwa-maskable.png",
+  "width": 512,
+  "height": 512,
+  "sha256": "6cb5ed11bb5cf274284c0e4622353a25546ebdec733d7489361884324021a452",
+  "mode": "derive",
+  "recipe": 2,
+  "sourceFile": "logo-mark.svg",
+  "sourceSha256": "dd6ea4a699e890c41c914b161f24c6dd3d0dc910742561e6ddfc85bcd9610265",
+  "note": "Opaque purple background; entire symbol fits within the central 80% safe circle."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "food",
+  "path": "assets/Artwork/vocabulary/food.png",
+  "width": 768,
+  "height": 768,
+  "sha256": "096b9a64aab081d3e2aff72be584a0e2886c6b16aa06cb62814ddbaf1380eb04",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-a0f32a9d-f67d-423f-b1c0-20f2a7b543cf.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "85e5a30c7280d00a0491288d1ce25efe52f6e6faec04ff5b469634c87c60fdc5",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. One coral pet-food bowl filled with clear brown kibble, no other food or character. Export target 768 by 768.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

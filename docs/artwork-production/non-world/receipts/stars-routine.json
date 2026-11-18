@@ -1,0 +1,12 @@
+{
+  "id": "stars-routine",
+  "path": "assets/Artwork/equipment/stars-routine.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "c028f8f7cb1ff0425b38fd59ad30b280ded5d47afb3d4f49f4516309c69066ba",
+  "mode": "reuse",
+  "recipe": 2,
+  "reusedFrom": "stars-dock",
+  "sourceSha256": "c028f8f7cb1ff0425b38fd59ad30b280ded5d47afb3d4f49f4516309c69066ba",
+  "note": "Same approved species, same neutral-pose canvas and attachment coordinates."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ocean-bed",
+  "path": "assets/Artwork/equipment/ocean-bed.png",
+  "width": 1024,
+  "height": 768,
+  "sha256": "00bca96b09d55c8b1530943c165eb71f22bf81c688626e7f2bff4062bd221773",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-28d4964c-9031-4173-adc4-9085a7de862c.png",
+  "sourceWidth": 1402,
+  "sourceHeight": 1122,
+  "sourceSha256": "c585ffb620cea3f085991d389d84dfc9c5f76977ea76ac9a06e5636f654bd6e2",
+  "prompt": "One individual original HolaVerse 2D production asset, matching image1 style: clean rounded plum outlines, gentle cel shading, warm coral, teal, lavender and gold. One empty ocean-themed oval pet bed, turquoise padded rim with one small seashell ornament, lavender cushion, three-quarter front view, no pet, no floor. Preserve reference identity, proportions and colors. Transparent background with actual alpha. No words, labels, checkerboard, watermarks, contact sheet, environment or interface. Whole subject with 10 percent breathing room.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

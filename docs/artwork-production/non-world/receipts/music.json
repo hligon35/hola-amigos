@@ -1,0 +1,17 @@
+{
+  "id": "music",
+  "path": "assets/Artwork/vocabulary/music.png",
+  "width": 768,
+  "height": 768,
+  "sha256": "69fb3f23c267393a032af1b3682190b8ae89b91bc8f84b167278641ab1b5d555",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-ba00cbf4-1dc2-41aa-a483-db4ef682e723.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "5d98dbf74ef14434ed9e0a0a00f3eb3d6dc211d90365443b6862db228fd02c00",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. One small warm wooden acoustic guitar with two floating simple gold musical notes. No lettering, no hands, no background. Export target 768 by 768.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

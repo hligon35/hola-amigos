@@ -1,0 +1,17 @@
+{
+  "id": "milk",
+  "path": "assets/Artwork/vocabulary/milk.png",
+  "width": 768,
+  "height": 768,
+  "sha256": "7c3a88eaf3d6c7bca7cbc1173a9356b70a4e866f3172ad9820853b4f51f1242b",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-8f00ab4a-388d-4770-9ea9-1de09d1b9de2.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "9785052525f6cf91b1dc3bc10f16ac02aafb1a3161809d2e0ed2e2ebda486ef4",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. One low lavender bowl containing opaque white milk, no glass, no character. Export target 768 by 768.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

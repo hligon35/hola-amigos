@@ -1,0 +1,17 @@
+{
+  "id": "ball-green",
+  "path": "assets/Artwork/vocabulary/ball-green.png",
+  "width": 768,
+  "height": 768,
+  "sha256": "c1247dd374243d41fa2d3d1fccffa358e07ee679bc12779753820d57b05d1a30",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-2bd0923b-de72-4e9f-a8e7-bf2fb2e90024.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "23d3cad0fd0eb496d37d35d4e354b75b0e96cc6baba3f5b14a5de8c479a3553c",
+  "prompt": "Edit image 1. Change only the BLUE ball fill to solid opaque green. Preserve its exact circular silhouette, dark plum outline, white shine, simple cel-shaded form and all framing. The ball itself must be 100% opaque everywhere inside its outer outline, including its entire center: alpha 255 throughout the filled circle. Only the outside background is transparent. No holes, no translucent center, no dark central patch, no new shapes or decorations. One plain solid green toy ball for teaching colors, no text.",
+  "references": [
+    "exec-0fb0c2bb-0e3f-4a96-9e7d-035e0cf87ee4.png"
+  ]
+}

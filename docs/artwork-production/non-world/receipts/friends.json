@@ -1,0 +1,19 @@
+{
+  "id": "friends",
+  "path": "assets/Artwork/activities/friends.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "d825acc8e899d2d8cdd32b2efa1e2c5513e6c263e05ded1fccd0ee638065d176",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-6c5ab92d-2c0a-465b-9f45-9064006f5bf8.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "f2dc54cb087a655bcc8152681b50ab58f5467ee86f1a590d77197b4844c72657",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. Approved dock puppy gently helping approved cafe kitten step onto one low rounded stone, supportive friendship, full bodies, no dangerous drop, no background. Export target 1024 by 1024.",
+  "references": [
+    "existing-style-reference.png",
+    "pet-dock-neutral.png",
+    "pet-cafe-neutral.png"
+  ]
+}

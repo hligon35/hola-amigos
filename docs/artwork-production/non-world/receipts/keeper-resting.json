@@ -1,0 +1,18 @@
+{
+  "id": "keeper-resting",
+  "path": "assets/Artwork/Market Keeper/task-10/keeper-resting.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "eb665386cd8d6afc21e85ac844ddd74e51d8a3cbb1e552697d48841b7e972a7c",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-86b3f492-5ce5-4fae-b84b-4cb65b8b8a70.png",
+  "sourceWidth": 1199,
+  "sourceHeight": 1312,
+  "sourceSha256": "1d1c66fb98a7c0c96cdc7c3e7b2d34471aa07fa5360500d402c6b53585bea10f",
+  "prompt": "One individual original HolaVerse 2D production asset, matching image1 style: clean rounded plum outlines, gentle cel shading, warm coral, teal, lavender and gold. Exact market keeper from image2, same face, hair and clothes, full body sitting relaxed on one simple low wooden stool with hands in lap, kind peaceful expression, entire shoes visible. Preserve reference identity, proportions and colors. Transparent background with actual alpha. No words, labels, checkerboard, watermarks, contact sheet, environment or interface. Whole subject with 10 percent breathing room.",
+  "references": [
+    "existing-style-reference.png",
+    "keeper-neutral.png"
+  ]
+}

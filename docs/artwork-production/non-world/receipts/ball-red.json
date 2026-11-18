@@ -1,0 +1,15 @@
+{
+  "id": "ball-red",
+  "path": "assets/Artwork/vocabulary/ball-red.png",
+  "width": 768,
+  "height": 768,
+  "sha256": "089f8a87deb50eea05c86cbbb305d58b4cecb19f22a6f486e1eece7e9fdf39ff",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-aed6040d-8ae1-400e-9a6f-b860016b2d47.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "e8d8fff2ea27af6afafd4fca09c9982e0699d80310675dac2f44f55a48053d61",
+  "prompt": "One single plain solid red rubber toy ball for a Spanish color vocabulary lesson. A simple round sphere entirely red, with a small white curved shine and darker red cel shading. Clean dark plum outer outline. IMPORTANT: plain unpatterned monochromatic ball, no bands, no stars, no gold trim, no symbols, no other hue on the surface, no ornament, no stand. The color red must be unambiguous. Original rounded 2D HolaVerse cartoon style. Transparent background with actual alpha, centered circle, 10 percent margin, no words or watermarks. Individual 768 square production asset.",
+  "references": []
+}

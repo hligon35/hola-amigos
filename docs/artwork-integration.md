@@ -12,19 +12,15 @@ The app loads production PNG derivatives from `assets/runtime` through `src/game
 - Rewards: all eight Task 17 masters are connected: five distinct achievement badges, shell currency and closed/open chests. Unclaimed daily and family quests show the closed chest; collected rewards show the open chest. The badge gallery includes earned color artwork and unearned silhouettes tinted from the same masters. World Voyager retains its existing explorer badge. Existing reward rules and saved progress are unchanged.
 - Branding: the source wordmark appears on the welcome screen, the social preview is included in web metadata, and square launcher/browser icon derivatives are regenerated from the existing brand source.
 
-## Missing artwork and fallbacks
+## Available artwork and fallbacks
 
-All seven companion and rescue-pet poses are connected, including Coral’s production resting pose and Sunny’s encouraging pose. The keeper’s speaking/resting poses remain absent; requests use that same character’s neutral production pose. Drafts, captioned alternatives and preview sheets are never imported. Unknown characters or chapters return no artwork, so callers retain their existing fallback.
+All ten production characters now have all seven poses. Coral resting, Sunny encouraging and both keeper poses use dedicated PNGs; the Sanctuary stylist reward uses its dedicated badge. Drafts and preview sheets are never imported. Unknown characters return no artwork, so callers can retain their procedural fallback.
 
-All 81 world exports (four per chapter plus the journey map) are bundled through static imports. Additional avatar variants and captioned illustrations remain available in assets without being shown in unrelated contexts.
+The complete 255-entry static artwork catalog is `assets/Artwork/catalog.json`. It includes all 81 world images, fitted neutral-pose outfits for all 20 chapters, lesson objects, activity spots, sanctuary furniture, closed reward artwork and brand exports. Later chapters reuse the existing approved species and corresponding outfit overlays. `exports/` contains dimension-normalized copies of approved older masters; the original files are preserved.
 
-To add missing poses, add a static entry to the corresponding identity in `characters`. Do not substitute another pet’s identity. `tests/artwork.test.mjs` checks that every referenced file exists, is PNG, excludes drafts/sheets, and preserves identity when poses are missing.
+All 81 world images remain connected through the current chapter integration. Equipment, vocabulary and activity masters are available for their screen integration. Clothing layers fit the exact neutral-pose 1024-square pet canvas, not all seven pose silhouettes. Keep them separate from the pet image. Layered animation rigs and mouth/blink frame sets remain a separate source-art brief.
 
-## Runtime preparation and validation
-
-The registry contains 171 unique display images. World derivatives use PNG palette compression: islands at 256px, opening/rescue vignettes at 480px, environments at 768px, and the tall map at 1536px on its longer edge. Other existing image budgets are preserved; the wordmark SVG is converted to a 576px PNG for native compatibility. Source masters remain intact. The total runtime image payload is about 19 MB rather than the roughly 417 MB of selected originals.
-
-Artwork tests cover every playable chapter, distinct Task 17 masters, transparency and payload limits. Interaction tests cover chapter locks/map navigation, locked badge silhouettes, once-only daily chest collection and the correct rescue scene after a lesson. Mobile rendering checks cover narrow phones, phones and tablets. A physical-device visual review is still needed for final iPhone/iPad approval.
+Run `npm run artwork:prepare` after adding referenced source files. Artwork tests check all seven poses per identity, every catalog path and size, transparency requirements, and runtime image budgets. See `artwork-production/COMPLETION.md` for the delivery breakdown.
 
 ## App icon exports
 

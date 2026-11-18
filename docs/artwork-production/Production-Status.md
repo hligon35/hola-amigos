@@ -1,5 +1,7 @@
 # Production status
 
+**Completion update — November 18, 2026:** All 255 static export entries are now delivered, including the 86 non-world gaps. The current paths and checksums are in `assets/Artwork/catalog.json`; see [COMPLETION.md](COMPLETION.md). The comparison below is the original baseline audit.
+
 81 / 81 world exports saved.
 
 | Kind | Saved | Planned |

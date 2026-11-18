@@ -1,0 +1,976 @@
+[
+  {
+    "id": "companion-coral-resting",
+    "group": "characters",
+    "path": "assets/Artwork/Coral/companion-coral-resting.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "existing"
+  },
+  {
+    "id": "companion-sunny-encouraging",
+    "group": "characters",
+    "path": "assets/Artwork/Sunny/companion-sunny-encouraging.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "existing"
+  },
+  {
+    "id": "keeper-speaking",
+    "group": "characters",
+    "path": "assets/Artwork/Market Keeper/task-10/keeper-speaking.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "keeper-resting",
+    "group": "characters",
+    "path": "assets/Artwork/Market Keeper/task-10/keeper-resting.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "empty-pet",
+    "group": "sanctuary",
+    "path": "assets/Artwork/Scenery/empty-pet.png",
+    "size": [
+      512,
+      512
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "cozy-bed",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/cozy-bed.png",
+    "size": [
+      1024,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "ocean-bed",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/ocean-bed.png",
+    "size": [
+      1024,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "sunny-bed",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/sunny-bed.png",
+    "size": [
+      1024,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "garden",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/garden.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "castle",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/castle.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "bandana-thumbnail",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-thumbnail.png",
+    "size": [
+      512,
+      512
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "bandana-dock",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-dock.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "bandana-cafe",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-cafe.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "bandana-lagoon",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-lagoon.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "bandana-market",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-market.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "bandana-park",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-park.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "bandana-festival",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-festival.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "stars-thumbnail",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-thumbnail.png",
+    "size": [
+      512,
+      512
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "stars-dock",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-dock.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "stars-cafe",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-cafe.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "stars-lagoon",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-lagoon.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "stars-market",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-market.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "stars-park",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-park.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "stars-festival",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-festival.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "ball-red",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/ball-red.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "ball-blue",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/ball-blue.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "ball-yellow",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/ball-yellow.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "ball-green",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/ball-green.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "apple",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/apple.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "bread",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/bread.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "water",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/water.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "milk",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/milk.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "bowl",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/bowl.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "food",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/food.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "bubble",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/bubble.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "family",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/family.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "creature-small",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/creature-small.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "derive"
+  },
+  {
+    "id": "creature-big",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/creature-big.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "derive"
+  },
+  {
+    "id": "music",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/music.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "apple-basket",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/apple-basket.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "shell",
+    "group": "vocabulary",
+    "path": "assets/Artwork/vocabulary/shell.png",
+    "size": [
+      768,
+      768
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "greet",
+    "group": "activities",
+    "path": "assets/Artwork/activities/greet.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "introduce",
+    "group": "activities",
+    "path": "assets/Artwork/activities/introduce.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "thanks",
+    "group": "activities",
+    "path": "assets/Artwork/activities/thanks.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "please",
+    "group": "activities",
+    "path": "assets/Artwork/activities/please.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "hungry",
+    "group": "activities",
+    "path": "assets/Artwork/activities/hungry.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "drink",
+    "group": "activities",
+    "path": "assets/Artwork/activities/drink.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "eat",
+    "group": "activities",
+    "path": "assets/Artwork/activities/eat.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "play",
+    "group": "activities",
+    "path": "assets/Artwork/activities/play.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "rest",
+    "group": "activities",
+    "path": "assets/Artwork/activities/rest.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "happy",
+    "group": "activities",
+    "path": "assets/Artwork/activities/happy.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "friends",
+    "group": "activities",
+    "path": "assets/Artwork/activities/friends.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "directions",
+    "group": "activities",
+    "path": "assets/Artwork/activities/directions.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "generate"
+  },
+  {
+    "id": "sanctuary-stylist",
+    "group": "rewards",
+    "path": "assets/Artwork/Badges and Rewards/badge-sanctuary-stylist.png",
+    "size": [
+      512,
+      512
+    ],
+    "status": "exported",
+    "mode": "existing"
+  },
+  {
+    "id": "reward-closed",
+    "group": "rewards",
+    "path": "assets/Artwork/exports/rewards/reward-closed.png",
+    "size": [
+      512,
+      512
+    ],
+    "status": "exported",
+    "mode": "existing"
+  },
+  {
+    "id": "logo-mark",
+    "group": "brand",
+    "path": "assets/Artwork/brand/logo-mark.svg",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "vector"
+  },
+  {
+    "id": "splash-emblem",
+    "group": "brand",
+    "path": "assets/Artwork/brand/splash-emblem.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "derive"
+  },
+  {
+    "id": "pwa-maskable",
+    "group": "brand",
+    "path": "assets/Artwork/brand/pwa-maskable.png",
+    "size": [
+      512,
+      512
+    ],
+    "status": "exported",
+    "mode": "derive"
+  },
+  {
+    "id": "bandana-home",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-home.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-cafe"
+  },
+  {
+    "id": "bandana-routine",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-routine.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-dock"
+  },
+  {
+    "id": "bandana-travel",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-travel.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-dock"
+  },
+  {
+    "id": "bandana-cooking",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-cooking.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-cafe"
+  },
+  {
+    "id": "bandana-school",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-school.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-lagoon"
+  },
+  {
+    "id": "bandana-health",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-health.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-dock"
+  },
+  {
+    "id": "bandana-nature",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-nature.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-lagoon"
+  },
+  {
+    "id": "bandana-community",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-community.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-cafe"
+  },
+  {
+    "id": "bandana-stories",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-stories.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-lagoon"
+  },
+  {
+    "id": "bandana-opinions",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-opinions.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-dock"
+  },
+  {
+    "id": "bandana-future",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-future.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-cafe"
+  },
+  {
+    "id": "bandana-culture",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-culture.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-lagoon"
+  },
+  {
+    "id": "bandana-solutions",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-solutions.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-dock"
+  },
+  {
+    "id": "bandana-reflection",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/bandana-reflection.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "bandana-cafe"
+  },
+  {
+    "id": "stars-home",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-home.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-cafe"
+  },
+  {
+    "id": "stars-routine",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-routine.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-dock"
+  },
+  {
+    "id": "stars-travel",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-travel.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-dock"
+  },
+  {
+    "id": "stars-cooking",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-cooking.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-cafe"
+  },
+  {
+    "id": "stars-school",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-school.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-lagoon"
+  },
+  {
+    "id": "stars-health",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-health.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-dock"
+  },
+  {
+    "id": "stars-nature",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-nature.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-lagoon"
+  },
+  {
+    "id": "stars-community",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-community.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-cafe"
+  },
+  {
+    "id": "stars-stories",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-stories.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-lagoon"
+  },
+  {
+    "id": "stars-opinions",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-opinions.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-dock"
+  },
+  {
+    "id": "stars-future",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-future.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-cafe"
+  },
+  {
+    "id": "stars-culture",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-culture.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-lagoon"
+  },
+  {
+    "id": "stars-solutions",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-solutions.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-dock"
+  },
+  {
+    "id": "stars-reflection",
+    "group": "equipment",
+    "path": "assets/Artwork/equipment/stars-reflection.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "status": "exported",
+    "mode": "reuse",
+    "reusedFrom": "stars-cafe"
+  }
+]

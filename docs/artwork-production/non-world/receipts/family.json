@@ -1,0 +1,18 @@
+{
+  "id": "family",
+  "path": "assets/Artwork/vocabulary/family.png",
+  "width": 768,
+  "height": 768,
+  "sha256": "c152f3a755a06974f50526b80d53919d75d0b501b52ba3a5464d452dd90bd40d",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-b949c747-2482-4f5b-8ab5-450ffa2bf28f.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "8d06010e2fe2055c08934327957c6f749b833b2950a7d3599fde79499e40f8a3",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. A warm family group of three approved lagoon axolotls: two larger caregivers and one small child together affectionately. Use teal bodies and plum gills matching reference, kind faces. No labels or setting. Export target 768 by 768.",
+  "references": [
+    "existing-style-reference.png",
+    "pet-lagoon-neutral.png"
+  ]
+}

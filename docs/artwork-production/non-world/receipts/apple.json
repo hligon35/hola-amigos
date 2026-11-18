@@ -1,0 +1,17 @@
+{
+  "id": "apple",
+  "path": "assets/Artwork/vocabulary/apple.png",
+  "width": 768,
+  "height": 768,
+  "sha256": "8fe4fad76ec9039f8941782de0968029320466686539b378ca2f61aa638ce004",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-483539b6-370d-42e9-a8bf-b2413e2f899c.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "41b1462ec736f97e53b0231674ebbca3d34ab5eb2f008c66e4495411dfd7ad6c",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. One ripe red apple with a short brown stem and one green leaf. Export target 768 by 768.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

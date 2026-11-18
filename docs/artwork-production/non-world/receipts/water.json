@@ -1,0 +1,17 @@
+{
+  "id": "water",
+  "path": "assets/Artwork/vocabulary/water.png",
+  "width": 768,
+  "height": 768,
+  "sha256": "b74153af64e08395e15cdb49e55f9ac7612d8746ad4a0a48c4dc4b4cebbbd856",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-746332ca-5641-4be1-97dc-64348b30e786.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "a07065223e430f1a97f560f5ae501ec6a27e05f29eabd07543262555f226c0a4",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. One clear rounded drinking glass containing transparent pale-blue water, visible water line, no other drink, no ice, no straw. Export target 768 by 768.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}
