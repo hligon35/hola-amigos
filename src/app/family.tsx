@@ -1,120 +1,79 @@
-import { Action, Body, Card, Screen, Title } from "../components/ui";
-import { useGame } from "../game/store";
-import { badges, claimSibling, dueQuestions } from "../game/model";
+import { useState } from "react";
+import { router, useLocalSearchParams } from "expo-router";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Action, Body, Card, Screen } from "../components/ui";
+import { PageHeading, SectionHeading, ActivityCard } from "../components/CompactCards";
+import { Artwork } from "../components/Artwork";
+import { Sheet } from "../components/Sheet";
+import { FamilyQuests } from "../components/FamilyQuests";
 import { LearningProgress } from "../components/LearningProgress";
-import { claimFamily, familyEligible } from "../game/adventure";
-import { difficulties } from "../game/difficulties";
-import { missions } from "../game/content";
-import { router } from "expo-router";
+import { useExplorerId } from "../components/ExplorerProvider";
+import { colors, layout } from "../components/theme";
+import { badges, dueQuestions } from "../game/model";
+import { badgeArtwork, characterArt, companionIdentity, explorerArt, navigation } from "../game/artwork";
+import { useGame } from "../game/store";
+
 export default function Family() {
-  const { save, update, ready } = useGame();
-  const count = save.players.filter((p) => p.runs.dock?.completed).length;
-  return (
-    <Screen>
-      <Title>Family progress</Title>
-      <Body>
-        Each explorer grows at her own pace. This is a shared family view,
-        without a parent PIN.
-      </Body>
-      {ready && (
-        <>
-          <Card>
-            <Title>Sister quest: welcome two friends</Title>
-            <Body>
-              Two explorers each complete the dock rescue. {Math.min(count, 2)}{" "}
-              / 2 complete. Each qualifying explorer receives 20 shells once.
-            </Body>
-            <Action
-              label={
-                save.siblingClaimed
-                  ? "Team reward collected"
-                  : "Collect team reward"
-              }
-              disabled={save.siblingClaimed || count < 2}
-              onPress={() => update(claimSibling)}
-            />
-          </Card>
-          {difficulties.map((difficulty) => {
-            const count = save.players.filter((p) =>
-              familyEligible(p, difficulty.id),
-            ).length;
-            return (
-              <Card key={difficulty.id}>
-                <Title>{difficulty.label} team discovery</Title>
-                <Body>
-                  Two different explorers each recover a story map page in this
-                  difficulty. {count}/2 explorers ready. Eligible explorers
-                  receive 20 shop shells once; individual learning progress
-                  stays separate.
-                </Body>
-                <Action
-                  label={
-                    save.familyQuests?.includes(difficulty.id)
-                      ? "Team reward collected"
-                      : "Collect discovery reward"
-                  }
-                  disabled={
-                    count < 2 || save.familyQuests?.includes(difficulty.id)
-                  }
-                  onPress={() => update((v) => claimFamily(v, difficulty.id))}
-                />
-              </Card>
-            );
-          })}
-          {save.players.map((p) => {
-            const stats = Object.values(p.skills);
-            const correct = stats.reduce((n, x) => n + x.correct, 0);
-            const attempts = stats.reduce((n, x) => n + x.attempts, 0);
-            return (
-              <Card key={p.id}>
-                <Title>{p.name}</Title>
-                <Body>
-                  {p.pets.length} / {missions.length} rescues · {p.coins} shells
-                  · {dueQuestions(p).length} reviews ready
-                </Body>
-                <Body>
-                  {correct} correct responses / {attempts} attempts. Includes
-                  retries; this is practice history, not a fluency score.
-                </Body>
-                <Body>
-                  {badges(p).join(" · ") || "First badge in progress"}
-                </Body>
-                <Body>
-                  Memory levels: {stats.filter((x) => x.level >= 3).length}{" "}
-                  phrases remembered across longer review intervals.
-                </Body>
-                <LearningProgress player={p} compact />
-                <Action
-                  label={`Open ${p.name}’s journey`}
-                  secondary
-                  onPress={() =>
-                    router.push({ pathname: "/journey", params: { id: p.id } })
-                  }
-                />
-              </Card>
-            );
-          })}
-          <Card>
-            <Title>Practice together</Title>
-            <Body>
-              Say “Hola” and introduce yourselves. At snack time, try “Agua, por
-              favor.” Let each child choose a phrase to teach the family.
-            </Body>
-          </Card>
-          <Action
-            label="Settings and backup"
-            icon="settings"
-            secondary
-            onPress={() => router.push("/settings")}
-          />
-        </>
-      )}
-      <Action
-        label="Choose explorer"
-        icon="switch-account"
-        secondary
-        onPress={() => router.replace("/")}
-      />
-    </Screen>
-  );
+  const { id } = useLocalSearchParams<{ id?: string }>();
+  const activeId = useExplorerId();
+  const { save, ready } = useGame();
+  const [panel, setPanel] = useState<{ type: "quests" } | { type: "player"; id: string } | null>(null);
+  const selectedId = panel?.type === "player" ? panel.id : undefined;
+  const explorer = save.players.find((p) => selectedId === p.id);
+  const pets = save.players.reduce((n, p) => n + p.pets.length, 0);
+  const phrases = save.players.reduce((n, p) => n + Object.values(p.skills).filter((skill) => skill.correct > 0).length, 0);
+  return <Screen>
+    <PageHeading eyebrow="FAMILY CORNER" title="Every explorer shines." subtitle="Their own journeys. Lots of little discoveries." />
+    {!ready ? <Body>Loading your family’s adventures…</Body> : <>
+      {!save.players.length && <Card><Body>Create an explorer to begin your family’s adventure.</Body><Action label="Choose an explorer" onPress={() => router.push("/")} /></Card>}
+      {save.players.map((p) => <Card key={p.id}>
+        <View style={layout.row}>
+          <Artwork source={explorerArt(p.name) ?? characterArt(companionIdentity(p.companion), "happy")!} size={74} />
+          <View style={[layout.grow, { gap: 5 }]}>
+            <Text accessibilityRole="header" style={layout.section}>{p.name}</Text>
+            <Text style={layout.small}>{Object.values(p.skills).filter((skill) => skill.correct > 0).length} phrases explored · {p.pets.length} happy pets</Text>
+            <Text style={[layout.small, { color: colors.purpleDark, fontWeight: "800" }]}>{p.id === activeId ? "Exploring now" : "Their own adventure"}</Text>
+          </View>
+        </View>
+        <View style={[layout.row, { flexWrap: "wrap" }]}>
+          <Pressable accessibilityRole="button" style={styles.link} onPress={() => router.replace({ pathname: "/journey", params: { id: p.id } })}>
+            <Text style={styles.linkText}>Play as {p.name} →</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel={`Learning details for ${p.name}`} style={styles.link} onPress={() => setPanel({ type: "player", id: p.id })}>
+            <Text style={styles.linkText}>Learning details</Text>
+          </Pressable>
+        </View>
+      </Card>)}
+      <SectionHeading title="Our little discoveries" />
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+        {[[phrases, "Phrases practiced"], [pets, "Happy friends"], [save.players.length, "Unique journeys"]].map(([value, label]) => <View key={label} style={styles.stat}>
+          <Text style={styles.statValue}>{value}</Text><Text style={[layout.small, { textAlign: "center" }]}>{label}</Text>
+        </View>)}
+      </View>
+      <ActivityCard title="Team discoveries" subtitle="Shared quests & earned family rewards" source={badgeArtwork["Festival friend"]} onPress={() => setPanel({ type: "quests" })} />
+      <Card color={colors.cream}><View style={layout.row}>
+        <Artwork source={badgeArtwork["Festival friend"]} size={53} />
+        <View style={layout.grow}><Text style={layout.section}>Better, together</Text><Body>Say “Hola” and introduce yourselves. Let each explorer choose a phrase to teach the family.</Body></View>
+      </View></Card>
+      <ActivityCard title="Grown-up settings" subtitle="Sound, motion, updates & save backups" source={navigation.settings}
+        onPress={() => router.push({ pathname: "/settings", params: id || activeId ? { id: id ?? activeId } : {} })} />
+      <Text style={[layout.small, { textAlign: "center" }]}>A shared family view, without a parent PIN. Each explorer grows at their own pace.</Text>
+    </>}
+    <Sheet visible={panel !== null} title={panel?.type === "quests" ? "Team discoveries" : `${explorer?.name ?? "Explorer"}’s learning`} onClose={() => setPanel(null)}>
+      {panel?.type === "quests" && <FamilyQuests />}
+      {explorer && <>
+        <Body>{explorer.pets.length} rescues · {explorer.coins} shells · {dueQuestions(explorer).length} reviews ready</Body>
+        <Body>{Object.values(explorer.skills).reduce((n, skill) => n + skill.correct, 0)} correct responses / {Object.values(explorer.skills).reduce((n, skill) => n + skill.attempts, 0)} attempts. Includes retries; this is practice history, not a fluency score.</Body>
+        <Body>{badges(explorer).join(" · ") || "First badge in progress"}</Body>
+        <LearningProgress key={explorer.id} player={explorer} />
+      </>}
+    </Sheet>
+  </Screen>;
 }
+
+const styles = StyleSheet.create({
+  link: { minHeight: 44, paddingHorizontal: 8, justifyContent: "center" },
+  linkText: { fontSize: 13, fontWeight: "800", color: colors.purpleDark },
+  stat: { flex: 1, minWidth: 85, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line, borderRadius: 18, alignItems: "center", padding: 13, gap: 5 },
+  statValue: { fontSize: 25, fontWeight: "800", color: colors.purpleDark },
+});

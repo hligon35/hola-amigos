@@ -21,7 +21,7 @@ export function Enter({ children }: { children: ReactNode }) {
   return (
     <Animated.View
       style={{
-        gap: 18,
+        gap: 14,
         opacity: value,
         transform: [
           {

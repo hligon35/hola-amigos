@@ -7,7 +7,7 @@ const additions =
   '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#166b58"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HolaVerse">';
 await writeFile(
   join(root, "index.html"),
-  html.replace("</head>", `${additions}</head>`),
+  html.replace("</head>", `${additions}<style>button:focus-visible,[role="button"]:focus-visible,[role="tab"]:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #177b70!important;outline-offset:3px}</style></head>`),
 );
 async function walk(dir) {
   const paths = [];
