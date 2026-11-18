@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Platform, View } from "react-native";
 import { useGame } from "../game/store";
 import {
@@ -10,6 +10,7 @@ import {
 import { Mascot, Enter } from "./Playful";
 import { Action, Body, Card } from "./ui";
 import * as Speech from "expo-speech";
+import { chooseSpeechVoice, speechProfiles, type SpeechRole } from "../game/voices";
 export function Character({
   event,
   mission = "dock",
@@ -25,6 +26,7 @@ export function Character({
 }) {
   const { save } = useGame();
   const [speaking, setSpeaking] = useState(false);
+  const speechGeneration = useRef(0);
   const [response, setResponse] = useState<{
     key: string;
     text: string;
@@ -92,6 +94,17 @@ export function Character({
     save.settings.reducedMotion,
     responseKey,
   ]);
+  useEffect(() => () => {
+    speechGeneration.current++;
+    void Speech.stop();
+  }, []);
+  useEffect(() => {
+    if (!save.settings.audio) {
+      speechGeneration.current++;
+      void Speech.stop();
+      setSpeaking(false);
+    }
+  }, [save.settings.audio, line]);
   return (
     <Card color="#eee7fa">
       <View style={{ flexDirection: "row", gap: 16, alignItems: "center" }}>
@@ -128,12 +141,24 @@ export function Character({
           icon="volume-up"
           secondary
           onPress={async () => {
+            const generation = ++speechGeneration.current;
             await Speech.stop();
-            Speech.speak(line, { language: "en-US", rate: 0.9,
-              onStart: () => setSpeaking(true),
-              onDone: () => setSpeaking(false),
-              onStopped: () => setSpeaking(false),
-              onError: () => setSpeaking(false),
+            if (generation !== speechGeneration.current) return;
+            const role: SpeechRole = character === "axolotl" && companion
+              ? `companion-${companion.trim().split(/\\s+/)[0].toLowerCase()}` as SpeechRole
+              : character;
+            const profile = speechProfiles[role] ?? speechProfiles[character];
+            const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
+            if (generation !== speechGeneration.current) return;
+            Speech.speak(line, {
+              language: profile.language,
+              voice: chooseSpeechVoice(voices, profile.language, profile.voiceSlot),
+              rate: profile.rate,
+              pitch: profile.pitch,
+              onStart: () => { if (generation === speechGeneration.current) setSpeaking(true); },
+              onDone: () => { if (generation === speechGeneration.current) setSpeaking(false); },
+              onStopped: () => { if (generation === speechGeneration.current) setSpeaking(false); },
+              onError: () => { if (generation === speechGeneration.current) setSpeaking(false); },
             });
           }}
         />
