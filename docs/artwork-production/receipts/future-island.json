@@ -1,0 +1,20 @@
+{
+  "id": "future-island",
+  "status": "exported",
+  "path": "assets/art/worlds/future-island.png",
+  "sourceFile": "exec-413b2f3f-b19c-48df-8947-3aa1cc88b378.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "exportWidth": 1024,
+  "exportHeight": 1024,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "8154d6a884b65cd5bd2c3ecbe42a15b6b5366729aeb987c0df75991d7053e2be",
+  "exportSha256": "3634cc0ac4bcc60bbfe4272c8dc82af7f0a02f893366ce72442fa6a549d799e1",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One isolated floating island map tile showing Future Workshop. An imaginative future workshop with harmless building blocks, a small solar panel model, a toy windmill, drawing materials and a view of a cheerful sustainable island. A three-quarter overhead isometric view, compact bold readable landmarks, rounded grass and sand edge, a little visible rocky underside. No characters. Entire island inside a square canvas with ten percent transparent breathing room. Do not draw an outer ocean rectangle. Actual transparent background. Target 1024 by 1024 pixels. The chapter background reference supplies its landmark design and palette; translate those motifs into a compact isolated island, not another full environment background.",
+  "references": [
+    "existing-style-reference.png",
+    "future-background"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "festival-background",
+  "status": "exported",
+  "path": "assets/art/worlds/festival-background.png",
+  "sourceFile": "exec-8981a7a0-020f-47f6-91f4-969534a33d41.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 2732,
+  "exportHeight": 2048,
+  "resized": true,
+  "requestedTransparency": false,
+  "sourceSha256": "3b364d94549652665660abe13230215043d661f84f853e1c9b4bf14e411e5534",
+  "exportSha256": "eb8a6c6df98508199d660e54786add2be75dfbd656508cddd29ffda951fb69b9",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Wide environment background, landscape 4:3 composition. A welcoming seaside festival plaza with bunting, a modest music stage, decorative lanterns and generous space for friends to gather. No characters. Leave a low-detail clear interaction zone in the central lower half and uncluttered upper middle for runtime lesson text. Keep important landmarks visible in a centered portrait crop. Full-bleed environment with an opaque background. Target export 2732 by 2048 pixels.",
+  "references": []
+}

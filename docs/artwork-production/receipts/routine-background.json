@@ -1,0 +1,16 @@
+{
+  "id": "routine-background",
+  "status": "exported",
+  "path": "assets/art/worlds/routine-background.png",
+  "sourceFile": "exec-84467f2b-3468-4369-b688-8f34f8e16250.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 2732,
+  "exportHeight": 2048,
+  "resized": true,
+  "requestedTransparency": false,
+  "sourceSha256": "d46156d7c08f8e7ca162871dad5da50a0b61baf56497f0cede0b3e4974f77327",
+  "exportSha256": "a7c41d14749fd08252efb1647f507511fcd4d06ad6abde9abe4f89c1db8266b1",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Wide environment background, landscape 4:3 composition. A sunlit morning meadow with a cottage, a breakfast picnic spot, tidy garden paths, flower beds and visual suggestions of a calm everyday routine. No characters. Leave a low-detail clear interaction zone in the central lower half and uncluttered upper middle for runtime lesson text. Keep important landmarks visible in a centered portrait crop. Full-bleed environment with an opaque background. Target export 2732 by 2048 pixels.",
+  "references": []
+}

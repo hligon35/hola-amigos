@@ -1,0 +1,17 @@
+{
+  "id": "nature-island",
+  "status": "exported",
+  "path": "assets/art/worlds/nature-island.png",
+  "sourceFile": "exec-03e93596-e0da-4df6-8b0d-faadacdffc0b.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "exportWidth": 1024,
+  "exportHeight": 1024,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "04ad837f2ccc6e805b713e3d76dc12992678a45a65fc8ea700a6b9ee6ce32795",
+  "exportSha256": "a70e78b7d8f0490c0ddef95161fcb410fa8b77b22e3c1a3b2d7cfd15ca1e7bd4",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One isolated floating island map tile showing Forest Trail. An inviting forest trail with varied rounded trees, big and small leaves, a gentle shallow stream, stepping stones and a lookout clearing. A three-quarter overhead isometric view, compact bold readable landmarks, rounded grass and sand edge, a little visible rocky underside. No characters. Entire island inside a square canvas with ten percent transparent breathing room. Do not draw an outer ocean rectangle. Actual transparent background. Target 1024 by 1024 pixels.",
+  "references": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "dock-rescue",
+  "status": "exported",
+  "path": "assets/art/worlds/dock-rescue.png",
+  "sourceFile": "exec-d19fad4f-6244-41b1-baea-e0d4fcfb6de4.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "cc34a86c2dc45631a7cf66a4ec497a122d0923af8e634d57e39eaddb96472a0c",
+  "version": 0,
+  "exportSha256": "3acc4418362a4e87de315d7fa21fa42b01a7bd8383aba62fc224f96fa084b883",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent happy homecoming vignette for the end of Critter Cove. Feature the exact approved dock pet alone, relaxed and happy beside a cozy pet house, leaving space for the app to render the chosen companion separately, with a few distinctive props from this chapter location: A sunny sheltered tropical dock with a small wooden jetty, sandy beach, palms, turquoise water and a clearly visible red ball on the sand. Friendly and safe, no storm. Show a safe welcome and gratitude, not an emergency or danger. Use the existing approved species design for later chapters. Small isolated ground patch, transparent outside the vignette. Entire character silhouettes and props fit inside a landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Show a few setting props. No quiz board, pictogram answer panel or teaching instructions. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-6c4526a7-b193-4a54-89f3-559a1e6f8038.png",
+    "pet-dock-neutral.png"
+  ]
+}

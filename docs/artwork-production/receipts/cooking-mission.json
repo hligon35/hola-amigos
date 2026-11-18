@@ -1,0 +1,22 @@
+{
+  "id": "cooking-mission",
+  "status": "exported",
+  "path": "assets/art/worlds/cooking-mission.png",
+  "sourceFile": "exec-ca4b9a10-7aa9-49f8-887b-9493afb0e429.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "890ffabbb513d7c9cdd3e72f5abb3f5907282c9842c8aab33ca238fc5cee697e",
+  "version": 0,
+  "exportSha256": "6e2a7d6f01ff4f7d45ddc35a46ee6264d27255d4126298bc34209ee48a6ab9bf",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent chapter-opening vignette for Lunch for the team, at Kitchen Cove. A cheerful open-air island kitchen with low rounded counters, wholesome ingredients, a mixing bowl, measuring cups and a safe cool preparation space. No exposed flames. Feature the exact approved cafe pet from the reference, without a fixed companion character; leave room for the app to render the chosen companion separately. Communicate this chapter goal: Help your friends at Kitchen Cove. Learn instructions and quantities, then use it in a final mission. Focus on a single clear action and just a few environment props. For later chapters, reuse the existing approved species design rather than inventing an unrelated new character. Safe, kind and curious expressions. A small isolated ground patch is allowed; outside the vignette must be transparent. Keep all characters, ears, tails and props inside the landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image 1 is the style guide. Image 2 supplies the setting. Image 3 is the exact protagonist: preserve its colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as a foreground character; leave the chosen companion to runtime. Show a few setting props, not a busy full background. Do not embed a quiz board, pictogram answer panel, or teaching instructions in the artwork. A plain blank classroom board is fine where appropriate. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-6a6a430a-0912-4ccc-bf00-77145b1bcda5.png",
+    "pet-cafe-neutral.png"
+  ]
+}

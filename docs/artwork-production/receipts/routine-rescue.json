@@ -1,0 +1,22 @@
+{
+  "id": "routine-rescue",
+  "status": "exported",
+  "path": "assets/art/worlds/routine-rescue.png",
+  "sourceFile": "exec-cb9d1661-e3c8-4051-a717-29c9f3cf12c3.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "30fa44903a8d841d5de34abd611360d17a70c0b8a5b638cb802087086240e3e1",
+  "version": 0,
+  "exportSha256": "04e71e0a3666c2a9b795384ac7e70cbf4583cfb0ad45f6efd3d3feaecd2f9d21",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent happy homecoming vignette for the end of Morning Meadow. Feature the exact approved dock pet alone, relaxed and happy beside a cozy pet house, leaving space for the app to render the chosen companion separately, with a few distinctive props from this chapter location: A sunlit morning meadow with a cottage, a breakfast picnic spot, tidy garden paths, flower beds and visual suggestions of a calm everyday routine. Show a safe welcome and gratitude, not an emergency or danger. Use the existing approved species design for later chapters. Small isolated ground patch, transparent outside the vignette. Entire character silhouettes and props fit inside a landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Few setting props, cheerful homecoming, no teaching boards or text. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-84467f2b-3468-4369-b688-8f34f8e16250.png",
+    "pet-dock-neutral.png"
+  ]
+}

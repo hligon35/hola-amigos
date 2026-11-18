@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Coral",
+    "id": "coral",
+    "elevenLabsVoiceId": "",
+    "description": "Native Latin American Spanish with a light Mexican regional base; also fluent in American English. A young-adult feminine performance for an ageless animated axolotl. Excellent studio quality. Persona: kind, curious adventure buddy. Emotion: reassuring, delighted, patient. A clear medium-high voice with warm rounded vowels, a soft smiling tone and gentle upward inflections. Moderate pace with short natural pauses for a learner. Energetic enough to invite exploration, always comfortable to listen to.",
+    "spanishPreview": "¡Hola, exploradora! Vamos a descubrir una palabra nueva. Agua. Muy bien. Si necesitas una pista, la buscamos juntas. Tenemos tiempo.",
+    "englishCheck": "Ready, explorer? I’ll be right here if you need a clue. One little step, one big adventure."
+  },
+  {
+    "name": "Moon",
+    "id": "moon",
+    "elevenLabsVoiceId": "",
+    "description": "Native Latin American Spanish with a light Mexican regional base; also fluent in American English. A young-adult androgynous performance for a thoughtful animated axolotl. Excellent studio quality. Persona: calm, observant companion. Emotion: curious, steady, supportive. A soft medium-low pitch with velvety resonance and relaxed, precise articulation. Slightly slower phrasing than the other companions, with natural pauses. A gentle smile and quiet confidence keep the character inviting rather than sleepy.",
+    "spanishPreview": "Mira las pistas conmigo. A la izquierda hay un árbol. A la derecha está nuestro amigo. Podemos pensar un momento y después elegir.",
+    "englishCheck": "Let’s take a closer look together. There’s no rush. I think you noticed something interesting."
+  },
+  {
+    "name": "Sunny",
+    "id": "sunny",
+    "elevenLabsVoiceId": "",
+    "description": "Native Latin American Spanish with a light Mexican regional base; also fluent in American English. A young-adult masculine performance for a sunny animated axolotl. Excellent studio quality. Persona: optimistic, helpful adventure buddy. Emotion: cheerful, confident, encouraging. A bright medium pitch with clean forward resonance and buoyant intonation. Moderate, clearly separated phrases. Celebrate a discovery with a smile and a little lift in energy while keeping volume even and every word easy to follow.",
+    "spanishPreview": "¡Buenos días! Hoy podemos ayudar a un amigo. Primero escuchamos, después probamos. ¡Excelente! Cada pequeño paso cuenta.",
+    "englishCheck": "Nice thinking! You used your Spanish to help a friend. Shall we see what comes next?"
+  },
+  {
+    "name": "Dock Puppy",
+    "id": "pet-dock",
+    "elevenLabsVoiceId": "",
+    "description": "Native Latin American Spanish with a light Mexican regional base; also fluent in American English. A young-adult masculine performance for a small animated puppy. Excellent studio quality. Persona: bashful, affectionate new friend. Emotion: curious, hopeful, delighted. A light medium-high pitch, rounded tone and little upward lifts at the ends of friendly questions. Begin gently and gain confidence as the character feels safe. Keep a bouncy conversational rhythm while articulating each lesson word clearly.",
+    "spanishPreview": "Hola. ¿Has visto mi pelota roja? Creo que está cerca del muelle. ¡La encontraste! Gracias por ayudarme. ¿Quieres jugar conmigo?",
+    "englishCheck": "I’m a little shy, but I think we could be friends. You found it! My tail is doing a happy dance."
+  },
+  {
+    "name": "Café Kitten",
+    "id": "pet-cafe",
+    "elevenLabsVoiceId": "",
+    "description": "Native Latin American Spanish with a light Mexican regional base; also fluent in American English. A young-adult feminine performance for a curious animated kitten. Excellent studio quality. Persona: clever, polite café friend. Emotion: inquisitive, grateful, playful. A light medium-high voice with smooth silky resonance and very clear consonants. Gentle rising questions and a subtle smile. Speak at a measured conversational pace, with small deliberate pauses when asking for water or counting bowls.",
+    "spanishPreview": "Buenos días. Tengo hambre. Hay dos platos en la mesa. Agua, por favor. Gracias. Ahora podemos explorar el café juntos.",
+    "englishCheck": "You noticed the clue! I like how you think. May I claim this cozy corner? It feels like home."
+  },
+  {
+    "name": "Lagoon Axolotl",
+    "id": "pet-lagoon",
+    "elevenLabsVoiceId": "",
+    "description": "Native Latin American Spanish with a light Mexican regional base; also fluent in American English. A young-adult androgynous performance for a gentle aquatic fantasy creature. Excellent studio quality. Persona: dreamy, caring lagoon friend. Emotion: peaceful, curious, affectionate. A softly rounded medium voice, open vowels and smooth connected phrasing. A touch of airy warmth with full audible support, never a whisper. Relaxed but attentive delivery and clear emphasis on colors, numbers and family words.",
+    "spanishPreview": "Mi familia está en la laguna. Uno, dos, tres. El pequeño está junto a la flor azul. Gracias por ayudarme a encontrar a todos.",
+    "englishCheck": "Our cozy corner feels even happier with you here. A snack, a game, a little rest—what a lovely day."
+  },
+  {
+    "name": "Market Puppy",
+    "id": "pet-market",
+    "elevenLabsVoiceId": "",
+    "description": "Native Latin American Spanish with a light Mexican regional base; also fluent in American English. A young-adult masculine performance for an outgoing animated puppy. Excellent studio quality. Persona: friendly, helpful market explorer. Emotion: eager, sociable, grateful. A warm medium pitch with lightly textured resonance, distinct from the lighter dock puppy. Conversational confidence, friendly question shapes and lively but controlled rhythm. Slow down enough to make shopping requests and number words unmistakable.",
+    "spanishPreview": "¡Hola! Quiero una manzana, por favor. Una, dos, tres, cuatro, cinco. Tenemos cinco manzanas. ¿Cuánto cuesta el pan?",
+    "englishCheck": "A snack and a friend! Thank you. Could we look one more time? I’ll wait right here."
+  },
+  {
+    "name": "Park Kitten",
+    "id": "pet-park",
+    "elevenLabsVoiceId": "",
+    "description": "Native Latin American Spanish with a light Mexican regional base; also fluent in American English. A young-adult feminine performance for an adventurous animated kitten. Excellent studio quality. Persona: observant, brave trail companion. Emotion: curious, confident, caring. A clean medium pitch, slightly lower and firmer than the café kitten, with a warm lively edge. Clear directional emphasis, expressive questions and an even moderate pace. Curious discovery should lead the performance, with supportive warmth during retries.",
+    "spanishPreview": "Vamos a seguir el camino. Primero a la izquierda, después a la derecha. ¿Dónde está mi amigo? ¡Allí está! Vamos a jugar.",
+    "englishCheck": "Shall we take a closer look at that clue? Even kittens miss a jump sometimes. Try again with me."
+  },
+  {
+    "name": "Festival Axolotl",
+    "id": "pet-festival",
+    "elevenLabsVoiceId": "",
+    "description": "Native Latin American Spanish with a light Mexican regional base; also fluent in American English. A young-adult androgynous performance for a joyful animated axolotl. Excellent studio quality. Persona: welcoming, musical festival friend. Emotion: happy, appreciative, inclusive. A bright medium-high pitch with rounded resonance and gently rhythmic intonation. A smiling celebratory lift without singing the words or rushing. Keep the phrasing clear and comfortable, welcoming every learner into the celebration.",
+    "spanishPreview": "¡Bienvenidos al festival! ¿Cómo estás? Estoy bien, gracias. Me gusta la música. Qué alegría estar con nuestros amigos. Hasta luego.",
+    "englishCheck": "Welcome home, amigo! You made a new friend today. Our sanctuary just got a little more wonderful."
+  },
+  {
+    "name": "Market Keeper",
+    "id": "keeper",
+    "elevenLabsVoiceId": "",
+    "description": "Native Latin American Spanish with a light Mexican regional base; also fluent in American English. Female, approximately 35–50. Excellent studio quality. Persona: welcoming market keeper and thoughtful adult guide. Emotion: warm, composed, encouraging. A grounded medium-low voice with rich gentle resonance, natural conversational inflections and precise pronunciation. Patient measured pacing, a reassuring smile and calm helpful authority. Questions invite participation; praise recognizes effort without sounding like an advertisement.",
+    "spanishPreview": "Buenos días. Bienvenida a nuestro mercado. Tómate tu tiempo. Podemos escuchar una vez más y buscar una pista. Tu ayuda hace una diferencia.",
+    "englishCheck": "Take your time. We can work through it together. Your kindness made a difference. Thank you for caring for our friends."
+  },
+  {
+    "name": "Lesson A / Guide",
+    "id": "lesson-a",
+    "elevenLabsVoiceId": "",
+    "description": "Native Latin American Spanish with a light Mexican regional base; also fluent in American English. Female, approximately 25–40. Excellent studio quality. Persona: friendly language guide and conversation partner. Emotion: attentive, clear, reassuring. A natural medium pitch with balanced resonance and precise, relaxed pronunciation. Measured classroom pacing, complete vowels, clear word endings and short phrase boundaries. Friendly adult warmth with restrained performance so the learner can focus on the language.",
+    "spanishPreview": "Hola, buenos días. Agua, por favor. La pelota roja. A la izquierda. Me gusta aprender palabras nuevas. ¿Podemos practicar una vez más?",
+    "englishCheck": "Listen to the phrase, then choose its meaning. You can read the words whenever you need help."
+  },
+  {
+    "name": "Lesson B",
+    "id": "lesson-b",
+    "elevenLabsVoiceId": "",
+    "description": "Native Latin American Spanish with a light Mexican regional base; also fluent in American English. Male, approximately 25–45. Excellent studio quality. Persona: friendly conversation partner. Emotion: approachable, thoughtful, relaxed. A natural medium-low pitch with a warm, clean resonance, noticeably distinct from Lesson A. Clear everyday conversational phrasing, moderate pacing and precise question intonation. Keep the voice neutral enough to play a café server, traveler, classmate or community member.",
+    "spanishPreview": "Buenos días. ¿Agua o leche? Aquí tienes. El tren sale a las ocho. Estoy de acuerdo. Si trabajamos juntos, podemos encontrar una solución.",
+    "englishCheck": "Good morning. Here you are. I agree with your idea. Let’s hear what the rest of the team thinks."
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "id": "culture-mission",
+  "status": "exported",
+  "path": "assets/art/worlds/culture-mission.png",
+  "sourceFile": "exec-b1ea63d2-048f-457c-bfd2-1ae57abd028e.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "0b5045d8d0de794df8ac9e9390434254ce418d16f3ac68b7b079f66cda5d7599",
+  "version": 0,
+  "exportSha256": "dea18221f14a95a0f96818eedd1e80d9b8c2daf5707296e377f6b035539267cc",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent chapter-opening vignette for The traveling exhibition, at Culture Gallery. An inviting culture gallery with abstract patterned textiles, handmade pottery, colorful original landscape pictures and simple instruments; respectful, varied and without real-world sacred symbols. Feature the exact approved lagoon pet from the reference, without a fixed companion character; leave room for the app to render the chosen companion separately. Communicate this chapter goal: Help your friends at Culture Gallery. Learn explaining and qualifying, then use it in a final mission. Focus on a single clear action and just a few environment props. For later chapters, reuse the existing approved species design rather than inventing an unrelated new character. Safe, kind and curious expressions. A small isolated ground patch is allowed; outside the vignette must be transparent. Keep all characters, ears, tails and props inside the landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Show a few setting props. No quiz board, pictogram answer panel or teaching instructions. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-69b06c93-3e04-4072-b9e7-ddfcc1ebc199.png",
+    "pet-lagoon-neutral.png"
+  ]
+}

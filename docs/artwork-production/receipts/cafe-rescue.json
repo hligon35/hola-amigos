@@ -1,0 +1,22 @@
+{
+  "id": "cafe-rescue",
+  "status": "exported",
+  "path": "assets/art/worlds/cafe-rescue.png",
+  "sourceFile": "exec-5272a520-e613-4f52-ae6b-878e3b22c153.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "59cd8bbbc8078dd0addb76d4aa5fede52e585496eb56560a8e33529c5915ade3",
+  "version": 0,
+  "exportSha256": "694da37af3730b089feb8e66c7ed22abfa6bb56dd90874987c0afbeaaf268cb3",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent happy homecoming vignette for the end of Whisker Village. Feature the exact approved cafe pet alone, relaxed and happy beside a cozy pet house, leaving space for the app to render the chosen companion separately, with a few distinctive props from this chapter location: A cozy open-air kitten cafe in a colorful seaside village, round tables, a serving counter, water and milk bowls, flower pots and a sunny window. Show a safe welcome and gratitude, not an emergency or danger. Use the existing approved species design for later chapters. Small isolated ground patch, transparent outside the vignette. Entire character silhouettes and props fit inside a landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Show a few setting props. No quiz board, pictogram answer panel or teaching instructions. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-59c9636d-df5c-4779-85ed-f4a50c2b22e7.png",
+    "pet-cafe-neutral.png"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "community-mission",
+  "status": "exported",
+  "path": "assets/art/worlds/community-mission.png",
+  "sourceFile": "exec-210b5a05-305c-498c-b5ba-49f6202d5df3.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "5c7165d0b4c9743706964dd2b5a59979145b55ee877693b8ace3992d8b9bd17c",
+  "version": 0,
+  "exportSha256": "cb3763a3e48d52699168fc3b4ce0a5f0a03deb59af933c58b0ebd2bb470b253a",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent chapter-opening vignette for The neighborhood fair, at Community Square. A lively but uncluttered community square with a shared garden, gathering table, colorful benches, a modest pavilion and friendly homes around the edge. Feature the exact approved cafe pet from the reference, without a fixed companion character; leave room for the app to render the chosen companion separately. Communicate this chapter goal: Help your friends at Community Square. Learn past events and invitations, then use it in a final mission. Focus on a single clear action and just a few environment props. For later chapters, reuse the existing approved species design rather than inventing an unrelated new character. Safe, kind and curious expressions. A small isolated ground patch is allowed; outside the vignette must be transparent. Keep all characters, ears, tails and props inside the landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image 1 is the style guide. Image 2 supplies the setting. Image 3 is the exact protagonist: preserve its colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as a foreground character; leave the chosen companion to runtime. Show a few setting props, not a busy full background. Do not embed a quiz board, pictogram answer panel, or teaching instructions in the artwork. A plain blank classroom board is fine where appropriate. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-194db8b5-969e-40c2-89d8-7365630e2bfb.png",
+    "pet-cafe-neutral.png"
+  ]
+}

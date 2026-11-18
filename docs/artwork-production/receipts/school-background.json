@@ -1,0 +1,16 @@
+{
+  "id": "school-background",
+  "status": "exported",
+  "path": "assets/art/worlds/school-background.png",
+  "sourceFile": "exec-2f1842a8-f99b-4a5c-a206-4a7d69c3d68d.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 2732,
+  "exportHeight": 2048,
+  "resized": true,
+  "requestedTransparency": false,
+  "sourceSha256": "9981d35da36f5e1e80f6d94365751f336e5c21247801213b2e40eb3e4ea9a6d2",
+  "exportSha256": "7dc5ff7d4f0091d964bffef69cf72075631d63a45c9b035df6c9003f464331d0",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Wide environment background, landscape 4:3 composition. A welcoming discovery school courtyard with an open classroom, books, project tables, a small globe and sunny plants. No writing or readable chalkboard content. No characters. Leave a low-detail clear interaction zone in the central lower half and uncluttered upper middle for runtime lesson text. Keep important landmarks visible in a centered portrait crop. Full-bleed environment with an opaque background. Target export 2732 by 2048 pixels.",
+  "references": []
+}

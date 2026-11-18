@@ -1,0 +1,16 @@
+{
+  "id": "future-background",
+  "status": "exported",
+  "path": "assets/art/worlds/future-background.png",
+  "sourceFile": "exec-de38cdbf-bff4-4d66-b798-ea52a3bf6382.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 2732,
+  "exportHeight": 2048,
+  "resized": true,
+  "requestedTransparency": false,
+  "sourceSha256": "5c2a28d415d145b7744f688141c35fb3975c20b962d7774c754c52d086f6e2be",
+  "exportSha256": "6b770e260b919eccbb749107e0aa770aa2ac67faedd5b742b63504bdd1fd4be2",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Wide environment background, landscape 4:3 composition. An imaginative future workshop with harmless building blocks, a small solar panel model, a toy windmill, drawing materials and a view of a cheerful sustainable island. No characters. Leave a low-detail clear interaction zone in the central lower half and uncluttered upper middle for runtime lesson text. Keep important landmarks visible in a centered portrait crop. Full-bleed environment with an opaque background. Target export 2732 by 2048 pixels.",
+  "references": []
+}

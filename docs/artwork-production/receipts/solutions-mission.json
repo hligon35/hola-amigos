@@ -1,0 +1,22 @@
+{
+  "id": "solutions-mission",
+  "status": "exported",
+  "path": "assets/art/worlds/solutions-mission.png",
+  "sourceFile": "exec-73d6ad63-6bf9-4aa3-ac85-4a8da61e8f2d.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "957a8a515e874c8c8ef8167117011f8a5f851e74af551627262666792b844572",
+  "version": 0,
+  "exportSha256": "22e0408f6e1dfa53af0a179249510dc5f6f960029c7f166ab41a5cc35434d4d4",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent chapter-opening vignette for Save the sanctuary, at Sanctuary Summit. A gentle sanctuary summit with a cooperative planning table, a sheltered gazebo, a garden, stepping paths and broad friendly island views; no dangerous cliff edge. Feature the exact approved dock pet from the reference, without a fixed companion character; leave room for the app to render the chosen companion separately. Communicate this chapter goal: Help your friends at Sanctuary Summit. Learn negotiation and proposals, then use it in a final mission. Focus on a single clear action and just a few environment props. For later chapters, reuse the existing approved species design rather than inventing an unrelated new character. Safe, kind and curious expressions. A small isolated ground patch is allowed; outside the vignette must be transparent. Keep all characters, ears, tails and props inside the landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Show a few setting props. No quiz board, pictogram answer panel or teaching instructions. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-cf028c75-e12f-49de-bd4e-bbf72bcab2cd.png",
+    "pet-dock-neutral.png"
+  ]
+}

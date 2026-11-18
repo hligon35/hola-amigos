@@ -1,0 +1,22 @@
+{
+  "id": "solutions-rescue",
+  "status": "exported",
+  "path": "assets/art/worlds/solutions-rescue.png",
+  "sourceFile": "exec-bd22ab90-0f0d-4700-ac2b-9b12480c95fc.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "193a14eb89b10ec72d3df88ecb3b2445b4415f087c92b68f97bc53e277e59427",
+  "version": 0,
+  "exportSha256": "b6689692d5b1f8b8aaa293b93c1ebbae6902a93d0388a580b22bea94d2f6c60b",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent happy homecoming vignette for the end of Sanctuary Summit. Feature the exact approved dock pet alone, relaxed and happy beside a cozy pet house, leaving space for the app to render the chosen companion separately, with a few distinctive props from this chapter location: A gentle sanctuary summit with a cooperative planning table, a sheltered gazebo, a garden, stepping paths and broad friendly island views; no dangerous cliff edge. Show a safe welcome and gratitude, not an emergency or danger. Use the existing approved species design for later chapters. Small isolated ground patch, transparent outside the vignette. Entire character silhouettes and props fit inside a landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Few setting props, cheerful homecoming, no teaching boards or text. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-cf028c75-e12f-49de-bd4e-bbf72bcab2cd.png",
+    "pet-dock-neutral.png"
+  ]
+}

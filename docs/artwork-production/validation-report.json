@@ -1,0 +1,1014 @@
+{
+  "validated": 81,
+  "planned": 81,
+  "results": [
+    {
+      "id": "dock-background",
+      "path": "assets/art/worlds/dock-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "a7ad47d747913ee39d1e92dc97e34e9dcb56289b2271e0148498ea604215b9d3",
+      "transparent": false
+    },
+    {
+      "id": "cafe-background",
+      "path": "assets/art/worlds/cafe-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "e248eca9e17f1785b847aa4557c8ddb6652521d022b1c6d630e7eb55e2193c45",
+      "transparent": false
+    },
+    {
+      "id": "lagoon-background",
+      "path": "assets/art/worlds/lagoon-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "5a7a8d7d42d0d0fc8fc29e864531b50caf739bf2b179b2854dc0e065a27c5d2d",
+      "transparent": false
+    },
+    {
+      "id": "market-background",
+      "path": "assets/art/worlds/market-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "461f983ced5b849561716d9485d9b5f309d335f95f0631384239724bfada140c",
+      "transparent": false
+    },
+    {
+      "id": "park-background",
+      "path": "assets/art/worlds/park-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "c793145e06d7f81e8c91598ab8b3b502a0285ce0df8f8053eedadcbaf9361394",
+      "transparent": false
+    },
+    {
+      "id": "festival-background",
+      "path": "assets/art/worlds/festival-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "eb8a6c6df98508199d660e54786add2be75dfbd656508cddd29ffda951fb69b9",
+      "transparent": false
+    },
+    {
+      "id": "home-background",
+      "path": "assets/art/worlds/home-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "fbf760c1d68a7a7a28305772ded378be99d0e57eae6fd182aa5661af110e3e7c",
+      "transparent": false
+    },
+    {
+      "id": "routine-background",
+      "path": "assets/art/worlds/routine-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "a7c41d14749fd08252efb1647f507511fcd4d06ad6abde9abe4f89c1db8266b1",
+      "transparent": false
+    },
+    {
+      "id": "travel-background",
+      "path": "assets/art/worlds/travel-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "1ccceca471a0c7e4e213dcd3ffc7fe868a940ff269d24ec5227a9914897ad12b",
+      "transparent": false
+    },
+    {
+      "id": "cooking-background",
+      "path": "assets/art/worlds/cooking-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "5e4d7f6c803f6876bf6bbf4b41482fbedba7aed05276c9fd0799151c9c695817",
+      "transparent": false
+    },
+    {
+      "id": "school-background",
+      "path": "assets/art/worlds/school-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "7dc5ff7d4f0091d964bffef69cf72075631d63a45c9b035df6c9003f464331d0",
+      "transparent": false
+    },
+    {
+      "id": "health-background",
+      "path": "assets/art/worlds/health-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "a3aa04b97a2cbad24854cb466897d645df22f111752c605a4549cd03ea966bb7",
+      "transparent": false
+    },
+    {
+      "id": "nature-background",
+      "path": "assets/art/worlds/nature-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "78b92be974e9ef1dbb11435e2efafe83aba23a06876a8cf034ddb22758eba3b8",
+      "transparent": false
+    },
+    {
+      "id": "community-background",
+      "path": "assets/art/worlds/community-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "b554cbbe8207ebd324f7420c5d2958ac75e3a6c27d1059bfcf198558c9032bc5",
+      "transparent": false
+    },
+    {
+      "id": "stories-background",
+      "path": "assets/art/worlds/stories-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "00bdc80709fdb946e683d1833151fa362c6afb586dc283e24f48ec67589f4a13",
+      "transparent": false
+    },
+    {
+      "id": "opinions-background",
+      "path": "assets/art/worlds/opinions-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "1f7ca5f0faec23abdc03509188085284225bce7f04808f9dad3ab296b59a4896",
+      "transparent": false
+    },
+    {
+      "id": "future-background",
+      "path": "assets/art/worlds/future-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "6b770e260b919eccbb749107e0aa770aa2ac67faedd5b742b63504bdd1fd4be2",
+      "transparent": false
+    },
+    {
+      "id": "culture-background",
+      "path": "assets/art/worlds/culture-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "d4d00673afffdc551a8b46d44c9a2f2f5281e26bccaefc618217f3635c6d66b3",
+      "transparent": false
+    },
+    {
+      "id": "solutions-background",
+      "path": "assets/art/worlds/solutions-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "515bbbfddd4ad9bd53787f51ba91511cae81eba5385c1dfed2bfe8d7a3c17ccf",
+      "transparent": false
+    },
+    {
+      "id": "reflection-background",
+      "path": "assets/art/worlds/reflection-background.png",
+      "width": 2732,
+      "height": 2048,
+      "sha256": "8ed03cc624342543e927f9f90e87484d6b9d9712101fb028049b000886f88a5a",
+      "transparent": false
+    },
+    {
+      "id": "dock-island",
+      "path": "assets/art/worlds/dock-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "52a2fb920393c172debc758099adc75d49dee64b12066f62ef7a8fd1f16f0e2f",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 103,
+        "minY": 123,
+        "maxX": 917,
+        "maxY": 899
+      }
+    },
+    {
+      "id": "cafe-island",
+      "path": "assets/art/worlds/cafe-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "7ed2d7657568719278f9fe06792c532430dd70b660935ea943c4d576ad65b81f",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 103,
+        "minY": 123,
+        "maxX": 920,
+        "maxY": 898
+      }
+    },
+    {
+      "id": "lagoon-island",
+      "path": "assets/art/worlds/lagoon-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "dbe4e4309852fa5044de064fa73246fee5bb5ab873135c35008b50f9c19a8c27",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 103,
+        "minY": 138,
+        "maxX": 919,
+        "maxY": 884
+      }
+    },
+    {
+      "id": "market-island",
+      "path": "assets/art/worlds/market-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "736845271e652350355957f7866e9b0880f8a4823ba5b423609f933256d87d40",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 103,
+        "minY": 144,
+        "maxX": 919,
+        "maxY": 877
+      }
+    },
+    {
+      "id": "park-island",
+      "path": "assets/art/worlds/park-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "e7320d7a52e77f36816be535367609acbe05bc6a1726c9966e428d712f634da5",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 104,
+        "minY": 182,
+        "maxX": 919,
+        "maxY": 840
+      }
+    },
+    {
+      "id": "festival-island",
+      "path": "assets/art/worlds/festival-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "0a6bd255a8a7e38a17eed6b226225a1882d9a5b7017700a46472fe2f7885fddd",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 102,
+        "minY": 129,
+        "maxX": 919,
+        "maxY": 893
+      }
+    },
+    {
+      "id": "home-island",
+      "path": "assets/art/worlds/home-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "d7e6cd15a360bdb343fb3a4a64605d468f9bbc5c40f0407f90684fa6c22295ca",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 103,
+        "minY": 134,
+        "maxX": 919,
+        "maxY": 888
+      }
+    },
+    {
+      "id": "routine-island",
+      "path": "assets/art/worlds/routine-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "f6d067ff20ae8d08a465f44fb20d467304dcdf414c2654c8417bf4da9e1b95b8",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 103,
+        "minY": 130,
+        "maxX": 920,
+        "maxY": 893
+      }
+    },
+    {
+      "id": "travel-island",
+      "path": "assets/art/worlds/travel-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "e0c8a13c9ac9ce08a008dea8d8252b0e2ea5f89df295346facee516586003af3",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 104,
+        "minY": 130,
+        "maxX": 918,
+        "maxY": 892
+      }
+    },
+    {
+      "id": "cooking-island",
+      "path": "assets/art/worlds/cooking-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "530343ea81fe23fffe5a0d9c91fb4c69e0f084723229c23c5adeccf1952acb43",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 103,
+        "minY": 134,
+        "maxX": 920,
+        "maxY": 888
+      }
+    },
+    {
+      "id": "school-island",
+      "path": "assets/art/worlds/school-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "e44b9ce8e3b73f98a4c878fbecc2ef2a7a00877327b4b9bf82476632a738ee45",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 104,
+        "minY": 118,
+        "maxX": 918,
+        "maxY": 903
+      }
+    },
+    {
+      "id": "health-island",
+      "path": "assets/art/worlds/health-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "4465a3045c7e1f21a5b86bb6c8fe0d6c159bfd6641d1a4baca5ce42147fb4854",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 102,
+        "minY": 120,
+        "maxX": 920,
+        "maxY": 901
+      }
+    },
+    {
+      "id": "nature-island",
+      "path": "assets/art/worlds/nature-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "a70e78b7d8f0490c0ddef95161fcb410fa8b77b22e3c1a3b2d7cfd15ca1e7bd4",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 102,
+        "minY": 108,
+        "maxX": 919,
+        "maxY": 912
+      }
+    },
+    {
+      "id": "community-island",
+      "path": "assets/art/worlds/community-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "15070320e87e96445bd296ec8352c053e156729970ba8246555070b11aec47a3",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 103,
+        "minY": 153,
+        "maxX": 918,
+        "maxY": 870
+      }
+    },
+    {
+      "id": "stories-island",
+      "path": "assets/art/worlds/stories-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "b7d20bcd27bde7a19d84d7ca5dc6cd479a6e8c3a9bf47fb89c99964485440d7d",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 107,
+        "minY": 103,
+        "maxX": 914,
+        "maxY": 918
+      }
+    },
+    {
+      "id": "opinions-island",
+      "path": "assets/art/worlds/opinions-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "1210de4bdc9f0e6c7a7b073f5536a7b7fb687797d2147fb17c0175329229a80e",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 103,
+        "minY": 143,
+        "maxX": 918,
+        "maxY": 879
+      }
+    },
+    {
+      "id": "future-island",
+      "path": "assets/art/worlds/future-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "3634cc0ac4bcc60bbfe4272c8dc82af7f0a02f893366ce72442fa6a549d799e1",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 104,
+        "minY": 120,
+        "maxX": 920,
+        "maxY": 903
+      }
+    },
+    {
+      "id": "culture-island",
+      "path": "assets/art/worlds/culture-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "67a0ee051781289eab2a01d3f7eaf06ea2bdf4aa89ffc0ae49a8c5ca34a941fd",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 103,
+        "minY": 131,
+        "maxX": 918,
+        "maxY": 891
+      }
+    },
+    {
+      "id": "solutions-island",
+      "path": "assets/art/worlds/solutions-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "cc597f73b46064d43bff5ece09e0f8af067571fefcff339d050f09ab674fc34f",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 103,
+        "minY": 126,
+        "maxX": 919,
+        "maxY": 896
+      }
+    },
+    {
+      "id": "reflection-island",
+      "path": "assets/art/worlds/reflection-island.png",
+      "width": 1024,
+      "height": 1024,
+      "sha256": "45960c86361c2c20978f378e7af82d2901a1d143961b8f9fa0c24e0a708ebe29",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 103,
+        "minY": 125,
+        "maxX": 918,
+        "maxY": 897
+      }
+    },
+    {
+      "id": "dock-mission",
+      "path": "assets/art/worlds/dock-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "eeadf766922fc94ebff796407bb6dbbc44f86d7b1aca8beac069f38318669f30",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 131,
+        "maxX": 1438,
+        "maxY": 1065
+      }
+    },
+    {
+      "id": "cafe-mission",
+      "path": "assets/art/worlds/cafe-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "3708cb52137219b4924738afe3b9b37dc278692be92a5348b5b43ba4f3d3b31f",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 173,
+        "minY": 122,
+        "maxX": 1426,
+        "maxY": 1077
+      }
+    },
+    {
+      "id": "lagoon-mission",
+      "path": "assets/art/worlds/lagoon-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "7c2ac6d75236e84b23ddabb463088b2e4dabad41170a28671876bfcf38ae5092",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 162,
+        "minY": 148,
+        "maxX": 1437,
+        "maxY": 1048
+      }
+    },
+    {
+      "id": "market-mission",
+      "path": "assets/art/worlds/market-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "1d5c757ba6f324cd22d6881d3a80b4f435ce54f4ff8e26d872d1152f81d69968",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 128,
+        "maxX": 1437,
+        "maxY": 1072
+      }
+    },
+    {
+      "id": "park-mission",
+      "path": "assets/art/worlds/park-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "4ae019714ec07cf32092797256128b61b43bf540d6e7e8dd9a0b45e421725a4e",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 162,
+        "minY": 138,
+        "maxX": 1437,
+        "maxY": 1060
+      }
+    },
+    {
+      "id": "festival-mission",
+      "path": "assets/art/worlds/festival-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "89b0d517dffc260e2aaf90267d0ff88b50dae80aac6578c60fbd29d060a2bc05",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 145,
+        "maxX": 1437,
+        "maxY": 1053
+      }
+    },
+    {
+      "id": "home-mission",
+      "path": "assets/art/worlds/home-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "37e25c3c6cae7f326088adb29dfbf8a2038db0edde67ecdb5f4a7015370ba474",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 160,
+        "minY": 127,
+        "maxX": 1438,
+        "maxY": 1074
+      }
+    },
+    {
+      "id": "routine-mission",
+      "path": "assets/art/worlds/routine-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "fbae85eba231e79ecff62261392620445951490300965d9a1d117165dc6a432e",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 140,
+        "maxX": 1437,
+        "maxY": 1056
+      }
+    },
+    {
+      "id": "travel-mission",
+      "path": "assets/art/worlds/travel-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "7062cfe2e7e75677e6b27e891f1052cbfd3467cdffc8895ba03d3f99a917c145",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 128,
+        "maxX": 1437,
+        "maxY": 1070
+      }
+    },
+    {
+      "id": "cooking-mission",
+      "path": "assets/art/worlds/cooking-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "6e2a7d6f01ff4f7d45ddc35a46ee6264d27255d4126298bc34209ee48a6ab9bf",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 129,
+        "maxX": 1437,
+        "maxY": 1069
+      }
+    },
+    {
+      "id": "school-mission",
+      "path": "assets/art/worlds/school-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "494e0e20ee79e350039f6c773977e9504fbddddbda3962692792489dae38b14c",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 168,
+        "minY": 128,
+        "maxX": 1432,
+        "maxY": 1077
+      }
+    },
+    {
+      "id": "health-mission",
+      "path": "assets/art/worlds/health-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "a6bd2db17deb6f73c0086bfb20788a9c24730868f126bddc320eabc30da4f378",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 162,
+        "minY": 130,
+        "maxX": 1437,
+        "maxY": 1065
+      }
+    },
+    {
+      "id": "nature-mission",
+      "path": "assets/art/worlds/nature-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "9113efe2273e48cd4116445906b728c208f8f97bc2ed92f8c3f2a05fc8ea9004",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 133,
+        "maxX": 1438,
+        "maxY": 1067
+      }
+    },
+    {
+      "id": "community-mission",
+      "path": "assets/art/worlds/community-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "cb3763a3e48d52699168fc3b4ce0a5f0a03deb59af933c58b0ebd2bb470b253a",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 173,
+        "maxX": 1438,
+        "maxY": 1024
+      }
+    },
+    {
+      "id": "stories-mission",
+      "path": "assets/art/worlds/stories-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "74726c32d1cdf9ed53ac3de2f1d00b67fcc20c96dd3a391f5f0fd5c06510aeb6",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 160,
+        "minY": 128,
+        "maxX": 1432,
+        "maxY": 1069
+      }
+    },
+    {
+      "id": "opinions-mission",
+      "path": "assets/art/worlds/opinions-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "bd85967aea5a3e44cb7f551f8dc8b6cf11cfdcc4c70540baa51e6edb08890090",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 162,
+        "minY": 138,
+        "maxX": 1437,
+        "maxY": 1060
+      }
+    },
+    {
+      "id": "future-mission",
+      "path": "assets/art/worlds/future-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "1ac184c1eac293172c92eec81b528fab947c2abe8f8632d1e859167a6ae0d47e",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 162,
+        "minY": 129,
+        "maxX": 1437,
+        "maxY": 1069
+      }
+    },
+    {
+      "id": "culture-mission",
+      "path": "assets/art/worlds/culture-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "dea18221f14a95a0f96818eedd1e80d9b8c2daf5707296e377f6b035539267cc",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 143,
+        "maxX": 1438,
+        "maxY": 1055
+      }
+    },
+    {
+      "id": "solutions-mission",
+      "path": "assets/art/worlds/solutions-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "22e0408f6e1dfa53af0a179249510dc5f6f960029c7f166ab41a5cc35434d4d4",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 134,
+        "maxX": 1436,
+        "maxY": 1064
+      }
+    },
+    {
+      "id": "reflection-mission",
+      "path": "assets/art/worlds/reflection-mission.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "1634ac3fcaa4d4eb132c37018f6b4cc0de7331133f981b8711c40fb870339d71",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 144,
+        "maxX": 1437,
+        "maxY": 1054
+      }
+    },
+    {
+      "id": "dock-rescue",
+      "path": "assets/art/worlds/dock-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "3acc4418362a4e87de315d7fa21fa42b01a7bd8383aba62fc224f96fa084b883",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 122,
+        "maxX": 1438,
+        "maxY": 1076
+      }
+    },
+    {
+      "id": "cafe-rescue",
+      "path": "assets/art/worlds/cafe-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "694da37af3730b089feb8e66c7ed22abfa6bb56dd90874987c0afbeaaf268cb3",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 151,
+        "maxX": 1438,
+        "maxY": 1044
+      }
+    },
+    {
+      "id": "lagoon-rescue",
+      "path": "assets/art/worlds/lagoon-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "120b7a9830b3491bf3692855ba079bf31224028b4062ba84929e463393f6df15",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 166,
+        "minY": 121,
+        "maxX": 1433,
+        "maxY": 1077
+      }
+    },
+    {
+      "id": "market-rescue",
+      "path": "assets/art/worlds/market-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "834ce44374f9c27b98d5807fbfed3564bf13cf45a93e05b97dea4ad279ec7957",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 150,
+        "maxX": 1437,
+        "maxY": 1047
+      }
+    },
+    {
+      "id": "park-rescue",
+      "path": "assets/art/worlds/park-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "cb36356d201486c772c16923be812a0bb9a0208ec95d0e094c8195c4a29ac2b2",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 170,
+        "minY": 130,
+        "maxX": 1437,
+        "maxY": 1069
+      }
+    },
+    {
+      "id": "festival-rescue",
+      "path": "assets/art/worlds/festival-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "011b715c53028591dffe4c87a2c96f5dd62eecd7383314d584f28c45639d19c3",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 165,
+        "maxX": 1438,
+        "maxY": 1032
+      }
+    },
+    {
+      "id": "home-rescue",
+      "path": "assets/art/worlds/home-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "14863cd51112836523d0cc0c11b8b7418141f6fbc5dcc3c6a47c1fbcdeee2836",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 176,
+        "minY": 121,
+        "maxX": 1421,
+        "maxY": 1077
+      }
+    },
+    {
+      "id": "routine-rescue",
+      "path": "assets/art/worlds/routine-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "04e71e0a3666c2a9b795384ac7e70cbf4583cfb0ad45f6efd3d3feaecd2f9d21",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 125,
+        "maxX": 1438,
+        "maxY": 1073
+      }
+    },
+    {
+      "id": "travel-rescue",
+      "path": "assets/art/worlds/travel-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "b4c216a930ab4caab1d1d8d6cfbf0f3ea6a5b02b586889170e1a6b20c0b48aff",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 162,
+        "minY": 139,
+        "maxX": 1439,
+        "maxY": 1061
+      }
+    },
+    {
+      "id": "cooking-rescue",
+      "path": "assets/art/worlds/cooking-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "78dcc68250fd55460805205429059f91200526a3f2cf871ec3e23a948bf9370f",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 162,
+        "minY": 155,
+        "maxX": 1438,
+        "maxY": 1045
+      }
+    },
+    {
+      "id": "school-rescue",
+      "path": "assets/art/worlds/school-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "852e8ec1934ed48493584904740edc13054d9f6b70097e6988c126d7d203f98a",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 162,
+        "minY": 124,
+        "maxX": 1438,
+        "maxY": 1076
+      }
+    },
+    {
+      "id": "health-rescue",
+      "path": "assets/art/worlds/health-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "e6382da0660522e958810052bb32651205e4d45612a06801b5c6f08d0038ff31",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 130,
+        "maxX": 1439,
+        "maxY": 1068
+      }
+    },
+    {
+      "id": "nature-rescue",
+      "path": "assets/art/worlds/nature-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "f2d96c50bd9329d7480ae1c30363efd65a35e3a00cbb411fe41e1e619907e098",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 123,
+        "maxX": 1438,
+        "maxY": 1073
+      }
+    },
+    {
+      "id": "community-rescue",
+      "path": "assets/art/worlds/community-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "8fe430115db1e518ad3f70b2baa708b6bc8bd3b2df02f2c9fcd479cc20b737a1",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 132,
+        "maxX": 1438,
+        "maxY": 1065
+      }
+    },
+    {
+      "id": "stories-rescue",
+      "path": "assets/art/worlds/stories-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "27795465f011fbaf1093491068bcfcc34650f24387b24b17862ca30507afcee2",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 160,
+        "minY": 127,
+        "maxX": 1438,
+        "maxY": 1071
+      }
+    },
+    {
+      "id": "opinions-rescue",
+      "path": "assets/art/worlds/opinions-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "bfd8c8e6358bd7e38faa672d33fb0641446dc481a972ae59ee14290b1895e6c9",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 184,
+        "minY": 125,
+        "maxX": 1415,
+        "maxY": 1078
+      }
+    },
+    {
+      "id": "future-rescue",
+      "path": "assets/art/worlds/future-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "873d2fbbb388d6af0b296d720958b3f3704b941adbfcd21763f57d2beb65cae6",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 171,
+        "minY": 122,
+        "maxX": 1429,
+        "maxY": 1075
+      }
+    },
+    {
+      "id": "culture-rescue",
+      "path": "assets/art/worlds/culture-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "b3191fdee17b502fbe51a2324320122fafa18b59a979f5c328d7ff6a4e66ad83",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 160,
+        "minY": 159,
+        "maxX": 1439,
+        "maxY": 1038
+      }
+    },
+    {
+      "id": "solutions-rescue",
+      "path": "assets/art/worlds/solutions-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "b6689692d5b1f8b8aaa293b93c1ebbae6902a93d0388a580b22bea94d2f6c60b",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 137,
+        "maxX": 1437,
+        "maxY": 1057
+      }
+    },
+    {
+      "id": "reflection-rescue",
+      "path": "assets/art/worlds/reflection-rescue.png",
+      "width": 1600,
+      "height": 1200,
+      "sha256": "7f1c1c13aa922446cf271cdb18ca95fdd0f0915184e7cdd7a7bb2fd0c3666afc",
+      "transparent": true,
+      "contentBounds": {
+        "minX": 161,
+        "minY": 203,
+        "maxX": 1439,
+        "maxY": 994
+      }
+    },
+    {
+      "id": "journey-map",
+      "path": "assets/art/worlds/journey-map.png",
+      "width": 2048,
+      "height": 4096,
+      "sha256": "309648f37f667c50ebe181168eccce37d1432f37ca65a00f4e38ce71eb092d25",
+      "transparent": false
+    }
+  ]
+}

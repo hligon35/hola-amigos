@@ -1,0 +1,17 @@
+{
+  "id": "journey-map",
+  "status": "exported",
+  "path": "assets/art/worlds/journey-map.png",
+  "sourceFile": "exec-20a2695e-c2a0-4a29-b292-f2c3052ba9f4.png",
+  "sourceWidth": 887,
+  "sourceHeight": 1774,
+  "exportWidth": 2048,
+  "exportHeight": 4096,
+  "resized": true,
+  "requestedTransparency": false,
+  "transparentPaddingFraction": 0,
+  "sourceSha256": "0987f36d8afb9106d5679ef12b07ee4dede590b92c9ec58e40b741122302c211",
+  "exportSha256": "309648f37f667c50ebe181168eccce37d1432f37ca65a00f4e38ce71eb092d25",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Create one tall portrait ocean journey-map backdrop, 1:2 aspect ratio, target 2048 by 4096 pixels. Warm turquoise ocean, subtle waves, sparse puffy clouds and a gently meandering clear route area. Three spacious archipelago bands, each with open water ready for separately rendered island tiles: beginner upper band, intermediate middle band, advanced lower band. Do not render island buildings, characters, chapter numbers, labels, buttons or text. Keep the central route readable and low detail; decoration belongs near the outer edges. Full-bleed opaque background.",
+  "references": []
+}

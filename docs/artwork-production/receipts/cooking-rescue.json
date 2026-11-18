@@ -1,0 +1,22 @@
+{
+  "id": "cooking-rescue",
+  "status": "exported",
+  "path": "assets/art/worlds/cooking-rescue.png",
+  "sourceFile": "exec-87cd0c7f-008e-40cf-92da-5f491da902c2.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "29dda68eb6a8a8307ebd1304d2877c2532979bcbd69a142e758c9aecea3f195d",
+  "version": 0,
+  "exportSha256": "78dcc68250fd55460805205429059f91200526a3f2cf871ec3e23a948bf9370f",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent happy homecoming vignette for the end of Kitchen Cove. Feature the exact approved cafe pet alone, relaxed and happy beside a cozy pet house, leaving space for the app to render the chosen companion separately, with a few distinctive props from this chapter location: A cheerful open-air island kitchen with low rounded counters, wholesome ingredients, a mixing bowl, measuring cups and a safe cool preparation space. No exposed flames. Show a safe welcome and gratitude, not an emergency or danger. Use the existing approved species design for later chapters. Small isolated ground patch, transparent outside the vignette. Entire character silhouettes and props fit inside a landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Few setting props, cheerful homecoming, no teaching boards or text. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-6a6a430a-0912-4ccc-bf00-77145b1bcda5.png",
+    "pet-cafe-neutral.png"
+  ]
+}

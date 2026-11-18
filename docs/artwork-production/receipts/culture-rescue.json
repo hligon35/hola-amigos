@@ -1,0 +1,22 @@
+{
+  "id": "culture-rescue",
+  "status": "exported",
+  "path": "assets/art/worlds/culture-rescue.png",
+  "sourceFile": "exec-25dd3879-3e9a-4e16-823b-d3411b1bd5ef.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "05c0c7477bd3daf404fef5fc75bc8fedb7225f8c6c995677fe7e250460d7b5e0",
+  "version": 0,
+  "exportSha256": "b3191fdee17b502fbe51a2324320122fafa18b59a979f5c328d7ff6a4e66ad83",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent happy homecoming vignette for the end of Culture Gallery. Feature the exact approved lagoon pet alone, relaxed and happy beside a cozy pet house, leaving space for the app to render the chosen companion separately, with a few distinctive props from this chapter location: An inviting culture gallery with abstract patterned textiles, handmade pottery, colorful original landscape pictures and simple instruments; respectful, varied and without real-world sacred symbols. Show a safe welcome and gratitude, not an emergency or danger. Use the existing approved species design for later chapters. Small isolated ground patch, transparent outside the vignette. Entire character silhouettes and props fit inside a landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Few setting props, cheerful homecoming, no teaching boards or text. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-69b06c93-3e04-4072-b9e7-ddfcc1ebc199.png",
+    "pet-lagoon-neutral.png"
+  ]
+}

@@ -1,0 +1,636 @@
+{
+  "brand": "HolaVerse",
+  "repository": "hola-amigos",
+  "chapters": [
+    {
+      "id": "dock",
+      "place": "Critter Cove",
+      "difficulty": "beginner",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/dock-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/dock-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/dock-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/dock-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "cafe",
+      "place": "Whisker Village",
+      "difficulty": "beginner",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/cafe-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/cafe-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/cafe-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/cafe-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "lagoon",
+      "place": "Bubble Lagoon",
+      "difficulty": "beginner",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/lagoon-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/lagoon-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/lagoon-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/lagoon-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "market",
+      "place": "Sunshine Market",
+      "difficulty": "beginner",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/market-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/market-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/market-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/market-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "park",
+      "place": "Rainbow Park",
+      "difficulty": "beginner",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/park-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/park-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/park-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/park-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "festival",
+      "place": "Amigos Plaza",
+      "difficulty": "beginner",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/festival-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/festival-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/festival-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/festival-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "home",
+      "place": "Home Harbor",
+      "difficulty": "beginner",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/home-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/home-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/home-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/home-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "routine",
+      "place": "Morning Meadow",
+      "difficulty": "beginner",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/routine-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/routine-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/routine-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/routine-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "travel",
+      "place": "Travel Terminal",
+      "difficulty": "intermediate",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/travel-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/travel-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/travel-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/travel-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "cooking",
+      "place": "Kitchen Cove",
+      "difficulty": "intermediate",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/cooking-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/cooking-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/cooking-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/cooking-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "school",
+      "place": "Discovery School",
+      "difficulty": "intermediate",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/school-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/school-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/school-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/school-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "health",
+      "place": "Wellness Woods",
+      "difficulty": "intermediate",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/health-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/health-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/health-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/health-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "nature",
+      "place": "Forest Trail",
+      "difficulty": "intermediate",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/nature-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/nature-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/nature-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/nature-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "community",
+      "place": "Community Square",
+      "difficulty": "intermediate",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/community-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/community-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/community-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/community-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "stories",
+      "place": "Story Lighthouse",
+      "difficulty": "advanced",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/stories-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/stories-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/stories-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/stories-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "opinions",
+      "place": "Council Hall",
+      "difficulty": "advanced",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/opinions-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/opinions-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/opinions-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/opinions-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "future",
+      "place": "Future Workshop",
+      "difficulty": "advanced",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/future-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/future-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/future-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/future-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "culture",
+      "place": "Culture Gallery",
+      "difficulty": "advanced",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/culture-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/culture-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/culture-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/culture-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "solutions",
+      "place": "Sanctuary Summit",
+      "difficulty": "advanced",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/solutions-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/solutions-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/solutions-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/solutions-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    },
+    {
+      "id": "reflection",
+      "place": "Voyager Lookout",
+      "difficulty": "advanced",
+      "assets": {
+        "background": {
+          "path": "assets/art/worlds/reflection-background.png",
+          "status": "exported",
+          "size": "2732×2048",
+          "transparent": false
+        },
+        "island": {
+          "path": "assets/art/worlds/reflection-island.png",
+          "status": "exported",
+          "size": "1024×1024",
+          "transparent": true
+        },
+        "mission": {
+          "path": "assets/art/worlds/reflection-mission.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        },
+        "rescue": {
+          "path": "assets/art/worlds/reflection-rescue.png",
+          "status": "exported",
+          "size": "1600×1200",
+          "transparent": true
+        }
+      }
+    }
+  ],
+  "journeyMap": {
+    "id": "journey-map",
+    "group": "worlds",
+    "type": "map",
+    "path": "assets/art/worlds/journey-map.png",
+    "size": "2048×4096",
+    "transparent": false,
+    "status": "exported",
+    "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Create one tall portrait ocean journey-map backdrop, 1:2 aspect ratio, target 2048 by 4096 pixels. Warm turquoise ocean, subtle waves, sparse puffy clouds and a gently meandering clear route area. Three spacious archipelago bands, each with open water ready for separately rendered island tiles: beginner upper band, intermediate middle band, advanced lower band. Do not render island buildings, characters, chapter numbers, labels, buttons or text. Keep the central route readable and low detail; decoration belongs near the outer edges. Full-bleed opaque background."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "health-island",
+  "status": "exported",
+  "path": "assets/art/worlds/health-island.png",
+  "sourceFile": "exec-7e64509f-bb51-411c-ab6b-1d5271f95814.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "exportWidth": 1024,
+  "exportHeight": 1024,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "e15e8f4fd0c89114875ad3ad5ac6ec7fc9770a391c930c86d8dbfb91ca51c54e",
+  "exportSha256": "4465a3045c7e1f21a5b86bb6c8fe0d6c159bfd6641d1a4baca5ce42147fb4854",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One isolated floating island map tile showing Wellness Woods. A soothing wellness woodland clearing with a shady rest bench, water jug, simple fruit basket, winding path and soft green foliage. No medical distress. A three-quarter overhead isometric view, compact bold readable landmarks, rounded grass and sand edge, a little visible rocky underside. No characters. Entire island inside a square canvas with ten percent transparent breathing room. Do not draw an outer ocean rectangle. Actual transparent background. Target 1024 by 1024 pixels.",
+  "references": []
+}

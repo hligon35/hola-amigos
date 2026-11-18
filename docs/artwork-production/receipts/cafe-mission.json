@@ -1,0 +1,22 @@
+{
+  "id": "cafe-mission",
+  "status": "exported",
+  "path": "assets/art/worlds/cafe-mission.png",
+  "sourceFile": "exec-4a750df9-8ba7-4c50-8fab-d5680ad6670a.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "a7a86532d6feb2a8b7f564e994b4beab7a1271c31176e77c0db3e566f2f81c67",
+  "version": 0,
+  "exportSha256": "3708cb52137219b4924738afe3b9b37dc278692be92a5348b5b43ba4f3d3b31f",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent chapter-opening vignette for The kitten café, at Whisker Village. A cozy open-air kitten cafe in a colorful seaside village, round tables, a serving counter, water and milk bowls, flower pots and a sunny window. Feature the exact approved cafe pet from the reference, without a fixed companion character; leave room for the app to render the chosen companion separately. Communicate this chapter goal: A hungry kitten is waiting. Count the bowls and ask for water politely. Focus on a single clear action and just a few environment props. For later chapters, reuse the existing approved species design rather than inventing an unrelated new character. Safe, kind and curious expressions. A small isolated ground patch is allowed; outside the vignette must be transparent. Keep all characters, ears, tails and props inside the landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image 1 is the overall style guide. Image 2 supplies this chapter's setting. Image 3 is the exact protagonist: preserve its coat or skin colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as a foreground character; leave the chosen companion to runtime. Use a few setting props, not the entire busy background, and keep the outside genuinely transparent.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-59c9636d-df5c-4779-85ed-f4a50c2b22e7.png",
+    "pet-cafe-neutral.png"
+  ]
+}

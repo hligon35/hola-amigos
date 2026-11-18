@@ -1,0 +1,22 @@
+{
+  "id": "health-mission",
+  "status": "exported",
+  "path": "assets/art/worlds/health-mission.png",
+  "sourceFile": "exec-3d841f6a-881a-4b8c-9392-dc012044fee1.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "de93ff84ebc0d25bf0e5bca6f459a226ac67a2b38920ed4c7b04dd48227e8afa",
+  "version": 0,
+  "exportSha256": "a6bd2db17deb6f73c0086bfb20788a9c24730868f126bddc320eabc30da4f378",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent chapter-opening vignette for A friend needs rest, at Wellness Woods. A soothing wellness woodland clearing with a shady rest bench, water jug, simple fruit basket, winding path and soft green foliage. No medical distress. Feature the exact approved dock pet from the reference, without a fixed companion character; leave room for the app to render the chosen companion separately. Communicate this chapter goal: Help your friends at Wellness Woods. Learn feelings and advice, then use it in a final mission. Focus on a single clear action and just a few environment props. For later chapters, reuse the existing approved species design rather than inventing an unrelated new character. Safe, kind and curious expressions. A small isolated ground patch is allowed; outside the vignette must be transparent. Keep all characters, ears, tails and props inside the landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image 1 is the style guide. Image 2 supplies the setting. Image 3 is the exact protagonist: preserve its colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as a foreground character; leave the chosen companion to runtime. Show a few setting props, not a busy full background. Do not embed a quiz board, pictogram answer panel, or teaching instructions in the artwork. A plain blank classroom board is fine where appropriate. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-b56eba98-0ba8-4e04-ba63-e2a50141cbb9.png",
+    "pet-dock-neutral.png"
+  ]
+}

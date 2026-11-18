@@ -1,0 +1,17 @@
+{
+  "id": "lagoon-island",
+  "status": "exported",
+  "path": "assets/art/worlds/lagoon-island.png",
+  "sourceFile": "exec-3e02d247-1929-4861-8033-bcc32d4b152a.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "exportWidth": 1024,
+  "exportHeight": 1024,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "4ec9024885c297af10f05adbfdbae4504f4ca5b0ef8ddb13061cd4174ccaabe5",
+  "exportSha256": "dbe4e4309852fa5044de064fa73246fee5bb5ab873135c35008b50f9c19a8c27",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One isolated floating island map tile showing Bubble Lagoon. A tranquil turquoise lagoon, rounded stepping stones, water lilies, colorful flowers, reeds and soft bubbles near the bank. A three-quarter overhead isometric view, compact bold readable landmarks, rounded grass and sand edge, a little visible rocky underside. No characters. Entire island inside a square canvas with ten percent transparent breathing room. Do not draw an outer ocean rectangle. Actual transparent background. Target 1024 by 1024 pixels.",
+  "references": []
+}

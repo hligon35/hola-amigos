@@ -1,0 +1,16 @@
+{
+  "id": "park-background",
+  "status": "exported",
+  "path": "assets/art/worlds/park-background.png",
+  "sourceFile": "exec-e72dab0c-1940-451b-b47a-184ca149fa5d.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 2732,
+  "exportHeight": 2048,
+  "resized": true,
+  "requestedTransparency": false,
+  "sourceSha256": "6163c5c8b3390f1d09822dc5f56f1926aab05a6171b6f8cb000e283f6185848a",
+  "exportSha256": "c793145e06d7f81e8c91598ab8b3b502a0285ce0df8f8053eedadcbaf9361394",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Wide environment background, landscape 4:3 composition. A lush rainbow-themed park with a simple branching walking path, a small play area, benches, flowers and easily distinguishable left and right paths. No characters. Leave a low-detail clear interaction zone in the central lower half and uncluttered upper middle for runtime lesson text. Keep important landmarks visible in a centered portrait crop. Full-bleed environment with an opaque background. Target export 2732 by 2048 pixels.",
+  "references": []
+}

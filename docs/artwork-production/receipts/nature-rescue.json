@@ -1,0 +1,22 @@
+{
+  "id": "nature-rescue",
+  "status": "exported",
+  "path": "assets/art/worlds/nature-rescue.png",
+  "sourceFile": "exec-6b9d71e6-58a6-499b-8b89-fab83377e1e6.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "27cd8c3c0d9a4763357b2e82ea852d4994d27b684e7bb40b33485bfffd39a005",
+  "version": 0,
+  "exportSha256": "f2d96c50bd9329d7480ae1c30363efd65a35e3a00cbb411fe41e1e619907e098",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent happy homecoming vignette for the end of Forest Trail. Feature the exact approved lagoon pet alone, relaxed and happy beside a cozy pet house, leaving space for the app to render the chosen companion separately, with a few distinctive props from this chapter location: An inviting forest trail with varied rounded trees, big and small leaves, a gentle shallow stream, stepping stones and a lookout clearing. Show a safe welcome and gratitude, not an emergency or danger. Use the existing approved species design for later chapters. Small isolated ground patch, transparent outside the vignette. Entire character silhouettes and props fit inside a landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Few setting props, cheerful homecoming, no teaching boards or text. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-20a9b755-015d-499c-97e5-1ab99fa65ba5.png",
+    "pet-lagoon-neutral.png"
+  ]
+}

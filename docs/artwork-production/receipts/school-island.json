@@ -1,0 +1,17 @@
+{
+  "id": "school-island",
+  "status": "exported",
+  "path": "assets/art/worlds/school-island.png",
+  "sourceFile": "exec-ce9dbc3b-fadf-4eaa-aed2-1b1359c997ac.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "exportWidth": 1024,
+  "exportHeight": 1024,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "3adf109263414b7b43c29cd112a11539da081d3c7263a280e0e00de5feda4efe",
+  "exportSha256": "e44b9ce8e3b73f98a4c878fbecc2ef2a7a00877327b4b9bf82476632a738ee45",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One isolated floating island map tile showing Discovery School. A welcoming discovery school courtyard with an open classroom, books, project tables, a small globe and sunny plants. No writing or readable chalkboard content. A three-quarter overhead isometric view, compact bold readable landmarks, rounded grass and sand edge, a little visible rocky underside. No characters. Entire island inside a square canvas with ten percent transparent breathing room. Do not draw an outer ocean rectangle. Actual transparent background. Target 1024 by 1024 pixels.",
+  "references": []
+}

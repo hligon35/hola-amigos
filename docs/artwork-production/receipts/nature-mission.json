@@ -1,0 +1,22 @@
+{
+  "id": "nature-mission",
+  "status": "exported",
+  "path": "assets/art/worlds/nature-mission.png",
+  "sourceFile": "exec-ae1d6163-a9fb-49c2-9b31-ea160339d6a2.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "f5028c7045de9143b62d114ca88ca0a223f91ca3bdc172a119e8523f3abae0d8",
+  "version": 0,
+  "exportSha256": "9113efe2273e48cd4116445906b728c208f8f97bc2ed92f8c3f2a05fc8ea9004",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent chapter-opening vignette for The forest cleanup, at Forest Trail. An inviting forest trail with varied rounded trees, big and small leaves, a gentle shallow stream, stepping stones and a lookout clearing. Feature the exact approved lagoon pet from the reference, without a fixed companion character; leave room for the app to render the chosen companion separately. Communicate this chapter goal: Help your friends at Forest Trail. Learn comparisons and descriptions, then use it in a final mission. Focus on a single clear action and just a few environment props. For later chapters, reuse the existing approved species design rather than inventing an unrelated new character. Safe, kind and curious expressions. A small isolated ground patch is allowed; outside the vignette must be transparent. Keep all characters, ears, tails and props inside the landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image 1 is the style guide. Image 2 supplies the setting. Image 3 is the exact protagonist: preserve its colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as a foreground character; leave the chosen companion to runtime. Show a few setting props, not a busy full background. Do not embed a quiz board, pictogram answer panel, or teaching instructions in the artwork. A plain blank classroom board is fine where appropriate. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-20a9b755-015d-499c-97e5-1ab99fa65ba5.png",
+    "pet-lagoon-neutral.png"
+  ]
+}

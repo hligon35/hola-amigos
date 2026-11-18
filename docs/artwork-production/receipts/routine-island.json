@@ -1,0 +1,17 @@
+{
+  "id": "routine-island",
+  "status": "exported",
+  "path": "assets/art/worlds/routine-island.png",
+  "sourceFile": "exec-bc0139bb-5559-4421-9651-58940cd396a3.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "exportWidth": 1024,
+  "exportHeight": 1024,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "a7a73478e42529ecfe0a36e289cd201f8c6e6b702ca9935641f8561b5e3a3346",
+  "exportSha256": "f6d067ff20ae8d08a465f44fb20d467304dcdf414c2654c8417bf4da9e1b95b8",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One isolated floating island map tile showing Morning Meadow. A sunlit morning meadow with a cottage, a breakfast picnic spot, tidy garden paths, flower beds and visual suggestions of a calm everyday routine. A three-quarter overhead isometric view, compact bold readable landmarks, rounded grass and sand edge, a little visible rocky underside. No characters. Entire island inside a square canvas with ten percent transparent breathing room. Do not draw an outer ocean rectangle. Actual transparent background. Target 1024 by 1024 pixels.",
+  "references": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "routine-mission",
+  "status": "exported",
+  "path": "assets/art/worlds/routine-mission.png",
+  "sourceFile": "exec-4b188611-ff0c-455e-a788-2dfc97ab0e61.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "b423f5b5c65b20c8f41ccd675d25e5b08add0cfc3e2d5be99db127dc9e7d0fe9",
+  "version": 0,
+  "exportSha256": "fbae85eba231e79ecff62261392620445951490300965d9a1d117165dc6a432e",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent chapter-opening vignette for A day with friends, at Morning Meadow. A sunlit morning meadow with a cottage, a breakfast picnic spot, tidy garden paths, flower beds and visual suggestions of a calm everyday routine. Feature the exact approved dock pet from the reference, without a fixed companion character; leave room for the app to render the chosen companion separately. Communicate this chapter goal: Help your friends at Morning Meadow. Learn present tense, then use it in a final mission. Focus on a single clear action and just a few environment props. For later chapters, reuse the existing approved species design rather than inventing an unrelated new character. Safe, kind and curious expressions. A small isolated ground patch is allowed; outside the vignette must be transparent. Keep all characters, ears, tails and props inside the landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image 1 is the style guide. Image 2 supplies the setting. Image 3 is the exact protagonist: preserve its colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as a foreground character; leave the chosen companion to runtime. Show a few setting props, not a busy full background. Do not embed a quiz board, pictogram answer panel, or teaching instructions in the artwork. A plain blank classroom board is fine where appropriate. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-84467f2b-3468-4369-b688-8f34f8e16250.png",
+    "pet-dock-neutral.png"
+  ]
+}

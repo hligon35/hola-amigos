@@ -1,0 +1,16 @@
+{
+  "id": "reflection-background",
+  "status": "exported",
+  "path": "assets/art/worlds/reflection-background.png",
+  "sourceFile": "exec-3c872098-2a70-4adc-b516-b2a2391299b4.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 2732,
+  "exportHeight": 2048,
+  "resized": true,
+  "requestedTransparency": false,
+  "sourceSha256": "50bf16b144163a943b012d7149721a82560b7c52eb665d241d337e57d51d6105",
+  "exportSha256": "8ed03cc624342543e927f9f90e87484d6b9d9712101fb028049b000886f88a5a",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Wide environment background, landscape 4:3 composition. A peaceful voyager lookout garden with a low safe railing, a comfortable bench, an open travel journal with blank pages, a small telescope and calm distant islands. No characters. Leave a low-detail clear interaction zone in the central lower half and uncluttered upper middle for runtime lesson text. Keep important landmarks visible in a centered portrait crop. Full-bleed environment with an opaque background. Target export 2732 by 2048 pixels.",
+  "references": []
+}

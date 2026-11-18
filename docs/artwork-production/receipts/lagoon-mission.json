@@ -1,0 +1,21 @@
+{
+  "id": "lagoon-mission",
+  "status": "exported",
+  "path": "assets/art/worlds/lagoon-mission.png",
+  "sourceFile": "exec-f1837eb0-57fb-4936-968a-cda0b8d2e34a.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "07b93bf407f5893bd68379a44739deeb6acb13f5f8e3f5d3733f3be77accc390",
+  "version": 1,
+  "exportSha256": "7c2ac6d75236e84b23ddabb463088b2e4dabad41170a28671876bfcf38ae5092",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent chapter-opening vignette for Axolotl lagoon, at Bubble Lagoon. A tranquil turquoise lagoon, rounded stepping stones, water lilies, colorful flowers, reeds and soft bubbles near the bank. Feature the exact approved lagoon pet from the reference, without a fixed companion character; leave room for the app to render the chosen companion separately. Communicate this chapter goal: Find an axolotl’s family using colors, numbers, and simple descriptions. Focus on a single clear action and just a few environment props. For later chapters, reuse the existing approved species design rather than inventing an unrelated new character. Safe, kind and curious expressions. A small isolated ground patch is allowed; outside the vignette must be transparent. Keep all characters, ears, tails and props inside the landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. CRITICAL REVISION: exactly one turquoise axolotl, identical to Image 2, standing curiously on a rounded stepping stone beside two simple lily pads and a few reeds. Image 1 provides only lagoon colors and landmark motifs. No boards, signs, portraits, diagrams, colored buttons, puzzle panels, or any other creatures anywhere in this image. Do not depict the learning instructions as symbols. This is a quiet narrative illustration; the game interface supplies all clues and instruction. Very few props and true transparency outside the small scene.",
+  "references": [
+    "exec-0abbaba2-ec43-4f4a-b6c9-b141854150c7.png",
+    "pet-lagoon-neutral.png"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "future-mission",
+  "status": "exported",
+  "path": "assets/art/worlds/future-mission.png",
+  "sourceFile": "exec-7320fb29-53b7-4478-814f-c60e940cd303.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "7e358b761570f17af2d22104b602589906865330667ae9ef0ccade7187a7c8dd",
+  "version": 0,
+  "exportSha256": "1ac184c1eac293172c92eec81b528fab947c2abe8f8632d1e859167a6ae0d47e",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent chapter-opening vignette for Design tomorrow, at Future Workshop. An imaginative future workshop with harmless building blocks, a small solar panel model, a toy windmill, drawing materials and a view of a cheerful sustainable island. Feature the exact approved cafe pet from the reference, without a fixed companion character; leave room for the app to render the chosen companion separately. Communicate this chapter goal: Help your friends at Future Workshop. Learn hypotheses and conditions, then use it in a final mission. Focus on a single clear action and just a few environment props. For later chapters, reuse the existing approved species design rather than inventing an unrelated new character. Safe, kind and curious expressions. A small isolated ground patch is allowed; outside the vignette must be transparent. Keep all characters, ears, tails and props inside the landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Show a few setting props. No quiz board, pictogram answer panel or teaching instructions. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-de38cdbf-bff4-4d66-b798-ea52a3bf6382.png",
+    "pet-cafe-neutral.png"
+  ]
+}

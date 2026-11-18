@@ -1,0 +1,22 @@
+{
+  "id": "reflection-rescue",
+  "status": "exported",
+  "path": "assets/art/worlds/reflection-rescue.png",
+  "sourceFile": "exec-07104334-f66b-4fba-a06f-24e1cffffac4.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "3718b497c9e60e7f9af6e7896c1c9066e8798e09dfc53cc5308c03905256471f",
+  "version": 0,
+  "exportSha256": "7f1c1c13aa922446cf271cdb18ca95fdd0f0915184e7cdd7a7bb2fd0c3666afc",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent happy homecoming vignette for the end of Voyager Lookout. Feature the exact approved cafe pet alone, relaxed and happy beside a cozy pet house, leaving space for the app to render the chosen companion separately, with a few distinctive props from this chapter location: A peaceful voyager lookout garden with a low safe railing, a comfortable bench, an open travel journal with blank pages, a small telescope and calm distant islands. Show a safe welcome and gratitude, not an emergency or danger. Use the existing approved species design for later chapters. Small isolated ground patch, transparent outside the vignette. Entire character silhouettes and props fit inside a landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Few setting props, cheerful homecoming, no teaching boards or text. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-3c872098-2a70-4adc-b516-b2a2391299b4.png",
+    "pet-cafe-neutral.png"
+  ]
+}

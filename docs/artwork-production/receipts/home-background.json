@@ -1,0 +1,16 @@
+{
+  "id": "home-background",
+  "status": "exported",
+  "path": "assets/art/worlds/home-background.png",
+  "sourceFile": "exec-f2f16979-5f64-410c-824f-268d59ed3ae6.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 2732,
+  "exportHeight": 2048,
+  "resized": true,
+  "requestedTransparency": false,
+  "sourceSha256": "4702523b16c5f144ee1aff5cef7769c419f7deb4acc126fc7ba12f35943eef54",
+  "exportSha256": "fbf760c1d68a7a7a28305772ded378be99d0e57eae6fd182aa5661af110e3e7c",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Wide environment background, landscape 4:3 composition. A charming island home harbor with a cozy cottage, a garden gate, safe covered porch, small family sitting area and sheltered water in the distance. No characters. Leave a low-detail clear interaction zone in the central lower half and uncluttered upper middle for runtime lesson text. Keep important landmarks visible in a centered portrait crop. Full-bleed environment with an opaque background. Target export 2732 by 2048 pixels.",
+  "references": []
+}

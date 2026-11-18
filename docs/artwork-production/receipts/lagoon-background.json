@@ -1,0 +1,16 @@
+{
+  "id": "lagoon-background",
+  "status": "exported",
+  "path": "assets/art/worlds/lagoon-background.png",
+  "sourceFile": "exec-0abbaba2-ec43-4f4a-b6c9-b141854150c7.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 2732,
+  "exportHeight": 2048,
+  "resized": true,
+  "requestedTransparency": false,
+  "sourceSha256": "e3b733b6f0e71bdfb755987f2013a5146b52c47c76d704c7d52f93efa24d0d6c",
+  "exportSha256": "5a7a8d7d42d0d0fc8fc29e864531b50caf739bf2b179b2854dc0e065a27c5d2d",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Wide environment background, landscape 4:3 composition. A tranquil turquoise lagoon, rounded stepping stones, water lilies, colorful flowers, reeds and soft bubbles near the bank. No characters. Leave a low-detail clear interaction zone in the central lower half and uncluttered upper middle for runtime lesson text. Keep important landmarks visible in a centered portrait crop. Full-bleed environment with an opaque background. Target export 2732 by 2048 pixels.",
+  "references": []
+}

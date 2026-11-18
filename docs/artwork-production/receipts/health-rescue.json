@@ -1,0 +1,22 @@
+{
+  "id": "health-rescue",
+  "status": "exported",
+  "path": "assets/art/worlds/health-rescue.png",
+  "sourceFile": "exec-0cde9827-03fd-45d7-9b90-1a2a2dec9009.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "6dff52d28ceff8d333bd8027351b638be6eac975732106569719596c81a3331e",
+  "version": 0,
+  "exportSha256": "e6382da0660522e958810052bb32651205e4d45612a06801b5c6f08d0038ff31",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent happy homecoming vignette for the end of Wellness Woods. Feature the exact approved dock pet alone, relaxed and happy beside a cozy pet house, leaving space for the app to render the chosen companion separately, with a few distinctive props from this chapter location: A soothing wellness woodland clearing with a shady rest bench, water jug, simple fruit basket, winding path and soft green foliage. No medical distress. Show a safe welcome and gratitude, not an emergency or danger. Use the existing approved species design for later chapters. Small isolated ground patch, transparent outside the vignette. Entire character silhouettes and props fit inside a landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Few setting props, cheerful homecoming, no teaching boards or text. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-b56eba98-0ba8-4e04-ba63-e2a50141cbb9.png",
+    "pet-dock-neutral.png"
+  ]
+}

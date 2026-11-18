@@ -1,0 +1,17 @@
+{
+  "id": "festival-island",
+  "status": "exported",
+  "path": "assets/art/worlds/festival-island.png",
+  "sourceFile": "exec-398db643-ad53-4d2a-8446-7f3e1591013f.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "exportWidth": 1024,
+  "exportHeight": 1024,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "fa30c93fa745972fcc1fccfaa7499ededb6e36c0a0ff6347f1a295ee79e251a7",
+  "exportSha256": "0a6bd255a8a7e38a17eed6b226225a1882d9a5b7017700a46472fe2f7885fddd",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One isolated floating island map tile showing Amigos Plaza. A welcoming seaside festival plaza with bunting, a modest music stage, decorative lanterns and generous space for friends to gather. A three-quarter overhead isometric view, compact bold readable landmarks, rounded grass and sand edge, a little visible rocky underside. No characters. Entire island inside a square canvas with ten percent transparent breathing room. Do not draw an outer ocean rectangle. Actual transparent background. Target 1024 by 1024 pixels.",
+  "references": []
+}

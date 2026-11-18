@@ -1,0 +1,17 @@
+{
+  "id": "home-island",
+  "status": "exported",
+  "path": "assets/art/worlds/home-island.png",
+  "sourceFile": "exec-655f4308-2fbe-4baf-95f1-36e077546612.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "exportWidth": 1024,
+  "exportHeight": 1024,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "48cbde1e2ca0ef58e03238632018ecf60b1d6ca5aa87eab410ade039f9c61ead",
+  "exportSha256": "d7e6cd15a360bdb343fb3a4a64605d468f9bbc5c40f0407f90684fa6c22295ca",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One isolated floating island map tile showing Home Harbor. A charming island home harbor with a cozy cottage, a garden gate, safe covered porch, small family sitting area and sheltered water in the distance. A three-quarter overhead isometric view, compact bold readable landmarks, rounded grass and sand edge, a little visible rocky underside. No characters. Entire island inside a square canvas with ten percent transparent breathing room. Do not draw an outer ocean rectangle. Actual transparent background. Target 1024 by 1024 pixels.",
+  "references": []
+}

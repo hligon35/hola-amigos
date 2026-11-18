@@ -1,0 +1,16 @@
+{
+  "id": "community-background",
+  "status": "exported",
+  "path": "assets/art/worlds/community-background.png",
+  "sourceFile": "exec-194db8b5-969e-40c2-89d8-7365630e2bfb.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 2732,
+  "exportHeight": 2048,
+  "resized": true,
+  "requestedTransparency": false,
+  "sourceSha256": "be0ffabe1e1a6c7b68a2dc759849daa0bb2bbf81d217c01eecf36b9377da13d3",
+  "exportSha256": "b554cbbe8207ebd324f7420c5d2958ac75e3a6c27d1059bfcf198558c9032bc5",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Wide environment background, landscape 4:3 composition. A lively but uncluttered community square with a shared garden, gathering table, colorful benches, a modest pavilion and friendly homes around the edge. No characters. Leave a low-detail clear interaction zone in the central lower half and uncluttered upper middle for runtime lesson text. Keep important landmarks visible in a centered portrait crop. Full-bleed environment with an opaque background. Target export 2732 by 2048 pixels.",
+  "references": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "dock-island",
+  "status": "exported",
+  "path": "assets/art/worlds/dock-island.png",
+  "sourceFile": "exec-5243777a-135d-4262-8ea6-66cd5649aab0.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "exportWidth": 1024,
+  "exportHeight": 1024,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "3dbaf1a1809370a040bfe340cf08f0a0aba8266ecbae8ee7668b5c5c1850fa55",
+  "exportSha256": "52a2fb920393c172debc758099adc75d49dee64b12066f62ef7a8fd1f16f0e2f",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One isolated floating island map tile showing Critter Cove. A sunny sheltered tropical dock with a small wooden jetty, sandy beach, palms, turquoise water and a clearly visible red ball on the sand. Friendly and safe, no storm. A three-quarter overhead isometric view, compact bold readable landmarks, rounded grass and sand edge, a little visible rocky underside. No characters. Entire island inside a square canvas with ten percent transparent breathing room. Do not draw an outer ocean rectangle. Actual transparent background. Target 1024 by 1024 pixels.",
+  "references": []
+}

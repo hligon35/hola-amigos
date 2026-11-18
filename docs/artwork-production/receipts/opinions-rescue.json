@@ -1,0 +1,22 @@
+{
+  "id": "opinions-rescue",
+  "status": "exported",
+  "path": "assets/art/worlds/opinions-rescue.png",
+  "sourceFile": "exec-0ef64818-5ddc-4c91-a0aa-cf857725219b.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "ba638f6bd189d29f37e48d20a0994b189e113edef6cbbbcdd0f55b844a65c7d7",
+  "version": 0,
+  "exportSha256": "bfd8c8e6358bd7e38faa672d33fb0641446dc481a972ae59ee14290b1895e6c9",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent happy homecoming vignette for the end of Council Hall. Feature the exact approved dock pet alone, relaxed and happy beside a cozy pet house, leaving space for the app to render the chosen companion separately, with a few distinctive props from this chapter location: A bright welcoming council hall with a circular discussion table, comfortable chairs, potted plants, simple picture boards without writing and large garden windows. Show a safe welcome and gratitude, not an emergency or danger. Use the existing approved species design for later chapters. Small isolated ground patch, transparent outside the vignette. Entire character silhouettes and props fit inside a landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Few setting props, cheerful homecoming, no teaching boards or text. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-3f47d306-b5ab-4e15-8d16-33ab60591539.png",
+    "pet-dock-neutral.png"
+  ]
+}

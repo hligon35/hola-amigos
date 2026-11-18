@@ -1,0 +1,20 @@
+{
+  "id": "culture-island",
+  "status": "exported",
+  "path": "assets/art/worlds/culture-island.png",
+  "sourceFile": "exec-4fe167dd-17b2-466e-9b1e-13e33eef3d07.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "exportWidth": 1024,
+  "exportHeight": 1024,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "54dbcc4ef18370b339b36b57bf7676059797729e087980d9b1c66fd1ac622bf6",
+  "exportSha256": "67a0ee051781289eab2a01d3f7eaf06ea2bdf4aa89ffc0ae49a8c5ca34a941fd",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One isolated floating island map tile showing Culture Gallery. An inviting culture gallery with abstract patterned textiles, handmade pottery, colorful original landscape pictures and simple instruments; respectful, varied and without real-world sacred symbols. A three-quarter overhead isometric view, compact bold readable landmarks, rounded grass and sand edge, a little visible rocky underside. No characters. Entire island inside a square canvas with ten percent transparent breathing room. Do not draw an outer ocean rectangle. Actual transparent background. Target 1024 by 1024 pixels. The chapter background reference supplies its landmark design and palette; translate those motifs into a compact isolated island, not another full environment background.",
+  "references": [
+    "existing-style-reference.png",
+    "culture-background"
+  ]
+}

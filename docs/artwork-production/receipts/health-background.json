@@ -1,0 +1,16 @@
+{
+  "id": "health-background",
+  "status": "exported",
+  "path": "assets/art/worlds/health-background.png",
+  "sourceFile": "exec-b56eba98-0ba8-4e04-ba63-e2a50141cbb9.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 2732,
+  "exportHeight": 2048,
+  "resized": true,
+  "requestedTransparency": false,
+  "sourceSha256": "d566eb5281432b7039af58cdb82c3ff38938cff424906fe977bfc67640a7b882",
+  "exportSha256": "a3aa04b97a2cbad24854cb466897d645df22f111752c605a4549cd03ea966bb7",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Wide environment background, landscape 4:3 composition. A soothing wellness woodland clearing with a shady rest bench, water jug, simple fruit basket, winding path and soft green foliage. No medical distress. No characters. Leave a low-detail clear interaction zone in the central lower half and uncluttered upper middle for runtime lesson text. Keep important landmarks visible in a centered portrait crop. Full-bleed environment with an opaque background. Target export 2732 by 2048 pixels.",
+  "references": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "festival-rescue",
+  "status": "exported",
+  "path": "assets/art/worlds/festival-rescue.png",
+  "sourceFile": "exec-5f37902a-1bf5-46a5-ae61-66eefd630bbb.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "013b6c1a8d94d718819673b22edf019fecc9eb58d00c5a930c72adf1272d2ea7",
+  "version": 0,
+  "exportSha256": "011b715c53028591dffe4c87a2c96f5dd62eecd7383314d584f28c45639d19c3",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent happy homecoming vignette for the end of Amigos Plaza. Feature the exact approved festival pet alone, relaxed and happy beside a cozy pet house, leaving space for the app to render the chosen companion separately, with a few distinctive props from this chapter location: A welcoming seaside festival plaza with bunting, a modest music stage, decorative lanterns and generous space for friends to gather. Show a safe welcome and gratitude, not an emergency or danger. Use the existing approved species design for later chapters. Small isolated ground patch, transparent outside the vignette. Entire character silhouettes and props fit inside a landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image1 is style guide. Image2 supplies setting. Image3 is exact protagonist: preserve colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as foreground character; leave chosen companion to runtime. Few setting props, cheerful homecoming, no teaching boards or text. Actual transparent outside.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-8981a7a0-020f-47f6-91f4-969534a33d41.png",
+    "pet-festival-neutral.png"
+  ]
+}

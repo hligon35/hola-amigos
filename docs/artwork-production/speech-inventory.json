@@ -1,0 +1,3218 @@
+[
+  {
+    "id": "coral/welcome-01",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Hola! A new adventure is waiting. Let’s take it one step at a time.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/welcome-02",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Ready, explorer? I’ll be right here if you need a clue.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/welcome-03",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our friends need a little help. Let’s see what we can discover!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/correct-01",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Muy bien! You used your Spanish to help a friend.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/correct-02",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Genial! That worked. I knew we could figure it out.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/correct-03",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Nice thinking! One little step, one big adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/retry-01",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "We’re still learning. Let’s listen once more and try again.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/retry-02",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Hmm… let’s look for a clue together. There’s no rush.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/retry-03",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "You can do this. Try a different answer, and I’ll stay with you.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/rescue-01",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Welcome home, amigo! You made a new friend today.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/rescue-02",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Gracias! Our sanctuary just got a little more wonderful.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/rescue-03",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "We did it together! Let’s make our new friend comfortable.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/review-01",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Let’s see what we remember. A little practice helps our next adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/review-02",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our memory trail is ready. Shall we follow it together?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/review-03",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Some familiar words are back for a visit. ¡Vamos!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/care-01",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Gracias, amigo! Spending time together is the best reward.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/care-02",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our cozy corner feels even happier with you here.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "coral/care-03",
+    "voice": "coral",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A snack, a game, a little rest… what a lovely day.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/welcome-01",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Hola! A new adventure is waiting. Let’s take it one step at a time.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/welcome-02",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Ready, explorer? I’ll be right here if you need a clue.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/welcome-03",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our friends need a little help. Let’s see what we can discover!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/correct-01",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Muy bien! You used your Spanish to help a friend.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/correct-02",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Genial! That worked. I knew we could figure it out.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/correct-03",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Nice thinking! One little step, one big adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/retry-01",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "We’re still learning. Let’s listen once more and try again.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/retry-02",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Hmm… let’s look for a clue together. There’s no rush.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/retry-03",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "You can do this. Try a different answer, and I’ll stay with you.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/rescue-01",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Welcome home, amigo! You made a new friend today.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/rescue-02",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Gracias! Our sanctuary just got a little more wonderful.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/rescue-03",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "We did it together! Let’s make our new friend comfortable.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/review-01",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Let’s see what we remember. A little practice helps our next adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/review-02",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our memory trail is ready. Shall we follow it together?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/review-03",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Some familiar words are back for a visit. ¡Vamos!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/care-01",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Gracias, amigo! Spending time together is the best reward.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/care-02",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our cozy corner feels even happier with you here.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "moon/care-03",
+    "voice": "moon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A snack, a game, a little rest… what a lovely day.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/welcome-01",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Hola! A new adventure is waiting. Let’s take it one step at a time.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/welcome-02",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Ready, explorer? I’ll be right here if you need a clue.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/welcome-03",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our friends need a little help. Let’s see what we can discover!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/correct-01",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Muy bien! You used your Spanish to help a friend.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/correct-02",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Genial! That worked. I knew we could figure it out.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/correct-03",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Nice thinking! One little step, one big adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/retry-01",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "We’re still learning. Let’s listen once more and try again.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/retry-02",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Hmm… let’s look for a clue together. There’s no rush.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/retry-03",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "You can do this. Try a different answer, and I’ll stay with you.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/rescue-01",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Welcome home, amigo! You made a new friend today.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/rescue-02",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Gracias! Our sanctuary just got a little more wonderful.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/rescue-03",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "We did it together! Let’s make our new friend comfortable.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/review-01",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Let’s see what we remember. A little practice helps our next adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/review-02",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our memory trail is ready. Shall we follow it together?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/review-03",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Some familiar words are back for a visit. ¡Vamos!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/care-01",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Gracias, amigo! Spending time together is the best reward.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/care-02",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our cozy corner feels even happier with you here.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "sunny/care-03",
+    "voice": "sunny",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A snack, a game, a little rest… what a lovely day.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/welcome-01",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Hola! I found something by the dock. Will you come look?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/welcome-02",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "My tail says adventure time! Let’s take a look together.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/welcome-03",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "I’m a little shy… but I think we could be friends. ¡Hola!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/correct-01",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Sí! That’s it! My tail is doing a happy dance.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/correct-02",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "You found it! ¡Gracias! Let’s see what comes next.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/correct-03",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Woof—uh, I mean, ¡muy bien! You helped me!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/retry-01",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Oops! My nose gets confused sometimes too. Let’s try again.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/retry-02",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Could we look one more time? I’ll wait right here.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/retry-03",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A clue might help us sniff out the answer.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/rescue-01",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A cozy home… for me? ¡Gracias, amigo!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/rescue-02",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "I brought my favorite ball. Can we keep it here?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/rescue-03",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "New home, new friend, best day ever!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/review-01",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "I remember this trail! Do you remember the words?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/review-02",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Let’s sniff out a few familiar phrases.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/review-03",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Practice time? I’ll bring the ball!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/care-01",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A snack and a friend! ¡Gracias!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/care-02",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Playtime with you is my favorite adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-dock/care-03",
+    "voice": "pet-dock",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "That was lovely. I think I’ll curl up here.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/welcome-01",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "What’s over there? My whiskers say we should investigate.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/welcome-02",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Hola! I saved you a sunny spot.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/welcome-03",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "I was just exploring. Want to come along?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/correct-01",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Purr-fect thinking! ¡Muy bien!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/correct-02",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "You noticed the clue! I like how you think.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/correct-03",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Sí! We make a clever little team.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/retry-01",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Hmm. Let’s be curious and try another way.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/retry-02",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Even kittens miss a jump sometimes. Try again with me.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/retry-03",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Shall we take a closer look at that clue?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/rescue-01",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A sunny window and a friend… I could get used to this.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/rescue-02",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Gracias! I think this is my new favorite place.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/rescue-03",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "May I claim this cozy corner? It feels like home.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/review-01",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A few words are hiding on our memory trail. Let’s find them.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/review-02",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "I’m curious… which phrases do you remember?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/review-03",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Let’s stretch our paws and our memories.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/care-01",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "That was just what I needed. ¡Gracias!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/care-02",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Purr… spending time together feels nice.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-cafe/care-03",
+    "voice": "pet-cafe",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A little play, a little rest. A lovely day.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/welcome-01",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Hola! A new adventure is waiting. Let’s take it one step at a time.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/welcome-02",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Ready, explorer? I’ll be right here if you need a clue.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/welcome-03",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our friends need a little help. Let’s see what we can discover!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/correct-01",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Muy bien! You used your Spanish to help a friend.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/correct-02",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Genial! That worked. I knew we could figure it out.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/correct-03",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Nice thinking! One little step, one big adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/retry-01",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "We’re still learning. Let’s listen once more and try again.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/retry-02",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Hmm… let’s look for a clue together. There’s no rush.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/retry-03",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "You can do this. Try a different answer, and I’ll stay with you.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/rescue-01",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Welcome home, amigo! You made a new friend today.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/rescue-02",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Gracias! Our sanctuary just got a little more wonderful.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/rescue-03",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "We did it together! Let’s make our new friend comfortable.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/review-01",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Let’s see what we remember. A little practice helps our next adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/review-02",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our memory trail is ready. Shall we follow it together?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/review-03",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Some familiar words are back for a visit. ¡Vamos!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/care-01",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Gracias, amigo! Spending time together is the best reward.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/care-02",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our cozy corner feels even happier with you here.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-lagoon/care-03",
+    "voice": "pet-lagoon",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A snack, a game, a little rest… what a lovely day.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/welcome-01",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Hola! I found something by the dock. Will you come look?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/welcome-02",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "My tail says adventure time! Let’s take a look together.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/welcome-03",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "I’m a little shy… but I think we could be friends. ¡Hola!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/correct-01",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Sí! That’s it! My tail is doing a happy dance.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/correct-02",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "You found it! ¡Gracias! Let’s see what comes next.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/correct-03",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Woof—uh, I mean, ¡muy bien! You helped me!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/retry-01",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Oops! My nose gets confused sometimes too. Let’s try again.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/retry-02",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Could we look one more time? I’ll wait right here.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/retry-03",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A clue might help us sniff out the answer.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/rescue-01",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A cozy home… for me? ¡Gracias, amigo!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/rescue-02",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "I brought my favorite ball. Can we keep it here?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/rescue-03",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "New home, new friend, best day ever!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/review-01",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "I remember this trail! Do you remember the words?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/review-02",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Let’s sniff out a few familiar phrases.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/review-03",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Practice time? I’ll bring the ball!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/care-01",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A snack and a friend! ¡Gracias!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/care-02",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Playtime with you is my favorite adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-market/care-03",
+    "voice": "pet-market",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "That was lovely. I think I’ll curl up here.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/welcome-01",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "What’s over there? My whiskers say we should investigate.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/welcome-02",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Hola! I saved you a sunny spot.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/welcome-03",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "I was just exploring. Want to come along?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/correct-01",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Purr-fect thinking! ¡Muy bien!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/correct-02",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "You noticed the clue! I like how you think.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/correct-03",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Sí! We make a clever little team.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/retry-01",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Hmm. Let’s be curious and try another way.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/retry-02",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Even kittens miss a jump sometimes. Try again with me.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/retry-03",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Shall we take a closer look at that clue?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/rescue-01",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A sunny window and a friend… I could get used to this.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/rescue-02",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Gracias! I think this is my new favorite place.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/rescue-03",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "May I claim this cozy corner? It feels like home.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/review-01",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A few words are hiding on our memory trail. Let’s find them.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/review-02",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "I’m curious… which phrases do you remember?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/review-03",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Let’s stretch our paws and our memories.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/care-01",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "That was just what I needed. ¡Gracias!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/care-02",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Purr… spending time together feels nice.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-park/care-03",
+    "voice": "pet-park",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A little play, a little rest. A lovely day.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/welcome-01",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Hola! A new adventure is waiting. Let’s take it one step at a time.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/welcome-02",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Ready, explorer? I’ll be right here if you need a clue.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/welcome-03",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our friends need a little help. Let’s see what we can discover!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/correct-01",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Muy bien! You used your Spanish to help a friend.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/correct-02",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Genial! That worked. I knew we could figure it out.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/correct-03",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Nice thinking! One little step, one big adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/retry-01",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "We’re still learning. Let’s listen once more and try again.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/retry-02",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Hmm… let’s look for a clue together. There’s no rush.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/retry-03",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "You can do this. Try a different answer, and I’ll stay with you.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/rescue-01",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Welcome home, amigo! You made a new friend today.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/rescue-02",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Gracias! Our sanctuary just got a little more wonderful.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/rescue-03",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "We did it together! Let’s make our new friend comfortable.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/review-01",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Let’s see what we remember. A little practice helps our next adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/review-02",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our memory trail is ready. Shall we follow it together?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/review-03",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Some familiar words are back for a visit. ¡Vamos!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/care-01",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Gracias, amigo! Spending time together is the best reward.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/care-02",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our cozy corner feels even happier with you here.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-festival/care-03",
+    "voice": "pet-festival",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A snack, a game, a little rest… what a lovely day.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/welcome-01",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Buenos días! Welcome to our little market.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/welcome-02",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Take your time. There is plenty to discover today.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/welcome-03",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Hola! Could you help me with a small task?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/correct-01",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Excelente! That is exactly what we needed.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/correct-02",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Well done. Your Spanish helped someone today.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/correct-03",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "¡Muy bien! You are becoming a thoughtful explorer.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/retry-01",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Take your time. We can work through it together.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/retry-02",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Listen once more, then try the choice that fits.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/retry-03",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A helpful clue is waiting whenever you need it.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/rescue-01",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Thank you for bringing our friend home safely.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/rescue-02",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Your kindness made a difference. ¡Gracias!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/rescue-03",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "What a wonderful team you have become.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/review-01",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Welcome back. Shall we revisit some familiar phrases?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/review-02",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "A little practice will prepare us for the next adventure.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/review-03",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Let’s see what your memory has kept for us.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/care-01",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Thank you for caring for our friends.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/care-02",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "That was a thoughtful choice. ¡Gracias!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "keeper/care-03",
+    "voice": "keeper",
+    "category": "character-dialogue",
+    "language": "en-with-Spanish-interjections",
+    "text": "Our sanctuary grows through small acts of kindness.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/dock/hello",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Hola",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/dock/intro",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Me llamo {name}",
+    "requiresRuntimeName": true
+  },
+  {
+    "id": "curriculum/dock/red",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "La pelota roja",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/dock/thanks",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Gracias",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/dock/recall",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Hola",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cafe/gato",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "El gato",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cafe/agua",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Agua",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cafe/dos",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Dos",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cafe/please",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Agua, por favor",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cafe/leche",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "La leche",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cafe/hungry",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Tengo hambre",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/lagoon/azul",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Azul",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/lagoon/tres",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Tres",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/lagoon/pequeno",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Pequeño",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/lagoon/familia",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Mi familia es grande",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/lagoon/verde",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Verde",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/lagoon/cuatro",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Cuatro",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/market/manzana",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "La manzana",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/market/quiero",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Quiero una manzana",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/market/cinco",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Cinco",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/market/pan",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Pan",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/market/cuanto",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Cuánto cuesta?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/market/buenos",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Buenos días",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/park/izquierda",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Izquierda",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/park/derecha",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Derecha",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/park/donde",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Dónde está el gato?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/park/amigo",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Amigo",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/park/jugar",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Jugar",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/park/vamos",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Vamos a jugar",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/festival/como",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Cómo estás?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/festival/bien",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Estoy bien, gracias",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/festival/gusta",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Me gusta la música",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/festival/feliz",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Feliz",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/festival/hasta",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Hasta luego",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/festival/final",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Gracias, amigos",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/home/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "La casa",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/home/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "El libro",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/home/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Mi perro es pequeño",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/home/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "La gata es pequeña",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/home/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Tengo un libro",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/home/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Tu casa es grande",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/home/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "La casa. El libro.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/home/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Tengo un libro. Tu casa es grande.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/routine/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Yo hablo español",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/routine/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Ella come una manzana",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/routine/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Nosotros bebemos agua",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/routine/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "No tengo leche",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/routine/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Tienes agua?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/routine/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Me gusta leer",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/routine/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Yo hablo español. Ella come una manzana.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/routine/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Tienes agua? Me gusta leer.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/travel/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Necesito un billete",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/travel/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Dónde está la estación?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/travel/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "El tren sale a las ocho",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/travel/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Quiero ir al museo",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/travel/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿A qué hora llega el autobús?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/travel/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Hay una parada cerca",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/travel/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Voy a viajar mañana",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/travel/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Perdí mi billete ayer",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/travel/goal9",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Puede ayudarme, por favor?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/travel/goal10",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Necesito un billete. ¿Dónde está la estación?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/travel/goal11",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Perdí mi billete ayer. ¿Puede ayudarme, por favor?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cooking/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Necesitamos dos tomates",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cooking/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Corta el pan, por favor",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cooking/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Añade un poco de agua",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cooking/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "La sopa está caliente",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cooking/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Prefiero comer verduras",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cooking/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "No como carne",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cooking/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Voy a preparar la cena",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cooking/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Comimos juntos ayer",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cooking/goal9",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Quieres probar la sopa?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cooking/goal10",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Necesitamos dos tomates. Corta el pan, por favor.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/cooking/goal11",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Comimos juntos ayer. ¿Quieres probar la sopa?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/school/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Tengo que estudiar hoy",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/school/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Estamos haciendo un proyecto",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/school/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Estudio porque quiero aprender",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/school/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "La tarea es difícil, pero interesante",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/school/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Mi clase empieza a las nueve",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/school/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Puedes repetir la pregunta?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/school/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Voy a trabajar con mis amigos",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/school/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Terminé la tarea anoche",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/school/goal9",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Necesito más tiempo para terminar",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/school/goal10",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Tengo que estudiar hoy. Estamos haciendo un proyecto.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/school/goal11",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Terminé la tarea anoche. Necesito más tiempo para terminar.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/health/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Me duele la cabeza",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/health/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Estoy cansado hoy",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/health/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Necesito descansar un poco",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/health/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Deberías beber más agua",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/health/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Desde cuándo te sientes mal?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/health/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Me siento mejor ahora",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/health/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Voy a llamar a mi familia",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/health/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Dormí bien anoche",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/health/goal9",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Espero que te mejores pronto",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/health/goal10",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Me duele la cabeza. Estoy cansado hoy.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/health/goal11",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Dormí bien anoche. Espero que te mejores pronto.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/nature/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Este árbol es más alto que ese",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/nature/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "El río está más limpio hoy",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/nature/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Hay menos basura en el parque",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/nature/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Debemos cuidar los animales",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/nature/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "La tortuga es tan pequeña como mi mano",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/nature/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Había muchos pájaros aquí",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/nature/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Recogimos la basura ayer",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/nature/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Vamos a plantar un árbol",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/nature/goal9",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Si llueve, nos quedamos en casa",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/nature/goal10",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Este árbol es más alto que ese. El río está más limpio hoy.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/nature/goal11",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Vamos a plantar un árbol. Si llueve, nos quedamos en casa.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/community/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Ayer fui al mercado",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/community/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Compré un regalo para mi hermana",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/community/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Vimos a nuestros amigos en la plaza",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/community/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Me gustaría participar en la feria",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/community/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Te gustaría venir con nosotros?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/community/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Podemos ayudar después de clase",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/community/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "La fiesta fue muy divertida",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/community/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Antes vivía cerca del parque",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/community/goal9",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Cuando era pequeño, jugaba aquí",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/community/goal10",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Ayer fui al mercado. Compré un regalo para mi hermana.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/community/goal11",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Antes vivía cerca del parque. Cuando era pequeño, jugaba aquí.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/stories/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Mientras caminaba, vi una luz",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/stories/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "El mar estaba tranquilo aquella noche",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/stories/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "De repente, alguien abrió la puerta",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/stories/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Ya habíamos encontrado la llave",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/stories/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Cuando llegamos, la luz se había apagado",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/stories/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Aunque tenía miedo, decidí entrar",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/stories/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Si hubiera sabido la verdad, habría esperado",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/stories/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "La persona que vimos era la guardiana",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/stories/goal9",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Al final, comprendimos lo que había pasado",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/stories/goal10",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Nunca olvidaré lo que descubrimos aquella noche",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/stories/goal11",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Mientras caminaba, vi una luz. El mar estaba tranquilo aquella noche.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/stories/goal12",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Al final, comprendimos lo que había pasado. Nunca olvidaré lo que descubrimos aquella noche.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/opinions/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "En mi opinión, debemos escuchar a todos",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/opinions/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Creo que esta propuesta es útil",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/opinions/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "No creo que sea la mejor solución",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/opinions/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Es importante que todos participen",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/opinions/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Estoy de acuerdo, aunque tengo una duda",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/opinions/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Sin embargo, necesitamos más información",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/opinions/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Según los datos, el plan funciona",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/opinions/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Por eso, propongo que probemos otra opción",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/opinions/goal9",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Lo que más me preocupa es el coste",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/opinions/goal10",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Sugiero que escuchemos otra perspectiva",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/opinions/goal11",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "En mi opinión, debemos escuchar a todos. Creo que esta propuesta es útil.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/opinions/goal12",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Lo que más me preocupa es el coste. Sugiero que escuchemos otra perspectiva.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/future/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Si tuviera más tiempo, aprendería otro idioma",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/future/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Si tenemos tiempo, visitaremos el museo",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/future/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Me gustaría que vinieras mañana",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/future/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Cuando termine el proyecto, descansaré",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/future/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Ojalá podamos trabajar juntos",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/future/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Para entonces, habremos terminado",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/future/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Es posible que cambien los planes",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/future/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "A menos que llueva, saldremos temprano",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/future/goal9",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Haría falta más ayuda para lograrlo",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/future/goal10",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "En cuanto sepamos la fecha, te avisaremos",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/future/goal11",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Si tuviera más tiempo, aprendería otro idioma. Si tenemos tiempo, visitaremos el museo.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/future/goal12",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Haría falta más ayuda para lograrlo. En cuanto sepamos la fecha, te avisaremos.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/culture/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Esta es la artista cuyo trabajo admiramos",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/culture/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "El cuadro representa una tradición local",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/culture/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Se dice que esta historia es muy antigua",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/culture/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Aunque no conozca la canción, puedo escuchar",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/culture/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Quien quiera participar puede inscribirse",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/culture/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Lo interesante es cómo cambia la tradición",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/culture/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "No solo es bonito, sino también significativo",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/culture/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Me sorprendió que hubiera tantas personas",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/culture/goal9",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Conviene distinguir los hechos de las opiniones",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/culture/goal10",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Es fundamental que respetemos otras costumbres",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/culture/goal11",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Esta es la artista cuyo trabajo admiramos. El cuadro representa una tradición local.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/culture/goal12",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Conviene distinguir los hechos de las opiniones. Es fundamental que respetemos otras costumbres.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/solutions/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Sería posible cambiar la fecha?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/solutions/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Te agradecería que revisaras el informe",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/solutions/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Buscamos una solución que beneficie a todos",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/solutions/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Hemos reducido los gastos sin perder calidad",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/solutions/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Organizamos turnos para que nadie se canse",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/solutions/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Si hubiéramos actuado antes, habríamos ahorrado tiempo",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/solutions/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "A pesar de las dificultades, seguimos adelante",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/solutions/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Lo resolveremos siempre que colaboremos",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/solutions/goal9",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Llegamos a un acuerdo después de debatir",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/solutions/goal10",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Con tal de que todos ayuden, terminaremos a tiempo",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/solutions/goal11",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "¿Sería posible cambiar la fecha? Te agradecería que revisaras el informe.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/solutions/goal12",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Llegamos a un acuerdo después de debatir. Con tal de que todos ayuden, terminaremos a tiempo.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/reflection/goal1",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Por un lado, aprendí mucho; por otro, necesito practicar",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/reflection/goal2",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "El hecho de que sea difícil no significa que sea imposible",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/reflection/goal3",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Cuanto más practico, más confianza tengo",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/reflection/goal4",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Me alegra haber ayudado a mis amigos",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/reflection/goal5",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "De haberlo sabido, habría elegido otra ruta",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/reflection/goal6",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "No fue hasta ayer cuando entendí el problema",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/reflection/goal7",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Puede que me equivoque, pero quiero intentarlo",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/reflection/goal8",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "En conclusión, la experiencia mereció la pena",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/reflection/goal9",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Seguiré aprendiendo por mucho que ya sepa",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/reflection/goal10",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "A medida que aprendo, descubro nuevas preguntas",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/reflection/goal11",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Por un lado, aprendí mucho; por otro, necesito practicar. El hecho de que sea difícil no significa que sea imposible.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "curriculum/reflection/goal12",
+    "voice": "lesson-a",
+    "category": "curriculum",
+    "language": "es-MX",
+    "text": "Seguiré aprendiendo por mucho que ya sepa. A medida que aprendo, descubro nuevas preguntas.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/1/turn-1",
+    "voice": "lesson-a",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Hola, buenos días.",
+    "meaning": "Hello, good morning.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/1/turn-2",
+    "voice": "lesson-b",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Buenos días. ¿Agua o leche?",
+    "meaning": "Good morning. Water or milk?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/1/turn-3",
+    "voice": "lesson-a",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Agua, por favor.",
+    "meaning": "Water, please.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/1/turn-4",
+    "voice": "lesson-b",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Aquí tienes.",
+    "meaning": "Here you are.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/2/turn-1",
+    "voice": "lesson-a",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "¿Dónde está el gato?",
+    "meaning": "Where is the cat?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/2/turn-2",
+    "voice": "lesson-b",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "A la izquierda.",
+    "meaning": "To the left.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/2/turn-3",
+    "voice": "lesson-a",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "¡Gracias, amigo!",
+    "meaning": "Thank you, friend!",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/2/turn-4",
+    "voice": "lesson-b",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Vamos a jugar.",
+    "meaning": "Let’s play.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/3/turn-1",
+    "voice": "lesson-a",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Necesito un billete para mañana.",
+    "meaning": "I need a ticket for tomorrow.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/3/turn-2",
+    "voice": "lesson-b",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "¿A qué hora quieres viajar?",
+    "meaning": "At what time do you want to travel?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/3/turn-3",
+    "voice": "lesson-a",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "El tren de las ocho, por favor.",
+    "meaning": "The eight o’clock train, please.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/3/turn-4",
+    "voice": "lesson-b",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Muy bien. Sale de la estación central.",
+    "meaning": "Very good. It leaves from the central station.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/4/turn-1",
+    "voice": "lesson-a",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "¿Terminaste el proyecto ayer?",
+    "meaning": "Did you finish the project yesterday?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/4/turn-2",
+    "voice": "lesson-b",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "No, necesito más tiempo.",
+    "meaning": "No, I need more time.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/4/turn-3",
+    "voice": "lesson-a",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Podemos trabajar juntos después de clase.",
+    "meaning": "We can work together after class.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/4/turn-4",
+    "voice": "lesson-b",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Gracias. Voy a traer mis notas.",
+    "meaning": "Thanks. I am going to bring my notes.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/5/turn-1",
+    "voice": "lesson-a",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Creo que deberíamos cambiar el plan.",
+    "meaning": "I think we should change the plan.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/5/turn-2",
+    "voice": "lesson-b",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Estoy de acuerdo, aunque necesitaríamos más tiempo.",
+    "meaning": "I agree, although we would need more time.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/5/turn-3",
+    "voice": "lesson-a",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Si colaboráramos, podríamos terminar antes.",
+    "meaning": "If we worked together, we could finish earlier.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/5/turn-4",
+    "voice": "lesson-b",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Propongo que escuchemos al resto del equipo.",
+    "meaning": "I propose that we listen to the rest of the team.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/6/turn-1",
+    "voice": "lesson-a",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "¿Sería posible revisar nuestra propuesta?",
+    "meaning": "Would it be possible to revise our proposal?",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/6/turn-2",
+    "voice": "lesson-b",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Sí, siempre que todos puedan participar.",
+    "meaning": "Yes, provided that everyone can take part.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/6/turn-3",
+    "voice": "lesson-a",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Me alegra que hayamos llegado a un acuerdo.",
+    "meaning": "I am glad that we have reached an agreement.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "conversations/6/turn-4",
+    "voice": "lesson-b",
+    "category": "conversation",
+    "language": "es-MX",
+    "text": "Cuanto más escuchamos, mejor colaboramos.",
+    "meaning": "The more we listen, the better we work together.",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-training/come",
+    "voice": "lesson-a",
+    "category": "pet-command",
+    "language": "es-MX",
+    "text": "Ven aquí",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-training/search",
+    "voice": "lesson-a",
+    "category": "pet-command",
+    "language": "es-MX",
+    "text": "Busca la pelota",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "pet-training/rest",
+    "voice": "lesson-a",
+    "category": "pet-command",
+    "language": "es-MX",
+    "text": "Descansa",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "care/1",
+    "voice": "lesson-a",
+    "category": "care-request",
+    "language": "es-MX",
+    "text": "Comida, por favor",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "care/2",
+    "voice": "lesson-a",
+    "category": "care-request",
+    "language": "es-MX",
+    "text": "Vamos a jugar",
+    "requiresRuntimeName": false
+  },
+  {
+    "id": "care/3",
+    "voice": "lesson-a",
+    "category": "care-request",
+    "language": "es-MX",
+    "text": "Quiero descansar",
+    "requiresRuntimeName": false
+  }
+]

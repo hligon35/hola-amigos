@@ -1,0 +1,17 @@
+{
+  "id": "opinions-island",
+  "status": "exported",
+  "path": "assets/art/worlds/opinions-island.png",
+  "sourceFile": "exec-fd0094c5-0207-40af-8dc0-9e9ccab48417.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "exportWidth": 1024,
+  "exportHeight": 1024,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "b333bfc9a303234aea8fed5b7d8793713ebeb4f0ea192a446993675ae95c436e",
+  "exportSha256": "1210de4bdc9f0e6c7a7b073f5536a7b7fb687797d2147fb17c0175329229a80e",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One isolated floating island map tile showing Council Hall. A bright welcoming council hall with a circular discussion table, comfortable chairs, potted plants, simple picture boards without writing and large garden windows. A three-quarter overhead isometric view, compact bold readable landmarks, rounded grass and sand edge, a little visible rocky underside. No characters. Entire island inside a square canvas with ten percent transparent breathing room. Do not draw an outer ocean rectangle. Actual transparent background. Target 1024 by 1024 pixels.",
+  "references": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "solutions-background",
+  "status": "exported",
+  "path": "assets/art/worlds/solutions-background.png",
+  "sourceFile": "exec-cf028c75-e12f-49de-bd4e-bbf72bcab2cd.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 2732,
+  "exportHeight": 2048,
+  "resized": true,
+  "requestedTransparency": false,
+  "sourceSha256": "577443af795e46e2174db7d8d23ee4c0013c2325345e64affd9643ffc29cfb7a",
+  "exportSha256": "515bbbfddd4ad9bd53787f51ba91511cae81eba5385c1dfed2bfe8d7a3c17ccf",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. Wide environment background, landscape 4:3 composition. A gentle sanctuary summit with a cooperative planning table, a sheltered gazebo, a garden, stepping paths and broad friendly island views; no dangerous cliff edge. No characters. Leave a low-detail clear interaction zone in the central lower half and uncluttered upper middle for runtime lesson text. Keep important landmarks visible in a centered portrait crop. Full-bleed environment with an opaque background. Target export 2732 by 2048 pixels.",
+  "references": []
+}

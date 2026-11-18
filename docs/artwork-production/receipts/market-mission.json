@@ -1,0 +1,22 @@
+{
+  "id": "market-mission",
+  "status": "exported",
+  "path": "assets/art/worlds/market-mission.png",
+  "sourceFile": "exec-0a793c5d-08ef-4e9a-ac4f-52456829ba8a.png",
+  "sourceWidth": 1448,
+  "sourceHeight": 1086,
+  "exportWidth": 1600,
+  "exportHeight": 1200,
+  "resized": true,
+  "requestedTransparency": true,
+  "transparentPaddingFraction": 0.1,
+  "sourceSha256": "257b22621e949df15703b0ec9cc0b08d1eed892f4849eb1a6e11328334a34799",
+  "version": 0,
+  "exportSha256": "1d5c757ba6f324cd22d6881d3a80b4f435ce54f4ff8e26d872d1152f81d69968",
+  "prompt": "Original HolaVerse 2D game artwork matching the supplied approved style reference: rounded friendly shapes, confident clean plum outlines, gentle cel shading, warm coral, teal, lavender and gold, polished readable forms for ages 9–12. Keep a coherent tropical storybook island world. No text, no letters, no logos, no watermarks, no interface frames, no contact sheet. One individual production asset. One transparent chapter-opening vignette for Market day, at Sunshine Market. A cheerful tropical produce market with rounded canvas stalls, bread baskets, apples, warm stone paving and a welcoming central square. Feature the exact approved market pet from the reference, without a fixed companion character; leave room for the app to render the chosen companion separately. Communicate this chapter goal: Help a puppy gather snacks and greet the market keeper. Focus on a single clear action and just a few environment props. For later chapters, reuse the existing approved species design rather than inventing an unrelated new character. Safe, kind and curious expressions. A small isolated ground patch is allowed; outside the vignette must be transparent. Keep all characters, ears, tails and props inside the landscape 4:3 canvas with ten percent breathing room. No speech bubbles. Target 1600 by 1200 pixels. Image 1 is the overall style guide. Image 2 supplies this chapter's setting. Image 3 is the exact protagonist: preserve its coat or skin colors, markings, eyes, ears or gills, tail and proportions. Only that pet appears as a foreground character; leave the chosen companion to runtime. Use a few setting props, not the entire busy background, and keep the outside genuinely transparent.",
+  "references": [
+    "existing-style-reference.png",
+    "exec-07e09192-0d94-4b4d-ab4b-fa1a2b79ef9d.png",
+    "pet-market-neutral.png"
+  ]
+}
