@@ -4,6 +4,7 @@ import * as Speech from "expo-speech";
 import { Action, Body, Card, Screen, Title } from "../components/ui";
 import { useGame } from "../game/store";
 import { conversations } from "../game/listening";
+import { conversationVoice } from "../game/voices";
 export default function Listening() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { player, save } = useGame();
@@ -57,9 +58,7 @@ export default function Listening() {
               stop();
               setError("");
               const turn = ++generation.current;
-              const voices = (
-                await Speech.getAvailableVoicesAsync().catch(() => [])
-              ).filter((v) => v.language.startsWith("es"));
+              const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
               if (generation.current !== turn) return;
               const play = (index: number) => {
                 if (generation.current !== turn) return;
@@ -70,9 +69,7 @@ export default function Listening() {
                 setLine(index);
                 Speech.speak(conversation.turns[index][0], {
                   language: "es-MX",
-                  voice: voices.length
-                    ? voices[index % Math.min(2, voices.length)].identifier
-                    : undefined,
+                  voice: conversationVoice(voices, index % 2),
                   rate:
                     conversation.difficulty === "advanced"
                       ? 1
