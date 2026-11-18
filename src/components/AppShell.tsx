@@ -1,0 +1,114 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { MaterialIcons } from "@expo/vector-icons";
+import { router, usePathname } from "expo-router";
+import { Keyboard, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useGame } from "../game/store";
+import { activeTab, parentRoute, tabs } from "../game/navigation";
+import { characterArt, companionIdentity, explorerArt, navigation } from "../game/artwork";
+import { useExplorerId } from "./ExplorerProvider";
+import { Artwork } from "./Artwork";
+import { Sheet } from "./Sheet";
+import { colors, layout } from "./theme";
+
+const logo = require("../../assets/app-icon.png");
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const path = usePathname();
+  const { width } = useWindowDimensions();
+  const { save, player } = useGame();
+  const id = useExplorerId();
+  const p = id ? player(id) : undefined;
+  const [profiles, setProfiles] = useState(false);
+  const [keyboard, setKeyboard] = useState(false);
+  const insets = useSafeAreaInsets();
+  const current = activeTab(path);
+  const parent = parentRoute(path);
+  const focusedLesson = path === "/mission";
+  const showNav = !!p && path !== "/" && !focusedLesson && !keyboard;
+  useEffect(() => {
+    const show = Keyboard.addListener("keyboardDidShow", () => setKeyboard(true));
+    const hide = Keyboard.addListener("keyboardDidHide", () => setKeyboard(false));
+    return () => { show.remove(); hide.remove(); };
+  }, []);
+  return (
+    <SafeAreaView edges={showNav ? ["top", "left", "right"] : ["top", "bottom", "left", "right"]} style={styles.shell}>
+      <View style={styles.header}>
+        <Pressable accessibilityRole="button" accessibilityLabel="HolaVerse home" style={[layout.row, { minHeight: 44 }]}
+          onPress={() => router.replace(p ? { pathname: "/journey", params: { id: p.id } } : "/")}>
+          <Artwork source={logo} size={31} />
+          <Text style={styles.brand}>HolaVerse</Text>
+        </Pressable>
+        <View style={[layout.row, { gap: 5 }]}>
+          {!!save.players.length && (
+            <Pressable accessibilityRole="button" accessibilityLabel={p ? `Switch explorer, currently ${p.name}` : "Choose explorer"}
+              onPress={() => setProfiles(true)} style={styles.profile}>
+              {p && <Artwork source={explorerArt(p.name) ?? characterArt(companionIdentity(p.companion), "happy")!} size={28} />}
+              {width >= 380 && <Text numberOfLines={1} style={styles.profileName}>{p?.name ?? "Explorers"}</Text>}
+            </Pressable>
+          )}
+          <Pressable accessibilityRole="button" accessibilityLabel="Family settings" style={styles.iconButton}
+            onPress={() => router.push({ pathname: "/settings", params: id ? { id } : {} })}>
+            <Artwork source={navigation.settings} size={34} />
+          </Pressable>
+        </View>
+      </View>
+      {parent && (
+        <View style={styles.backRow}>
+          <Pressable accessibilityRole="button" accessibilityLabel={focusedLesson ? "Pause adventure and keep progress" : "Back"}
+            style={styles.back} onPress={() => router.replace(p ? { pathname: parent, params: { id: p.id } } : "/")}>
+            <MaterialIcons name="arrow-back" size={18} color={colors.purpleDark} />
+            <Text style={styles.backText}>{focusedLesson ? "Pause adventure" : parent === "/play" ? "Practice" : parent === "/explore" ? "Explore" : "Family"}</Text>
+          </Pressable>
+        </View>
+      )}
+      {children}
+      {showNav && (
+        <View accessibilityRole="tablist" style={[styles.nav, { paddingBottom: Math.max(insets.bottom, 8) }]}>
+          {tabs.map((tab) => (
+            <Pressable key={tab.key} accessibilityRole="tab" accessibilityLabel={tab.label}
+              accessibilityState={{ selected: current === tab.key }} aria-selected={current === tab.key}
+              onPress={() => { if (current !== tab.key || path !== tab.path) router.replace({ pathname: tab.path, params: { id: p.id } }); }}
+              style={({ pressed }) => [styles.tab, current === tab.key && styles.selected, pressed && { opacity: 0.7 }]}>
+              <Artwork source={tab.key === "home" ? logo : navigation[tab.icon]} size={34} />
+              <Text style={[styles.tabLabel, current === tab.key && { color: colors.purpleDark }]}>{tab.label}</Text>
+              {current === tab.key && <View style={styles.indicator} />}
+            </Pressable>
+          ))}
+        </View>
+      )}
+      <Sheet visible={profiles} title="Choose your explorer" onClose={() => setProfiles(false)}>
+        {save.players.map((explorer) => (
+          <Pressable key={explorer.id} accessibilityRole="button" accessibilityState={{ selected: explorer.id === p?.id }} aria-pressed={explorer.id === p?.id}
+            onPress={() => { setProfiles(false); router.replace({ pathname: "/journey", params: { id: explorer.id } }); }}
+            style={[styles.explorer, explorer.id === p?.id && styles.selected]}>
+            <Artwork source={explorerArt(explorer.name) ?? characterArt(companionIdentity(explorer.companion), "happy")!} size={60} />
+            <View style={layout.grow}><Text style={layout.section}>{explorer.name}</Text><Text style={layout.small}>{explorer.pets.length} friends · {explorer.coins} shells</Text></View>
+            <MaterialIcons name={explorer.id === p?.id ? "check-circle" : "arrow-forward"} size={22} color={colors.purpleDark} />
+          </Pressable>
+        ))}
+        <Pressable accessibilityRole="button" onPress={() => { setProfiles(false); router.push("/"); }} style={styles.back}>
+          <MaterialIcons name="person-add" size={20} color={colors.purpleDark} /><Text style={styles.backText}>Add or choose an explorer</Text>
+        </Pressable>
+      </Sheet>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  shell: { flex: 1, backgroundColor: colors.paper },
+  header: { width: "100%", maxWidth: 740, alignSelf: "center", paddingHorizontal: 16, paddingVertical: 9, minHeight: 65, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  brand: { fontSize: 20, fontWeight: "900", letterSpacing: -0.7, color: colors.ink },
+  iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
+  profile: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 7, minHeight: 44, borderRadius: 24, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.white },
+  profileName: { maxWidth: 83, fontSize: 12, fontWeight: "800", color: colors.ink },
+  backRow: { width: "100%", maxWidth: 740, alignSelf: "center", paddingHorizontal: 18 },
+  back: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44 },
+  backText: { fontSize: 13, fontWeight: "700", color: colors.purpleDark, flexShrink: 1 },
+  nav: { width: "100%", maxWidth: 740, alignSelf: "center", flexDirection: "row", gap: 2, paddingTop: 6, paddingHorizontal: 8, borderTopWidth: 1, borderColor: colors.line, backgroundColor: colors.white },
+  tab: { flex: 1, minHeight: 64, borderRadius: 17, alignItems: "center", justifyContent: "center", gap: 2, paddingTop: 4, paddingBottom: 7 },
+  selected: { backgroundColor: colors.lavender },
+  tabLabel: { fontSize: 11, fontWeight: "800", color: colors.muted },
+  indicator: { position: "absolute", bottom: 3, width: 14, height: 3, borderRadius: 2, backgroundColor: colors.purple },
+  explorer: { minHeight: 82, padding: 12, gap: 12, flexDirection: "row", alignItems: "center", borderWidth: 1, borderColor: colors.line, borderRadius: 20, backgroundColor: colors.white },
+});

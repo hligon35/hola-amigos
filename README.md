@@ -17,11 +17,17 @@ A modular three-difficulty Spanish pet-rescue learning adventure for iPhone, iPa
 - Character-specific local dialogue and prepared Workers AI response/timing selection with local fallbacks.
 - Installable Safari web app shell and offline asset caching. Worker configuration targets `hola.alphazonelabs.com`.
 
-Artwork remains placeholders. External API activation is deferred: Workers AI is wired in code but disabled by default. The production hostname is configured, not yet deployed from this workspace because Cloudflare authentication is unavailable. See [deployment instructions](docs/DEPLOYMENT.md).
+Production character, navigation, reward and sanctuary artwork is connected; additional environment and equipment exports remain in the artwork brief. External API activation is deferred: Workers AI is wired in code but disabled by default. The production hostname is configured, not yet deployed from this workspace because Cloudflare authentication is unavailable. See [deployment instructions](docs/DEPLOYMENT.md).
 
 Phase 2 adds grammar discovery cards, contextual recall, weaker-skill practice, alternating review formats, skill-group summaries, and independent chapter finales. See [the gameplay expansion plan](docs/LEARNING-PHASES.md) for curriculum scope and exact rules.
 
 Phase 3 adds the friendship-map story, twenty three-step scenes, Spanish pet commands, persistent bonds and cooperative discovery rewards. Story rewards are shop-only and do not inflate mastery or learning shells.
+
+## Compact mobile layout
+
+The app uses five navigation destinations: Home, Explore, Practice, Pets and Family, with the production navigation artwork. Home offers the next unlocked unfinished chapter and the real daily quest. Explore groups chapter cards by difficulty; Practice links to the existing review, games, listening and speaking activities. Companion selection, badges, mastery details, wardrobe, training and the shop open in scrollable panels. The explorer switcher preserves individual journeys, and focused lessons keep an explicit pause-and-save-progress route.
+
+Shared layout, accessible controls and panels are implemented in React Native, not an embedded HTML preview. See [mobile layout details](docs/MOBILE-LAYOUT.md).
 
 ## Run
 
@@ -65,9 +71,9 @@ Progress is stored only on the current device/browser and is not encrypted. Back
 
 ## Playful UI milestone
 
-Answer choices and typed answers use green success/coral retry feedback with symbols and encouraging text. Lessons bounce/wobble, progress bars fill, rewards fly toward the shell balance, and new badges appear in a nonblocking celebration. The journey is a six-island trail with a focused mission panel. The sanctuary has selectable pets, equipment slots, a compact wardrobe, and a collapsible shop. Character placeholders bob and speech bubbles enter gently. Sound effects, spoken audio, and gentle haptics have separate settings; app/device reduced motion disables decorative movement. Three original synthesized chimes are bundled locally.
+Answer choices and typed answers use green success/coral retry feedback with symbols and encouraging text. Lessons bounce/wobble, progress bars fill, rewards fly toward the shell balance, and new badges appear in a nonblocking celebration. Explore groups the chapter cards by difficulty and opens focused mission panels. The sanctuary has selectable pets, equipment slots, a compact wardrobe, and a collapsible shop. Characters bob and speech bubbles enter gently. Sound effects, spoken audio, and gentle haptics have separate settings; app/device reduced motion disables decorative movement. Three original synthesized chimes are bundled locally.
 
-The full production artwork brief is [ARTWORK.md](docs/ARTWORK.md), with every proposed delivery filename in [ARTWORK-ASSETS.csv](docs/ARTWORK-ASSETS.csv). Artwork has not been created or wired into runtime image slots yet. Native sound, haptics, animations, and visual layouts still require an actual iPhone/iPad play-through; automated exports do not establish that verification.
+The full production artwork brief is [ARTWORK.md](docs/ARTWORK.md), with every proposed delivery filename in [ARTWORK-ASSETS.csv](docs/ARTWORK-ASSETS.csv). Available production artwork is connected through `src/game/artwork.ts`; see [artwork integration](docs/artwork-integration.md) for fallbacks. Native sound, haptics, animations, and visual layouts still require an actual iPhone/iPad play-through; automated exports do not establish that verification.
 
 ## Standalone iOS + OTA
 

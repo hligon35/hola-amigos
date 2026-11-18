@@ -1,3 +1,4 @@
+import { Sheet } from "../components/Sheet";
 import { useRef, useState } from "react";
 import { router, useLocalSearchParams } from "expo-router";
 import { Action, Body, Card, Screen, Title } from "../components/ui";
@@ -18,6 +19,7 @@ export default function Practice() {
   const { player, update, ready } = useGame();
   const p = player(id);
   const [index, setIndex] = useState(0);
+  const [rules, setRules] = useState(false);
   const [started, setStarted] = useState(false);
   const [queue, setQueue] = useState<
     { mission: string; id: string; evidence: Evidence }[]
@@ -46,6 +48,9 @@ export default function Practice() {
     return (
       <Screen>
         <Title>Memory trail</Title>
+        <Body>Follow your memory trail. We’ll start with the phrases that need a little practice.</Body>
+        <Action label="How reviews work" secondary icon="info-outline" onPress={() => setRules(true)} />
+        <Sheet visible={rules} title="A little practice, a little growth" onClose={() => setRules(false)}>
         <Body>
           Practice focuses on your weakest due phrases first. Review familiar
           words with fewer clues. Words return sooner when you need help, and
@@ -53,6 +58,7 @@ export default function Practice() {
           learning shells, up to five rewards per phrase. Free practice is
           always available; early repeats do not earn shells or mastery credit.
         </Body>
+        </Sheet>
         <Card>
           <Body>
             {due.length} due for review · {learned.length} words and phrases

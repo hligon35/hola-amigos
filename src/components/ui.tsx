@@ -5,13 +5,15 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { Enter } from "./Playful";
 import type { ReactNode } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { AppShell } from "./AppShell";
+import { colors } from "./theme";
 import { useGame } from "../game/store";
 export function Screen({ children }: { children: ReactNode }) {
   const { error, retry, ready } = useGame();
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: "#f5f1fc" }}>
+    <AppShell>
       <ScrollView
+        style={{ flex: 1 }}
         contentContainerStyle={s.page}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
@@ -29,7 +31,7 @@ export function Screen({ children }: { children: ReactNode }) {
           <Enter>{children}</Enter>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </AppShell>
   );
 }
 export function Title({ children }: { children: ReactNode }) {
@@ -115,7 +117,7 @@ export function Action({
     >
       <View style={s.buttonRow}>
         {artwork || (icon && navigation[icon]) ? (
-          <Artwork source={(artwork ?? navigation[icon!])} size={40} />
+          <Artwork source={(artwork ?? navigation[icon!])} size={32} />
         ) : !!glyph && <MaterialIcons name={glyph} size={22} color={textColor} />}
         <Text style={[s.buttonText, { color: textColor }]}>{label}</Text>
       </View>
@@ -123,17 +125,17 @@ export function Action({
   );
 }
 export const s = StyleSheet.create({
-  page: { padding: 16, paddingBottom: 48 },
-  content: { width: "100%", maxWidth: 740, alignSelf: "center", gap: 18 },
-  title: { color: "#124e45", fontSize: 28, lineHeight: 34, fontWeight: "800" },
-  body: { color: "#294d47", fontSize: 17, lineHeight: 26 },
+  page: { padding: 18, paddingBottom: 28 },
+  content: { width: "100%", maxWidth: 740, alignSelf: "center", gap: 14 },
+  title: { color: colors.ink, fontSize: 21, lineHeight: 28, fontWeight: "800" },
+  body: { color: colors.ink, fontSize: 15, lineHeight: 23 },
   card: {
-    padding: 18,
-    borderRadius: 24,
+    padding: 16,
+    borderRadius: 23,
     backgroundColor: "#fff",
-    gap: 14,
+    gap: 12,
     borderWidth: 1,
-    borderColor: "#d4e9e1",
+    borderColor: colors.line,
   },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   button: {
@@ -141,9 +143,9 @@ export const s = StyleSheet.create({
     borderWidth: 2,
     borderColor: "transparent",
     borderBottomWidth: 4,
-    paddingVertical: 14,
+    paddingVertical: 10,
     paddingHorizontal: 16,
-    minHeight: 52,
+    minHeight: 48,
     justifyContent: "center",
     borderRadius: 16,
   },
@@ -156,7 +158,7 @@ export const s = StyleSheet.create({
   buttonText: {
     flexShrink: 1,
     color: "#fff",
-    fontSize: 18,
+    fontSize: 15,
     fontWeight: "700",
     textAlign: "center",
   },
@@ -166,8 +168,8 @@ export const s = StyleSheet.create({
     borderColor: "#6d9488",
     borderWidth: 1,
     borderRadius: 12,
-    padding: 16,
-    fontSize: 19,
+    padding: 13,
+    fontSize: 16,
     color: "#163f37",
   },
 });
