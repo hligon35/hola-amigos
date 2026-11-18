@@ -1,0 +1,180 @@
+{
+  "task": "10",
+  "date": "2026-11-17",
+  "status": "Partial: 5 of 7 individual pose PNGs completed; speaking and resting blocked by image-generation usage limit",
+  "style_reference": "..\\task-01\\companion-coral-neutral.png",
+  "canonical_master": "keeper-neutral.png",
+  "generation": "Built-in image generation; Coral for style, then keeper neutral for exact identity reference.",
+  "export": "Uniform high-quality resampling to 1024x1024 with alpha preserved; centered visible bounds. Upright pose heights matched to neutral master; standing artwork fits at most 759px height. All five poses use grounded baseline 861.",
+  "style": {
+    "personality": "Warm, friendly and welcoming adult; supportive retry expression.",
+    "identity": "Fictional friendly adult market keeper with warm medium-brown skin, short curly dark hair, brown eyes, cheek freckles and small gold ear stud; teal apron with pocket and waist tie, cream collared shirt, lavender trousers and brown shoes.",
+    "drawing": "Rounded flat 2D with bold plum outlines and restrained shading consistent with Coral."
+  },
+  "poses": [
+    {
+      "state": "neutral",
+      "filename": "keeper-neutral.png",
+      "delivery_path": "assets/art/characters/keeper-neutral.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 889584,
+      "partial_alpha_pixels": 156396,
+      "bounds_alpha_gt_16": [
+        354,
+        102,
+        670,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": 94,
+      "export_x_offset": 129,
+      "export_scale": 0.6283112582781457,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "keeper-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Adult market keeper in neutral pose, with curly dark hair, warm brown skin, teal apron, cream shirt, lavender trousers and brown shoes."
+    },
+    {
+      "state": "happy",
+      "filename": "keeper-happy.png",
+      "delivery_path": "assets/art/characters/keeper-happy.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 887694,
+      "partial_alpha_pixels": 158103,
+      "bounds_alpha_gt_16": [
+        317,
+        103,
+        706,
+        862
+      ],
+      "baseline_target": 861,
+      "export_y_offset": 93,
+      "export_x_offset": 124,
+      "export_scale": 0.6298755186721992,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "keeper-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Adult market keeper in happy pose, with curly dark hair, warm brown skin, teal apron, cream shirt, lavender trousers and brown shoes."
+    },
+    {
+      "state": "thinking",
+      "filename": "keeper-thinking.png",
+      "delivery_path": "assets/art/characters/keeper-thinking.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 894248,
+      "partial_alpha_pixels": 151817,
+      "bounds_alpha_gt_16": [
+        363,
+        103,
+        660,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": 95,
+      "export_x_offset": 139,
+      "export_scale": 0.6283112582781457,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "keeper-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Adult market keeper in thinking pose, with curly dark hair, warm brown skin, teal apron, cream shirt, lavender trousers and brown shoes."
+    },
+    {
+      "state": "encouraging",
+      "filename": "keeper-encouraging.png",
+      "delivery_path": "assets/art/characters/keeper-encouraging.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 886627,
+      "partial_alpha_pixels": 159281,
+      "bounds_alpha_gt_16": [
+        307,
+        102,
+        716,
+        860
+      ],
+      "baseline_target": 861,
+      "export_y_offset": 89,
+      "export_x_offset": 79,
+      "export_scale": 0.6335559265442404,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "keeper-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Adult market keeper in encouraging pose, with curly dark hair, warm brown skin, teal apron, cream shirt, lavender trousers and brown shoes."
+    },
+    {
+      "state": "celebrate",
+      "filename": "keeper-celebrate.png",
+      "delivery_path": "assets/art/characters/keeper-celebrate.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 889801,
+      "partial_alpha_pixels": 156189,
+      "bounds_alpha_gt_16": [
+        352,
+        102,
+        672,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": 91,
+      "export_x_offset": 124,
+      "export_scale": 0.6314475873544093,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "keeper-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Adult market keeper in celebrate pose, with curly dark hair, warm brown skin, teal apron, cream shirt, lavender trousers and brown shoes."
+    }
+  ],
+  "qa": "Five generated full-body poses visually inspected for complete hair and head, both hands and shoes, consistent clothing and adult identity and distinct expressions. Dimensions and alpha checked for every final export.",
+  "limitations": "Static raster poses only; no editable layered rig or animation atlas. Pixel-perfect anatomical alignment is not guaranteed. Some soft fill variation retained to match established style.",
+  "next_task": "10 speaking and resting pending image generation availability",
+  "pending": [
+    "speaking",
+    "resting"
+  ],
+  "blocker": "Built-in image generation returned usage_limit_reached. Reported reset: November 17, 2026 at approximately 10:34 PM America/Indianapolis. No substitute poses generated.",
+  "resume_reference": "keeper-neutral.png"
+}

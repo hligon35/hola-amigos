@@ -1,0 +1,236 @@
+{
+  "task": "08",
+  "date": "2026-11-17",
+  "status": "7 of 7 individual pose PNGs completed",
+  "style_reference": "..\\task-01\\companion-coral-neutral.png",
+  "canonical_master": "pet-park-neutral.png",
+  "generation": "Built-in image generation; Coral for style, then kitten neutral for exact identity reference.",
+  "export": "Uniform high-quality resampling to 1024x1024 with alpha preserved; centered visible bounds. Upright pose heights matched to neutral master; celebrate fits 710px height and airborne baseline 815. Grounded baseline 861; resting keeps natural lower silhouette.",
+  "style": {
+    "drawing": "Rounded flat 2D with bold plum outlines and restrained shading consistent with Coral.",
+    "identity": "Soft gray-and-white park kitten, gray head cap/back/flanks and small forehead tuft, pointed ears with pink interiors, white central facial blaze/muzzle/chest/belly, lively green eyes, pink nose, whiskers, four white paws and long gray tail with white tip.",
+    "personality": "Playful explorer, lively and curious; supportive retry expression."
+  },
+  "poses": [
+    {
+      "state": "neutral",
+      "filename": "pet-park-neutral.png",
+      "delivery_path": "assets/art/characters/pet-park-neutral.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 751769,
+      "partial_alpha_pixels": 294119,
+      "bounds_alpha_gt_16": [
+        148,
+        163,
+        876,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": -20,
+      "export_x_offset": -39,
+      "export_scale": 0.8165869218500797,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-park-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Gray-and-white park rescue kitten in neutral pose, with pointed ears, white facial blaze, green eyes, four white paws and long gray tail with white tip."
+    },
+    {
+      "state": "happy",
+      "filename": "pet-park-happy.png",
+      "delivery_path": "assets/art/characters/pet-park-happy.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 750155,
+      "partial_alpha_pixels": 295713,
+      "bounds_alpha_gt_16": [
+        149,
+        163,
+        875,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": -17,
+      "export_x_offset": -36,
+      "export_scale": 0.8118448375187785,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-park-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Gray-and-white park rescue kitten in happy pose, with pointed ears, white facial blaze, green eyes, four white paws and long gray tail with white tip."
+    },
+    {
+      "state": "thinking",
+      "filename": "pet-park-thinking.png",
+      "delivery_path": "assets/art/characters/pet-park-thinking.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 795990,
+      "partial_alpha_pixels": 250053,
+      "bounds_alpha_gt_16": [
+        157,
+        162,
+        866,
+        860
+      ],
+      "baseline_target": 861,
+      "export_y_offset": 29,
+      "export_x_offset": 7,
+      "export_scale": 0.7681301154985365,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-park-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Gray-and-white park rescue kitten in thinking pose, with pointed ears, white facial blaze, green eyes, four white paws and long gray tail with white tip."
+    },
+    {
+      "state": "encouraging",
+      "filename": "pet-park-encouraging.png",
+      "delivery_path": "assets/art/characters/pet-park-encouraging.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 785409,
+      "partial_alpha_pixels": 260615,
+      "bounds_alpha_gt_16": [
+        172,
+        162,
+        852,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": 42,
+      "export_x_offset": 28,
+      "export_scale": 0.7499982887378415,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-park-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Gray-and-white park rescue kitten in encouraging pose, with pointed ears, white facial blaze, green eyes, four white paws and long gray tail with white tip."
+    },
+    {
+      "state": "celebrate",
+      "filename": "pet-park-celebrate.png",
+      "delivery_path": "assets/art/characters/pet-park-celebrate.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 805496,
+      "partial_alpha_pixels": 240775,
+      "bounds_alpha_gt_16": [
+        207,
+        117,
+        817,
+        815
+      ],
+      "baseline_target": 815,
+      "export_y_offset": 26,
+      "export_x_offset": 37,
+      "export_scale": 0.7656061392154088,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-park-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Gray-and-white park rescue kitten in celebrate pose, with pointed ears, white facial blaze, green eyes, four white paws and long gray tail with white tip."
+    },
+    {
+      "state": "speaking",
+      "filename": "pet-park-speaking.png",
+      "delivery_path": "assets/art/characters/pet-park-speaking.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 762499,
+      "partial_alpha_pixels": 283366,
+      "bounds_alpha_gt_16": [
+        151,
+        163,
+        872,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": -11,
+      "export_x_offset": -30,
+      "export_scale": 0.8052977017323367,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-park-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Gray-and-white park rescue kitten in speaking pose, with pointed ears, white facial blaze, green eyes, four white paws and long gray tail with white tip."
+    },
+    {
+      "state": "resting",
+      "filename": "pet-park-resting.png",
+      "delivery_path": "assets/art/characters/pet-park-resting.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 770613,
+      "partial_alpha_pixels": 275965,
+      "bounds_alpha_gt_16": [
+        140,
+        364,
+        884,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": -15,
+      "export_x_offset": -7,
+      "export_scale": 0.8165869218500797,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-park-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Gray-and-white park rescue kitten in resting pose, with pointed ears, white facial blaze, green eyes, four white paws and long gray tail with white tip."
+    }
+  ],
+  "qa": "Seven complete full-body poses visually inspected for both ears, four limbs, full tail, consistent gray-and-white markings and distinct expressions. Dimensions and alpha checked for every final export.",
+  "limitations": "Static raster poses only; no editable layered rig or animation atlas. Pixel-perfect anatomical alignment is not guaranteed. Some soft fill variation retained to match established style.",
+  "next_task": "09 not started"
+}

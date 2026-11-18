@@ -1,0 +1,236 @@
+{
+  "task": "09",
+  "date": "2026-11-17",
+  "status": "7 of 7 individual pose PNGs completed",
+  "style_reference": "..\\task-01\\companion-coral-neutral.png",
+  "canonical_master": "pet-festival-neutral.png",
+  "generation": "Built-in image generation; Coral for style, then festival axolotl neutral for exact identity reference.",
+  "export": "Uniform high-quality resampling to 1024x1024 with alpha preserved; centered visible bounds. Upright pose heights matched to neutral master; celebrate fits 710px height and airborne baseline 815. Grounded baseline 861; resting keeps natural lower silhouette.",
+  "style": {
+    "personality": "Joyful and friendly; warm supportive retry expression.",
+    "identity": "Violet-lilac rescue axolotl with six warm gold feathery gills, pale lilac belly, lavender cheek dots, dark-plum eyes and outlines, compact plump body, four short limbs and broad curled tail with gold fin edge.",
+    "drawing": "Rounded flat 2D with bold plum outlines and restrained shading consistent with Coral."
+  },
+  "poses": [
+    {
+      "state": "neutral",
+      "filename": "pet-festival-neutral.png",
+      "delivery_path": "assets/art/characters/pet-festival-neutral.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 709269,
+      "partial_alpha_pixels": 336082,
+      "bounds_alpha_gt_16": [
+        98,
+        173,
+        925,
+        860
+      ],
+      "baseline_target": 861,
+      "export_y_offset": -5,
+      "export_x_offset": 9,
+      "export_scale": 0.8165869218500797,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-festival-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Lilac-and-gold festival rescue axolotl in neutral pose, with six golden gills, pale lilac belly, four short limbs and gold-edged finned tail."
+    },
+    {
+      "state": "happy",
+      "filename": "pet-festival-happy.png",
+      "delivery_path": "assets/art/characters/pet-festival-happy.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 713804,
+      "partial_alpha_pixels": 331242,
+      "bounds_alpha_gt_16": [
+        98,
+        173,
+        925,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": 0,
+      "export_x_offset": 15,
+      "export_scale": 0.8108159895401852,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-festival-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Lilac-and-gold festival rescue axolotl in happy pose, with six golden gills, pale lilac belly, four short limbs and gold-edged finned tail."
+    },
+    {
+      "state": "thinking",
+      "filename": "pet-festival-thinking.png",
+      "delivery_path": "assets/art/characters/pet-festival-thinking.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 749113,
+      "partial_alpha_pixels": 296086,
+      "bounds_alpha_gt_16": [
+        118,
+        174,
+        906,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": 50,
+      "export_x_offset": 49,
+      "export_scale": 0.7450030033762092,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-festival-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Lilac-and-gold festival rescue axolotl in thinking pose, with six golden gills, pale lilac belly, four short limbs and gold-edged finned tail."
+    },
+    {
+      "state": "encouraging",
+      "filename": "pet-festival-encouraging.png",
+      "delivery_path": "assets/art/characters/pet-festival-encouraging.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 743518,
+      "partial_alpha_pixels": 301616,
+      "bounds_alpha_gt_16": [
+        112,
+        173,
+        911,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": 57,
+      "export_x_offset": 56,
+      "export_scale": 0.7458101572260208,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-festival-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Lilac-and-gold festival rescue axolotl in encouraging pose, with six golden gills, pale lilac belly, four short limbs and gold-edged finned tail."
+    },
+    {
+      "state": "celebrate",
+      "filename": "pet-festival-celebrate.png",
+      "delivery_path": "assets/art/characters/pet-festival-celebrate.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 731711,
+      "partial_alpha_pixels": 313686,
+      "bounds_alpha_gt_16": [
+        107,
+        127,
+        917,
+        815
+      ],
+      "baseline_target": 815,
+      "export_y_offset": 1,
+      "export_x_offset": 23,
+      "export_scale": 0.7813652385012682,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-festival-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Lilac-and-gold festival rescue axolotl in celebrate pose, with six golden gills, pale lilac belly, four short limbs and gold-edged finned tail."
+    },
+    {
+      "state": "speaking",
+      "filename": "pet-festival-speaking.png",
+      "delivery_path": "assets/art/characters/pet-festival-speaking.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 710959,
+      "partial_alpha_pixels": 334127,
+      "bounds_alpha_gt_16": [
+        96,
+        173,
+        928,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": -5,
+      "export_x_offset": 9,
+      "export_scale": 0.8165869218500797,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-festival-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Lilac-and-gold festival rescue axolotl in speaking pose, with six golden gills, pale lilac belly, four short limbs and gold-edged finned tail."
+    },
+    {
+      "state": "resting",
+      "filename": "pet-festival-resting.png",
+      "delivery_path": "assets/art/characters/pet-festival-resting.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 765958,
+      "partial_alpha_pixels": 280101,
+      "bounds_alpha_gt_16": [
+        63,
+        380,
+        961,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": 38,
+      "export_x_offset": 2,
+      "export_scale": 0.8165869218500797,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-festival-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Lilac-and-gold festival rescue axolotl in resting pose, with six golden gills, pale lilac belly, four short limbs and gold-edged finned tail."
+    }
+  ],
+  "qa": "Seven complete full-body poses visually inspected for six golden gills, four limbs, full tail, consistent lilac-and-gold palette and distinct expressions. Dimensions and alpha checked for every final export.",
+  "limitations": "Static raster poses only; no editable layered rig or animation atlas. Pixel-perfect anatomical alignment is not guaranteed. Some soft fill variation retained to match established style.",
+  "next_task": "10 not started"
+}

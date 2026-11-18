@@ -1,0 +1,222 @@
+{
+  "task": "05",
+  "date": "2026-11-17",
+  "status": "7 of 7 individual pose PNGs completed",
+  "style_reference": "..\\task-01\\companion-coral-neutral.png",
+  "canonical_master": "pet-cafe-neutral.png",
+  "generation": "Built-in image generation; Coral for style, then kitten neutral for exact identity reference.",
+  "export": "Uniform high-quality resampling to 1024x1024 with alpha preserved. Grounded poses translated to shared baseline 861; celebrate remains airborne at 815.",
+  "style": {
+    "drawing": "Rounded flat 2D with bold plum outlines and restrained shading consistent with Coral.",
+    "personality": "Affectionate and gently inquisitive; supportive retry expression.",
+    "identity": "Cream kitten, peach forehead and cheek tabby markings, two peach flank stripes, three peach tail bands, teal-green eyes, pink nose and ear interiors, cream chest tuft and long curled tail."
+  },
+  "poses": [
+    {
+      "state": "neutral",
+      "filename": "pet-cafe-neutral.png",
+      "delivery_path": "assets/art/characters/pet-cafe-neutral.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 745019,
+      "partial_alpha_pixels": 300801,
+      "bounds_alpha_gt_16": [
+        165,
+        162,
+        914,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": -5,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-cafe-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Cream cafe kitten in neutral pose, with peach tabby markings, teal-green eyes, pointed ears, four paws and a long peach-banded tail."
+    },
+    {
+      "state": "happy",
+      "filename": "pet-cafe-happy.png",
+      "delivery_path": "assets/art/characters/pet-cafe-happy.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 730219,
+      "partial_alpha_pixels": 315386,
+      "bounds_alpha_gt_16": [
+        148,
+        138,
+        906,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": -5,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-cafe-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Cream cafe kitten in happy pose, with peach tabby markings, teal-green eyes, pointed ears, four paws and a long peach-banded tail."
+    },
+    {
+      "state": "thinking",
+      "filename": "pet-cafe-thinking.png",
+      "delivery_path": "assets/art/characters/pet-cafe-thinking.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 727021,
+      "partial_alpha_pixels": 318811,
+      "bounds_alpha_gt_16": [
+        129,
+        91,
+        907,
+        860
+      ],
+      "baseline_target": 861,
+      "export_y_offset": -32,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-cafe-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Cream cafe kitten in thinking pose, with peach tabby markings, teal-green eyes, pointed ears, four paws and a long peach-banded tail."
+    },
+    {
+      "state": "encouraging",
+      "filename": "pet-cafe-encouraging.png",
+      "delivery_path": "assets/art/characters/pet-cafe-encouraging.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 746133,
+      "partial_alpha_pixels": 299755,
+      "bounds_alpha_gt_16": [
+        142,
+        129,
+        905,
+        862
+      ],
+      "baseline_target": 861,
+      "export_y_offset": -5,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-cafe-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Cream cafe kitten in encouraging pose, with peach tabby markings, teal-green eyes, pointed ears, four paws and a long peach-banded tail."
+    },
+    {
+      "state": "celebrate",
+      "filename": "pet-cafe-celebrate.png",
+      "delivery_path": "assets/art/characters/pet-cafe-celebrate.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 749236,
+      "partial_alpha_pixels": 296750,
+      "bounds_alpha_gt_16": [
+        148,
+        84,
+        881,
+        815
+      ],
+      "baseline_target": 815,
+      "export_y_offset": -2,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-cafe-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Cream cafe kitten in celebrate pose, with peach tabby markings, teal-green eyes, pointed ears, four paws and a long peach-banded tail."
+    },
+    {
+      "state": "speaking",
+      "filename": "pet-cafe-speaking.png",
+      "delivery_path": "assets/art/characters/pet-cafe-speaking.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 749546,
+      "partial_alpha_pixels": 296186,
+      "bounds_alpha_gt_16": [
+        162,
+        163,
+        903,
+        861
+      ],
+      "baseline_target": 861,
+      "export_y_offset": -6,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-cafe-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Cream cafe kitten in speaking pose, with peach tabby markings, teal-green eyes, pointed ears, four paws and a long peach-banded tail."
+    },
+    {
+      "state": "resting",
+      "filename": "pet-cafe-resting.png",
+      "delivery_path": "assets/art/characters/pet-cafe-resting.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG RGBA",
+      "transparent_pixels": 754471,
+      "partial_alpha_pixels": 291838,
+      "bounds_alpha_gt_16": [
+        127,
+        337,
+        885,
+        860
+      ],
+      "baseline_target": 861,
+      "export_y_offset": 17,
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "reference": "pet-cafe-neutral.png",
+      "status": "Generated, visually inspected, dimensions and alpha verified",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alt": "Cream cafe kitten in resting pose, with peach tabby markings, teal-green eyes, pointed ears, four paws and a long peach-banded tail."
+    }
+  ],
+  "qa": "Seven complete full-body poses visually inspected for both ears, four limbs, full tail, consistent tabby markings and distinct expressions. Dimensions and alpha checked for every final export.",
+  "limitations": "Static raster poses only; no editable layered rig or animation atlas. Pixel-perfect anatomical alignment is not guaranteed. Some soft fill variation retained to match established style.",
+  "next_task": "06 not started"
+}
