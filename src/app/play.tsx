@@ -14,7 +14,7 @@ export default function Play() {
   const { player, ready } = useGame();
   const p = player(id);
   if (!ready || !p) return <Screen><Body>{ready ? "Choose an explorer first." : "Loading your playground…"}</Body>
-    {ready && <Action label="Choose explorer" onPress={() => router.replace("/")} />}</Screen>;
+    {ready && <Action label="Choose explorer" onPress={() => router.replace("/explorers")} />}</Screen>;
   const due = dueQuestions(p).length;
   const learned = missions.flatMap((m) => m.challenges.filter((q) => p.skills[skillKey(m.id, q.id)]?.correct > 0)).length;
   return <Screen>
@@ -35,3 +35,4 @@ export default function Play() {
     {!learned && <Action label="Start your first adventure" icon="arrow-forward" onPress={() => router.push({ pathname: "/explore", params: { id } })} />}
   </Screen>;
 }
+

@@ -1,6 +1,5 @@
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { artwork } from "../game/artwork";
-import { Artwork } from "./Artwork";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Mascot } from "./Playful";
 import type { Player } from "../game/model";
@@ -33,7 +32,7 @@ export function SanctuaryScene({
         borderWidth: 2,
         borderColor: "#b7ded0",
         backgroundColor: "#e7f4ef",
-        padding: 18,
+        padding: 12,
         gap: 20,
       }}
     >
@@ -41,18 +40,17 @@ export function SanctuaryScene({
         style={{
           backgroundColor: "#d3ecf5",
           overflow: "hidden",
-          padding: 20,
+          padding: 12,
           borderRadius: 20,
           gap: 12,
         }}
       >
         <View pointerEvents="none" accessible={false}
-          style={{ height: 170, borderRadius: 16, overflow: "hidden" }}>
+          style={{ width: "100%", aspectRatio: 4 / 3, borderRadius: 16, overflow: "hidden" }}>
           <Image source={artwork.sky} resizeMode="cover" style={StyleSheet.absoluteFill} />
           <Image source={artwork.ground} resizeMode="cover" style={StyleSheet.absoluteFill} />
-          <View style={{ alignItems: "center", paddingTop: 18 }}>
-            <Artwork source={artwork.house} size={140} />
-          </View>
+          <Image source={artwork.house} resizeMode="contain"
+            style={{ position: "absolute", width: "48%", height: "72%", left: "26%", bottom: "10%" }} />
           <Image source={artwork.foreground} resizeMode="cover" style={StyleSheet.absoluteFill} />
         </View>
         <Text style={{ fontSize: 20, fontWeight: "800", color: "#22546a" }}>
@@ -66,7 +64,7 @@ export function SanctuaryScene({
             flexDirection: "row",
             flexWrap: "wrap",
             justifyContent: "center",
-            gap: 16,
+            gap: 10,
           }}
         >
           {player.pets.map((p) => (
@@ -77,7 +75,9 @@ export function SanctuaryScene({
               accessibilityState={{ selected: p.mission === selected }}
               onPress={() => onSelect(p.mission)}
               style={{
-                width: 110,
+                flexBasis: 100,
+                flexGrow: 1,
+                maxWidth: 140,
                 padding: 12,
                 borderRadius: 24,
                 backgroundColor:
@@ -147,7 +147,7 @@ export function SanctuaryScene({
             gap: 6,
           }}
         >
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 4 }}>
             <Text style={{ fontWeight: "800", color: "#614586" }}>
               Decor slot
             </Text>
@@ -161,3 +161,4 @@ export function SanctuaryScene({
     </View>
   );
 }
+

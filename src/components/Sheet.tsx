@@ -12,7 +12,8 @@ export function Sheet({ visible, title, onClose, children }: {
   const insets = useSafeAreaInsets();
   return (
     <Modal visible={visible} transparent animationType={reduced ? "none" : "slide"} onRequestClose={onClose}>
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.overlay}>
+      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}
+        style={[styles.overlay, { paddingTop: Math.max(insets.top + 12, 24), paddingLeft: Math.max(insets.left, 10), paddingRight: Math.max(insets.right, 10) }]}>
         <Pressable accessible={false} style={StyleSheet.absoluteFill} onPress={onClose} />
         <View accessibilityViewIsModal role="dialog" aria-label={title}
           style={[styles.panel, { paddingBottom: Math.max(insets.bottom, 16) }]}>
@@ -34,6 +35,7 @@ export function Sheet({ visible, title, onClose, children }: {
 
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: "#172e2a77", justifyContent: "flex-end", alignItems: "center", paddingHorizontal: 10, paddingTop: 48 },
-  panel: { width: "100%", maxWidth: 560, maxHeight: "90%", backgroundColor: colors.paper, borderTopLeftRadius: 28, borderTopRightRadius: 28 },
+  panel: { width: "100%", maxWidth: 560, maxHeight: "100%", flexShrink: 1, backgroundColor: colors.paper, borderTopLeftRadius: 28, borderTopRightRadius: 28 },
   close: { width: 44, height: 44, borderRadius: 24, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line, alignItems: "center", justifyContent: "center" },
 });
+

@@ -14,6 +14,7 @@ const originalLoad = Module._load;
 let params = { id: "a" };
 let path = "/journey";
 let width = 390;
+let fontScale = 1;
 let save;
 Module._extensions[".ts"] = Module._extensions[".tsx"] = (module, file) => {
   const result = ts.transpileModule(readFileSync(file, "utf8"), { compilerOptions: {
@@ -23,24 +24,28 @@ Module._extensions[".ts"] = Module._extensions[".tsx"] = (module, file) => {
 };
 Module._extensions[".png"] = (module, file) => { module.exports = { uri: `/art/${file.split(/[\\/]/).at(-1)}` }; };
 Module._load = function(request, parent, isMain) {
-  if (request === "react-native") return { ...nativeWeb, useWindowDimensions: () => ({ width, height: 844, scale: 1, fontScale: 1 }) };
-  if (request === "expo-router") return { useGlobalSearchParams: () => params, useLocalSearchParams: () => params, usePathname: () => path, router: { push() {}, replace() {} } };
+  if (request === "react-native") return { ...nativeWeb, useWindowDimensions: () => ({ width, height: 844, scale: 1, fontScale }) };
+  if (request === "expo-router") return { useGlobalSearchParams: () => params, useLocalSearchParams: () => params, usePathname: () => path, useFocusEffect() {}, router: { push() {}, replace() {}, back() {} } };
   if (request === "react-native-safe-area-context") return { SafeAreaView: nativeWeb.View, useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) };
   if (request === "@expo/vector-icons") return { MaterialIcons: (props) => React.createElement("span", { "aria-hidden": true }, props.name) };
   if (request.endsWith("/game/store")) return { useGame: () => ({ save, ready: true, error: "", retry() {}, update() {}, player: (id) => save.players.find((p) => p.id === id) }) };
   if (request.endsWith("/FeedbackProvider")) return { useFeedback: () => ({ reduced: true, signal() {} }) };
-  if (request === "expo-speech") return { stop: async () => {}, speak() {} };
+  if (request === "expo-speech") return { stop: async () => {}, speak() {}, getAvailableVoicesAsync: async () => [] };
+  if (request === "expo-updates") return {};
+  if (request === "expo-file-system") return { File: class {} };
+  if (request === "expo-audio") return { RecordingPresets: { HIGH_QUALITY: {} }, useAudioRecorder: () => ({}), useAudioRecorderState: () => ({ isRecording: false, durationMillis: 0 }), useAudioPlayer: () => ({}) };
   return originalLoad.call(this, request, parent, isMain);
 };
 const { createPlayer, emptySave, emptyRun } = require("../src/game/model.ts");
 const { missions } = require("../src/game/content.ts");
 const { ExplorerProvider } = require("../src/components/ExplorerProvider.tsx");
-function render(file, route, id = "a") {
-  path = route; params = id ? { id } : {};
+function render(file, route, id = "a", extra = {}) {
+  path = route; params = id ? { id, ...extra } : extra;
   const Page = require(`../src/app/${file}.tsx`).default;
   return renderToStaticMarkup(React.createElement(ExplorerProvider, null, React.createElement(Page)));
 }
 function reset() {
+  fontScale = 1;
   save = emptySave(); save.players = [createPlayer("Lake’lynn", "a"), createPlayer("Aubrey", "b")];
 }
 
@@ -52,6 +57,57 @@ test("all five mobile destinations render at narrow phone, phone and tablet widt
     assert.equal((html.match(/role="tab"/g) ?? []).length, 5, `${route}, ${width}`);
     assert.equal((html.match(/aria-selected="true"/g) ?? []).length, 1, `${route}: one current tab`);
     for (const label of ["Home", "Explore", "Practice", "Pets", "Family"]) assert.ok(html.includes(`aria-label="${label}"`));
+  }
+});
+
+test("every chapter renders its discovery, answer and finale states across all three levels", () => {
+  reset(); width = 320;
+  const p = save.players[0];
+  p.unlockedDifficulties = ["beginner", "intermediate", "advanced"];
+  for (const m of missions) p.runs[m.id] = { ...emptyRun(), completed: true };
+  for (const m of missions) {
+    for (const step of [0, m.challenges.length - 1]) {
+      for (const solved of [false, true]) {
+        p.runs[m.id] = { ...emptyRun(), step, solved, completed: true };
+        const html = render("mission", "/mission", "a", { mission: m.id });
+        assert.ok(html.includes(m.title), `${m.id}: title`);
+        assert.match(html, /Rescue progress/);
+        assert.equal((html.match(/role="tab"/g) ?? []).length, 5);
+        assert.match(html, /Talk to Coral axolotl/);
+        if (solved) assert.match(html, /Continue/);
+      }
+    }
+  }
+});
+
+test("practice, story, settings and speaking destinations render with long names and enlarged text", () => {
+  reset(); width = 320; fontScale = 1.6;
+  save.players[0].name = "AnExtraLongExplorerXX";
+  for (const [file, route, title] of [
+    ["journey", "/journey", "AnExtraLongExplorerXX"],
+    ["practice", "/practice", "Memory trail"],
+    ["games", "/games", "Practice playground"],
+    ["adventure", "/adventure", "The friendship map"],
+    ["listening", "/listening", "Conversation corner"],
+    ["speaking", "/speaking", "Speaking studio"],
+    ["settings", "/settings", "Family settings"],
+  ]) assert.ok(render(file, route).includes(title), route);
+});
+
+test("all sentence and recall formats render advanced phrases without removing words", () => {
+  reset(); width = 320;
+  const { Exercise } = require("../src/components/Exercise.tsx");
+  const { reviewChallenge } = require("../src/game/review.ts");
+  for (const m of missions.filter((m) => m.difficulty === "advanced")) {
+    for (const q of m.challenges) {
+      const challenge = reviewChallenge(q, "recall", true);
+      const html = renderToStaticMarkup(React.createElement(Exercise, {
+        q: challenge, name: "Aubrey", mission: m.id, guided: false, review: true,
+        onHelp() {}, onAnswer() {}, onNext() {},
+      }));
+      assert.doesNotMatch(html, /Your Coral axolotl companion/);
+      assert.match(html, /Your Spanish answer|Check sentence/);
+    }
   }
 });
 
@@ -73,12 +129,13 @@ test("empty and invalid explorers have a recovery path instead of another child�
   assert.match(render("journey", "/journey", "unknown"), /Choose an explorer/);
   assert.doesNotMatch(render("journey", "/journey", "unknown"), /role="tab"/);
   save.players = [];
-  assert.match(render("index", "/", undefined), /Create your explorer/);
+  assert.match(render("index", "/", undefined), /Choose your explorer/);
+  assert.match(render("explorers", "/explorers", undefined), /Create your explorer/);
   assert.match(render("family", "/family", undefined), /Create an explorer/);
   assert.doesNotMatch(render("index", "/", undefined), /role="tab"/);
 });
 
-test("rescued pets render compact care controls and lesson screens stay focused", () => {
+test("rescued pets render care controls and lessons retain navigation and floating help", () => {
   reset();
   save.players[0].pets = [{ mission: "market", name: "Mango", bed: "Cozy bed", outfit: "" }];
   const html = render("sanctuary", "/sanctuary");
@@ -88,5 +145,32 @@ test("rescued pets render compact care controls and lesson screens stay focused"
   path = "/mission"; params = { id: "a" };
   const focused = renderToStaticMarkup(React.createElement(ExplorerProvider, null, React.createElement(AppShell, null, "Lesson")));
   assert.match(focused, /Pause adventure/);
-  assert.doesNotMatch(focused, /role="tab"/);
+  assert.equal((focused.match(/role="tab"/g) ?? []).length, 5);
+  assert.match(focused, /Talk to Coral axolotl/);
+});
+
+
+test("intro, explorer selection and character selection are separate screens", () => {
+  reset(); width = 320;
+  const intro = render("index", "/", undefined);
+  assert.match(intro, /WELCOME TO HOLAVERSE/);
+  assert.match(intro, /Choose your explorer/);
+  assert.doesNotMatch(intro, /role="tab"/);
+  assert.match(render("explorers", "/explorers", undefined), /Who’s going on an adventure/);
+  const characters = render("characters", "/characters", undefined);
+  assert.equal((characters.match(/role="radio"/g) ?? []).length, 2);
+  assert.match(characters, /Explorer name/);
+  assert.match(characters, /Aubrey character/);
+  assert.match(characters, /Lake’lynn character/);
+  assert.doesNotMatch(characters, /role="tab"/);
+});
+
+test("settings use named switches and preserve current values", () => {
+  reset();
+  const html = render("settings", "/settings");
+  for (const label of ["Game sounds", "Gentle haptics", "Spoken audio", "Reduce motion", "Optional AI responses"]) {
+    assert.ok(html.includes(`aria-label="${label}"`), label);
+  }
+  assert.equal((html.match(/role="switch"/g) ?? []).length, 5);
+  assert.match(html, /5 challenges per day/);
 });

@@ -27,6 +27,7 @@ export type Pet = {
   outfit: string;
 };
 export type Player = {
+  avatar?: "aubrey" | "lakelynn";
   story?: Record<string, number>;
   training?: Record<string, string[]>;
   id: string;
@@ -516,6 +517,7 @@ export function decode(raw: string): Save {
       ids.has(p.id) ||
       !text(p.name, 20) ||
       !p.name.trim() ||
+      (p.avatar !== undefined && !["aubrey", "lakelynn"].includes(p.avatar)) ||
       typeof p.guided !== "boolean" ||
       !companions.includes(p.companion) ||
       !integer(p.coins) ||
@@ -693,3 +695,4 @@ export function skillGroups(p: Player, difficulty: DifficultyId) {
     masteredGroup: group.mastered >= Math.ceil(group.total * 0.8),
   }));
 }
+

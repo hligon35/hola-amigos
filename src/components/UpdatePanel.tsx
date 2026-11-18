@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { Platform } from "react-native";
 import * as Updates from "expo-updates";
-import { Action, Body, Card, Title } from "./ui";
+import { Body, Card, Title } from "./ui";
+import { ButtonRow } from "./SettingsRow";
 import { useGame } from "../game/store";
 export function UpdatePanel() {
   if (Platform.OS === "web")
@@ -74,7 +75,7 @@ function NativeUpdatePanel() {
             Updates download without interrupting play. Apply one here when you
             are ready to restart.
           </Body>
-          <Action
+          <ButtonRow
             label={
               busy || updates.isChecking || updates.isDownloading
                 ? "Working…"
@@ -86,16 +87,15 @@ function NativeUpdatePanel() {
             }}
           />
           {updates.isUpdatePending && !confirm && (
-            <Action
+            <ButtonRow
               label="Update ready · restart options"
-              secondary
               onPress={() => setConfirm(true)}
             />
           )}
           {confirm && (
             <>
               <Body>Save current progress and restart the app now?</Body>
-              <Action
+              <ButtonRow
                 label="Save & restart now"
 
                 icon="save"
@@ -104,11 +104,10 @@ function NativeUpdatePanel() {
                   void restart();
                 }}
               />
-              <Action
+              <ButtonRow
                 label="Later"
 
                 icon="close"
-                secondary
                 disabled={busy}
                 onPress={() => setConfirm(false)}
               />
@@ -126,3 +125,4 @@ function NativeUpdatePanel() {
     </Card>
   );
 }
+

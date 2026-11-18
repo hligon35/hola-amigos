@@ -1,0 +1,152 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import Module, { createRequire } from "node:module";
+import { test } from "node:test";
+import React from "react";
+import { act, create } from "react-test-renderer";
+import ts from "typescript";
+
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+const require = createRequire(import.meta.url);
+const originalLoad = Module._load;
+const Store = React.createContext(null);
+let params = {};
+let route = "/characters";
+let latest;
+const navigation = [];
+const animation = () => ({ start() {}, stop() {} });
+class Value {
+  setValue() {} stopAnimation() {} interpolate() { return 0; }
+}
+Module._extensions[".ts"] = Module._extensions[".tsx"] = (module, file) => {
+  module._compile(ts.transpileModule(readFileSync(file, "utf8"), { compilerOptions: {
+    module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true,
+  } }).outputText, file);
+};
+Module._extensions[".png"] = (module, file) => { module.exports = { uri: file }; };
+const ScrollView = React.forwardRef((props, ref) => {
+  React.useImperativeHandle(ref, () => ({ scrollTo() {} }), []);
+  return React.createElement("ScrollView", props, props.children);
+});
+Module._load = function(request, parent, isMain) {
+  if (request === "react-native") return {
+    View: "View", Text: "Text", Pressable: "Pressable", Image: "Image", TextInput: "TextInput", Switch: "Switch", ScrollView,
+    KeyboardAvoidingView: "KeyboardAvoidingView", Modal: ({ visible, children }) => visible ? children : null,
+    Platform: { OS: "web" }, Keyboard: { addListener: () => ({ remove() {} }) },
+    StyleSheet: { create: (v) => v, absoluteFill: {} },
+    Animated: { Value, View: "AnimatedView", Text: "AnimatedText", timing: animation, spring: animation, loop: animation, sequence: animation },
+    Easing: { out: () => {}, quad: () => {} },
+    useWindowDimensions: () => ({ width: 390, height: 844, fontScale: 1 }),
+  };
+  if (request === "expo-router") return {
+    useLocalSearchParams: () => params, useGlobalSearchParams: () => params, usePathname: () => route,
+    useFocusEffect: (callback) => React.useEffect(callback, [callback]),
+    router: { push: (v) => navigation.push(v), replace: (v) => navigation.push(v) },
+  };
+  if (request === "react-native-safe-area-context") return { SafeAreaView: "SafeAreaView", useSafeAreaInsets: () => ({ top: 0, bottom: 24, left: 0, right: 0 }) };
+  if (request === "@expo/vector-icons") return { MaterialIcons: "Icon" };
+  if (request.endsWith("/game/store")) return { useGame: () => React.useContext(Store) };
+  if (request.endsWith("/FeedbackProvider")) return { useFeedback: () => ({ reduced: true, signal() {} }) };
+  if (request === "expo-speech") return { stop: async () => {}, speak() {}, getAvailableVoicesAsync: async () => [] };
+  if (request === "expo-updates") return {};
+  return originalLoad.call(this, request, parent, isMain);
+};
+const { createPlayer, emptySave, help } = require("../src/game/model.ts");
+const { missions } = require("../src/game/content.ts");
+const { ExplorerProvider } = require("../src/components/ExplorerProvider.tsx");
+const { CompanionProvider } = require("../src/components/CompanionProvider.tsx");
+const { Screen } = require("../src/components/ui.tsx");
+const { Exercise } = require("../src/components/Exercise.tsx");
+const Characters = require("../src/app/characters.tsx").default;
+const Settings = require("../src/app/settings.tsx").default;
+function Harness({ seed, children }) {
+  const [save, update] = React.useState(seed);
+  latest = save;
+  return React.createElement(Store.Provider, { value: { save, update, ready: true, error: "", retry() {}, player: (id) => save.players.find((p) => p.id === id) } },
+    React.createElement(ExplorerProvider, null, React.createElement(CompanionProvider, null, children)));
+}
+const tree = (seed, child) => React.createElement(Harness, { seed }, child);
+const press = (renderer, label) => renderer.root.findAllByType("Pressable").find((n) => n.props.accessibilityLabel === label);
+const text = (renderer) => renderer.root.findAllByType("Text").flatMap((n) => n.children.filter((x) => typeof x === "string")).join(" ");
+const flush = () => new Promise((resolve) => setTimeout(resolve, 5));
+
+test("character selection creates and edits a named explorer without erasing progress", async () => {
+  params = {}; route = "/characters"; navigation.length = 0;
+  let renderer;
+  await act(async () => { renderer = create(tree(emptySave(), React.createElement(Characters))); });
+  await act(async () => {
+    press(renderer, "Lake’lynn character").props.onPress();
+    renderer.root.findByType("TextInput").props.onChangeText("Roldy");
+  });
+  await act(async () => {
+    const action = renderer.root.findAllByType("Pressable").find((n) => n.props.onPress && n.children.some((c) => typeof c === "object" && c.findAllByType?.("Text").some((t) => t.children.includes("Let’s explore!"))));
+    assert.ok(action); action.props.onPress();
+  });
+  assert.equal(latest.players[0].avatar, "lakelynn");
+  assert.equal(latest.players[0].name, "Roldy");
+  assert.equal(navigation.at(-1).pathname, "/journey");
+  const saved = latest;
+  await act(async () => renderer.unmount());
+  saved.players[0].coins = 35;
+  params = { id: saved.players[0].id };
+  await act(async () => { renderer = create(tree(saved, React.createElement(Characters))); });
+  await act(async () => press(renderer, "Aubrey character").props.onPress());
+  const saveButton = renderer.root.findAllByType("Pressable").find((n) => n.findAllByType("Text").some((t) => t.children.includes("Save my character")));
+  await act(async () => saveButton.props.onPress());
+  assert.equal(latest.players[0].avatar, "aubrey");
+  assert.equal(latest.players[0].coins, 35);
+  assert.equal(latest.players.length, 1);
+  await act(async () => renderer.unmount());
+});
+
+test("settings switches and trailing daily-goal controls write the actual saved preferences", async () => {
+  const seed = emptySave(); seed.players = [createPlayer("Roldy", "a")];
+  params = { id: "a" }; route = "/settings";
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(Settings))); });
+  const toggle = (label) => renderer.root.findAllByType("Switch").find((n) => n.props.accessibilityLabel === label);
+  await act(async () => toggle("Spoken audio").props.onValueChange(false));
+  assert.equal(latest.settings.audio, false);
+  await act(async () => toggle("Reduce motion").props.onValueChange(true));
+  assert.equal(latest.settings.reducedMotion, true);
+  await act(async () => press(renderer, "8 challenges per day").props.onPress());
+  assert.equal(latest.settings.dailyGoal, 8);
+  await act(async () => toggle("Optional AI responses").props.onValueChange(true));
+  assert.equal(latest.settings.ai, false, "Enabling still needs the existing explicit consent action");
+  await act(async () => press(renderer, "Enable for this device").props.onPress());
+  assert.equal(latest.settings.ai, true);
+  await act(async () => renderer.unmount());
+});
+
+test("floating companion exposes the current clue only after a tap and records help once", async () => {
+  const seed = emptySave(); seed.players = [createPlayer("Roldy", "a")];
+  params = { id: "a" }; route = "/mission";
+  const clues = [];
+  function Lesson({ q }) {
+    const game = React.useContext(Store);
+    return React.createElement(Screen, null, React.createElement(Exercise, {
+      key: q.id, q, name: "Roldy", guided: false, review: true, mission: "dock",
+      onHelp: () => { clues.push(q.id); game.update((v) => ({ ...v, players: v.players.map((p) => help(p, "dock")) })); },
+      onAnswer() {}, onNext() {},
+    }));
+  }
+  let renderer;
+  const q1 = missions[0].challenges[0];
+  const q2 = missions[0].challenges[1];
+  await act(async () => { renderer = create(tree(seed, React.createElement(Lesson, { q: q1 }))); });
+  assert.equal(renderer.root.findAllByType("Pressable").filter((n) => n.props.accessibilityRole === "tab").length, 5);
+  assert.ok(!text(renderer).includes("Your Coral axolotl companion"), "No inline companion card");
+  await act(async () => { press(renderer, "Talk to Coral axolotl. Adventure help and hints").props.onPress(); await flush(); });
+  assert.equal(clues.length, 0, "Opening the companion does not reveal or record a clue");
+  await act(async () => press(renderer, "Give me a hint").props.onPress());
+  assert.deepEqual(clues, [q1.id]);
+  assert.equal(latest.players[0].runs.dock.helped, true);
+  assert.ok(text(renderer).includes(q1.hint));
+  assert.equal(press(renderer, "Hint shown").props.disabled, true);
+  await act(async () => renderer.update(tree(seed, React.createElement(Lesson, { q: q2 }))));
+  assert.equal(press(renderer, "Give me a hint").props.disabled, false, "The next question registers its own clue");
+  await act(async () => press(renderer, "Give me a hint").props.onPress());
+  assert.deepEqual(clues, [q1.id, q2.id]);
+  assert.ok(text(renderer).includes(q2.hint));
+  await act(async () => renderer.unmount());
+});

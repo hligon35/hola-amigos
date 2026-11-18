@@ -1,42 +1,30 @@
-import { useState } from "react";
-import { TextInput, View } from "react-native";
+import { Text, View } from "react-native";
 import { router } from "expo-router";
-import { Action, Body, Card, Screen, Title, s } from "../components/ui";
+import { Action, Body, Card, Screen } from "../components/ui";
 import { Artwork } from "../components/Artwork";
-import { PageHeading } from "../components/CompactCards";
-import { Sheet } from "../components/Sheet";
-import { layout } from "../components/theme";
-import { artwork, characterArt, companionIdentity, explorerArt } from "../game/artwork";
-import { useGame } from "../game/store";
-import { createPlayer } from "../game/model";
+import { artwork, navigation } from "../game/artwork";
+import { colors, layout } from "../components/theme";
 
-export default function Profiles() {
-  const { save, ready, update } = useGame();
-  const [name, setName] = useState("");
-  const [creating, setCreating] = useState(false);
+export default function Intro() {
   return <Screen>
-    <View style={{ alignItems: "center" }}><Artwork source={artwork.welcome} size={150} /></View>
-    <PageHeading title="Your adventure starts here." subtitle="Choose an explorer. Everyone has their own progress, pets and discoveries." />
-    {!ready ? <Body>Loading your adventure…</Body> : <>
-      {save.players.map((p) => <Card key={p.id}>
-        <View style={layout.row}>
-          <Artwork source={explorerArt(p.name) ?? characterArt(companionIdentity(p.companion), "happy")!} size={80} />
-          <View style={[layout.grow, { gap: 5 }]}><Title>{p.name}</Title><Body>{p.pets.length ? `${p.pets.length} happy friends` : "Critter Cove awaits"}</Body></View>
+    <View style={{ alignItems: "center", gap: 12, paddingVertical: 8 }}>
+      <Artwork source={artwork.welcome} width={220} height={238} />
+      <Text style={layout.eyebrow}>WELCOME TO HOLAVERSE</Text>
+      <Text accessibilityRole="header" style={[layout.heading, { fontSize: 32, lineHeight: 38, textAlign: "center" }]}>Little words.{"\n"}Big adventures.</Text>
+      <Text style={[layout.subtitle, { textAlign: "center", maxWidth: 380 }]}>Learn Spanish, rescue new friends and build a world of your own.</Text>
+    </View>
+    <Action label="Choose your explorer" icon="arrow-forward" onPress={() => router.push("/explorers")} />
+    <Card color={colors.mint}>
+      {[
+        { source: navigation.explore, title: "Explore together", text: "Follow three worlds of Spanish adventures." },
+        { source: navigation.school, title: "Grow a little every day", text: "Practice, earn shells and unlock your next world." },
+        { source: navigation.pets, title: "Bring your friends home", text: "Care for rescued pets in your cozy sanctuary." },
+      ].map((feature) => <View key={feature.title} style={layout.row}>
+        <Artwork source={feature.source} size={46} /><View style={layout.grow}>
+          <Text style={[layout.section, { fontSize: 16 }]}>{feature.title}</Text><Text style={layout.small}>{feature.text}</Text>
         </View>
-        <Action label={`Play as ${p.name}`} onPress={() => router.replace({ pathname: "/journey", params: { id: p.id } })} />
-      </Card>)}
-      <Action label={save.players.length ? "Add an explorer" : "Create your explorer"} icon="person-add" secondary={!!save.players.length}
-        disabled={save.players.length >= 12} onPress={() => setCreating(true)} />
-      <Action label="Family corner" icon="family-restroom" secondary onPress={() => router.push("/family")} />
-    </>}
-    <Sheet visible={creating} title="A new little explorer" onClose={() => setCreating(false)}>
-      <Body>What should we call you?</Body>
-      <TextInput accessibilityLabel="Explorer name" placeholder="First name or nickname" maxLength={20} value={name} onChangeText={setName} style={s.input} autoCapitalize="words" />
-      <Action label="Let’s explore!" disabled={!ready || !name.trim() || save.players.length >= 12} onPress={() => {
-        const id = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-        update((v) => ({ ...v, players: [...v.players, createPlayer(name, id)] }));
-        setName(""); setCreating(false); router.replace({ pathname: "/journey", params: { id } });
-      }} />
-    </Sheet>
+      </View>)}
+    </Card>
+    <Body>Everyone gets their own character, progress and discoveries.</Body>
   </Screen>;
 }

@@ -27,6 +27,8 @@
     "@types/react": "~19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
+    "react-test-renderer": "19.3.0",
+    "sharp": "0.35.5",
     "typescript": "~6.0.3",
     "wrangler": "4.163.0"
   },
@@ -51,7 +53,9 @@
     "build:ios:dev": "npm run eas:verify && npx eas-cli@27.10.0 build --platform ios --profile development",
     "build:ios:simulator": "npm run eas:verify && npx eas-cli@27.10.0 build --platform ios --profile simulator",
     "ota:standalone": "npm run eas:verify && npx eas-cli@27.10.0 update --platform ios --channel standalone --environment preview",
-    "ota:development": "npm run eas:verify && npx eas-cli@27.10.0 update --platform ios --channel development --environment development"
+    "ota:development": "npm run eas:verify && npx eas-cli@27.10.0 update --platform ios --channel development --environment development",
+    "artwork:prepare": "node scripts/prepare-artwork.mjs",
+    "postinstall": "node scripts/prepare-artwork.mjs"
   },
   "private": true
 }

@@ -10,7 +10,8 @@ import {
   skillGroups,
   type Player,
 } from "../game/model";
-import { Action, Body, Card, Title, s } from "./ui";
+import { Body, Card, Title, s } from "./ui";
+import { ToggleRow } from "./SettingsRow";
 import { Progress } from "./Playful";
 
 export function LearningProgress({
@@ -79,16 +80,7 @@ export function LearningProgress({
         ))}
       {!compact && (
         <>
-          <Action
-            label={
-              levelsOpen
-                ? "Hide difficulty details"
-                : "All difficulties and shell rules"
-            }
-            icon={levelsOpen ? "expand-less" : "map"}
-            secondary
-            onPress={() => setLevelsOpen((v) => !v)}
-          />
+          <ToggleRow label="Difficulty details" description="All worlds and shell rules" value={levelsOpen} onValueChange={setLevelsOpen} />
           {levelsOpen && (
             <>
               <Body>
@@ -105,12 +97,7 @@ export function LearningProgress({
               </Body>
             </>
           )}
-          <Action
-            label={expanded ? "Hide skill mastery" : "Show skill mastery"}
-            icon={expanded ? "expand-less" : "school"}
-            secondary
-            onPress={() => setExpanded((v) => !v)}
-          />
+          <ToggleRow label="Skill mastery" description="Your phrases and skill groups" value={expanded} onValueChange={setExpanded} />
           {expanded &&
             levels
               .filter((d) => d.unlocked)
@@ -151,3 +138,4 @@ export function LearningProgress({
     </Card>
   );
 }
+

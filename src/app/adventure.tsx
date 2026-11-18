@@ -15,17 +15,17 @@ export default function Adventure() {
   const [scouted, setScouted] = useState(false);
   if (!ready || !p)
     return (
-      <Screen>
+      <Screen resetKey={`${mission}/${p?.story?.[mission] ?? 0}`}>
         <Body>
           {ready ? "Choose an explorer first." : "Loading your story…"}
         </Body>
-        <Action label="Choose explorer" onPress={() => router.replace("/")} />
+        <Action label="Choose explorer" onPress={() => router.replace("/explorers")} />
       </Screen>
     );
   const chapter = storyChapters.find((s) => s.id === mission);
   const step = p.story?.[mission] ?? 0;
   return (
-    <Screen>
+    <Screen resetKey={`${mission}/${p?.story?.[mission] ?? 0}`}>
       <Title>The friendship map</Title>
       <Mascot kind="keeper" mood={feedback.startsWith("¡Muy bien") ? "celebrate" : feedback ? "encouraging" : "neutral"} />
       <Body>
@@ -121,3 +121,4 @@ export default function Adventure() {
     </Screen>
   );
 }
+

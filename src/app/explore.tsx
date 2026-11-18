@@ -10,7 +10,7 @@ export default function Explore() {
   const { player, ready } = useGame();
   const p = player(id);
   if (!ready || !p) return <Screen><Body>{ready ? "Choose an explorer first." : "Loading your world…"}</Body>
-    {ready && <Action label="Choose explorer" onPress={() => router.replace("/")} />}</Screen>;
+    {ready && <Action label="Choose explorer" onPress={() => router.replace("/explorers")} />}</Screen>;
   return <Screen>
     <PageHeading eyebrow="ADVENTURE TRAIL" title="One friend at a time." subtitle="Every little step leads to a new discovery." />
     <ActivityCard title="The friendship map" subtitle="Story discoveries with the market keeper" source={navigation.explore}
@@ -19,3 +19,4 @@ export default function Explore() {
       onOpen={(mission) => router.push({ pathname: "/mission", params: { id, mission } })} />
   </Screen>;
 }
+

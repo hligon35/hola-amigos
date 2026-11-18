@@ -25,10 +25,10 @@ export default function Family() {
   return <Screen>
     <PageHeading eyebrow="FAMILY CORNER" title="Every explorer shines." subtitle="Their own journeys. Lots of little discoveries." />
     {!ready ? <Body>Loading your family’s adventures…</Body> : <>
-      {!save.players.length && <Card><Body>Create an explorer to begin your family’s adventure.</Body><Action label="Choose an explorer" onPress={() => router.push("/")} /></Card>}
+      {!save.players.length && <Card><Body>Create an explorer to begin your family’s adventure.</Body><Action label="Choose an explorer" onPress={() => router.push("/explorers")} /></Card>}
       {save.players.map((p) => <Card key={p.id}>
         <View style={layout.row}>
-          <Artwork source={explorerArt(p.name) ?? characterArt(companionIdentity(p.companion), "happy")!} size={74} />
+          <Artwork source={explorerArt(p.name, p.avatar) ?? characterArt(companionIdentity(p.companion), "happy")!} size={74} />
           <View style={[layout.grow, { gap: 5 }]}>
             <Text accessibilityRole="header" style={layout.section}>{p.name}</Text>
             <Text style={layout.small}>{Object.values(p.skills).filter((skill) => skill.correct > 0).length} phrases explored · {p.pets.length} happy pets</Text>
@@ -77,3 +77,4 @@ const styles = StyleSheet.create({
   stat: { flex: 1, minWidth: 85, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line, borderRadius: 18, alignItems: "center", padding: 13, gap: 5 },
   statValue: { fontSize: 25, fontWeight: "800", color: colors.purpleDark },
 });
+

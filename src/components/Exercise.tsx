@@ -12,11 +12,10 @@ import { Action, Body, Card, Title, s } from "./ui";
 import { useGame } from "../game/store";
 import { useFeedback } from "./FeedbackProvider";
 import { Burst, FeedbackPanel, Reaction } from "./Playful";
-import { Character } from "./Character";
+import { useCompanionHint } from "./CompanionProvider";
 export function Exercise({
   q,
   name,
-  companion,
   guided,
   solved = false,
   onAnswer,
@@ -55,6 +54,11 @@ export function Exercise({
   const [spelling, setSpelling] = useState("");
   const submitted = useRef(solved);
   const speechToken = useRef(0);
+  useCompanionHint({
+    text: q.hint, used: hint, disabled: correct || phase === "learn", mission,
+    event: correct ? "correct" : feedback ? "retry" : "welcome",
+    onHint: () => { if (!hint && !correct && phase === "try") { setHint(true); onHelp(); } },
+  });
   useEffect(
     () => () => {
       speechToken.current++;
@@ -251,16 +255,6 @@ export function Exercise({
               )}
               {!!spelling && <Body>Spanish spelling: {spelling}</Body>}
               {hint && <Body>{q.hint}</Body>}
-              <Action
-                label="Give me a clue"
-                icon="lightbulb"
-                secondary
-                disabled={correct || hint}
-                onPress={() => {
-                  setHint(true);
-                  onHelp();
-                }}
-              />
               {correct && (
                 <Action
                   label={nextLabel}
@@ -279,14 +273,7 @@ export function Exercise({
           {!!audioError && <Body>{audioError}</Body>}
         </Card>
       </Reaction>
-      {phase === "try" && (
-        <Character
-          key={`${q.id}-${feedback}`}
-          event={correct ? "correct" : feedback ? "retry" : "welcome"}
-          mission={mission}
-          companion={companion}
-        />
-      )}
     </View>
   );
 }
+

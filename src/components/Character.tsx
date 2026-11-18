@@ -108,7 +108,7 @@ export function Character({
                 : event === "retry" ? "encouraging" : "happy"
           }
         />
-        <View style={{ flex: 1, gap: 8 }}>
+        <View style={{ flex: 1, minWidth: 0, gap: 8 }}>
           <Body>
             {character === "axolotl" && !pet
               ? `Your ${companion ?? "Coral axolotl"} companion`
@@ -141,3 +141,4 @@ export function Character({
     </Card>
   );
 }
+

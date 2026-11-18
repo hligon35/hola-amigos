@@ -27,7 +27,7 @@ export default function Listening() {
   }, [save.settings.audio]);
   if (!p)
     return (
-      <Screen>
+      <Screen resetKey={selected}>
         <Body>Choose an explorer first.</Body>
       </Screen>
     );
@@ -36,7 +36,7 @@ export default function Listening() {
   );
   const conversation = available[selected % available.length];
   return (
-    <Screen>
+    <Screen resetKey={selected}>
       <Title>Conversation corner</Title>
       <Body>
         Listen for the main idea, then replay with the transcript. These
@@ -126,3 +126,4 @@ export default function Listening() {
     </Screen>
   );
 }
+

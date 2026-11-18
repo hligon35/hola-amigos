@@ -35,13 +35,13 @@ export default function Games() {
   const solved = useRef(new Set<string>());
   if (!ready)
     return (
-      <Screen>
+      <Screen resetKey={`${mode}/${index}`}>
         <Body>Loading…</Body>
       </Screen>
     );
   if (!p)
     return (
-      <Screen>
+      <Screen resetKey={`${mode}/${index}`}>
         <Body>Choose an explorer first.</Body>
       </Screen>
     );
@@ -86,7 +86,7 @@ export default function Games() {
     }));
   if (mode === "menu")
     return (
-      <Screen>
+      <Screen resetKey={`${mode}/${index}`}>
         <Title>Practice playground</Title>
         <Body>
           Play with words you have already learned. No timer, no lost lives.
@@ -136,7 +136,7 @@ export default function Games() {
     mode === "match" ? matched.length === pairs.length : index >= pairs.length;
   if (done)
     return (
-      <Screen>
+      <Screen resetKey={`${mode}/${index}`}>
         <Title>¡Buen trabajo!</Title>
         <Burst />
         <Body>
@@ -165,7 +165,7 @@ export default function Games() {
       answer: current.q.meaning,
     };
     return (
-      <Screen>
+      <Screen resetKey={`${mode}/${index}`}>
         <Title>
           Listening hunt · {index + 1} / {pairs.length}
         </Title>
@@ -195,7 +195,7 @@ export default function Games() {
     );
   }
   return (
-    <Screen>
+    <Screen resetKey={`${mode}/${index}`}>
       <Title>Match the friends</Title>
       <Progress
         value={matched.length}
@@ -269,3 +269,4 @@ export default function Games() {
     </Screen>
   );
 }
+

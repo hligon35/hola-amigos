@@ -7,6 +7,7 @@ import { Mascot, FeedbackPanel, Reaction } from "./Playful";
 import { petKind } from "./SanctuaryScene";
 import { useFeedback } from "./FeedbackProvider";
 import { PetTraining } from "./PetTraining";
+import { ButtonRow } from "./SettingsRow";
 import { Sheet } from "./Sheet";
 import { ActivityCard } from "./CompactCards";
 import { colors, layout } from "./theme";
@@ -130,7 +131,7 @@ export function PetCard({
               onChangeText={setName}
               style={s.input}
             />
-            <Action
+            <ButtonRow
               label="Save name"
               icon="save"
               disabled={!name.trim()}
@@ -153,10 +154,9 @@ export function PetCard({
                   (i.type === "bed" || i.type === "outfit"),
               ),
             ].map((item) => (
-              <Action
+              <ButtonRow
                 key={item.id}
                 label={`Use ${item.name}`}
-                secondary
                 onPress={() =>
                   change((x) => ({
                     ...x,
@@ -175,9 +175,8 @@ export function PetCard({
               />
             ))}
             {pet.outfit && (
-              <Action
+              <ButtonRow
                 label="Remove outfit"
-                secondary
                 onPress={() =>
                   change((x) => ({
                     ...x,
@@ -193,3 +192,4 @@ export function PetCard({
     </Reaction>
   );
 }
+

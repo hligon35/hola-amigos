@@ -12,9 +12,9 @@ export default function Speaking() {
   const [index, setIndex] = useState(0);
   if (!ready || !p)
     return (
-      <Screen>
+      <Screen resetKey={index}>
         <Body>Choose an explorer to practise speaking.</Body>
-        <Action label="Choose explorer" onPress={() => router.replace("/")} />
+        <Action label="Choose explorer" onPress={() => router.replace("/explorers")} />
       </Screen>
     );
   const phrases = missions.flatMap((m) =>
@@ -22,7 +22,7 @@ export default function Speaking() {
   );
   const q = phrases[index % Math.max(1, phrases.length)];
   return (
-    <Screen>
+    <Screen resetKey={index}>
       <Title>Speaking studio</Title>
       {q ? (
         <>
@@ -43,3 +43,4 @@ export default function Speaking() {
     </Screen>
   );
 }
+

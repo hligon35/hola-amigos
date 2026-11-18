@@ -2,7 +2,8 @@ import { Artwork } from "./Artwork";
 import { artwork, badgeArtwork } from "../game/artwork";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useEffect, useRef, useState } from "react";
-import { Animated, Text, View } from "react-native";
+import { Animated, Text, View, useWindowDimensions } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useGame } from "../game/store";
 import { difficulties } from "../game/difficulties";
 import { badges } from "../game/model";
@@ -11,6 +12,8 @@ import { useFeedback } from "./FeedbackProvider";
 export function RewardLayer() {
   const { save, ready } = useGame();
   const { signal, reduced } = useFeedback();
+  const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   const [notice, setNotice] = useState<{
     id: number;
     text: string;
@@ -68,7 +71,7 @@ export function RewardLayer() {
       pointerEvents="none"
       style={{
         position: "absolute",
-        top: 70,
+        top: insets.top + 70,
         left: 16,
         right: 16,
         zIndex: 100,
@@ -81,24 +84,28 @@ export function RewardLayer() {
           width: "100%",
           backgroundColor: "#fff3cb",
           borderRadius: 24,
-          padding: 18,
+          padding: 14,
           borderColor: "#d39a20",
           borderWidth: 2,
         }}
       >
         <Enter>
-          <View style={{ alignItems: "center" }}><Artwork source={artwork.reward} size={64} /></View>
-          <Text
-            accessibilityLiveRegion="polite"
-            style={{
-              textAlign: "center",
-              fontWeight: "800",
-              fontSize: 22,
-              color: "#67480b",
-            }}
-          >
-            {notice.text}
-          </Text>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+            <Artwork source={artwork.reward} size={48} />
+            <Text
+              accessibilityLiveRegion="polite"
+              style={{
+                textAlign: "center",
+                fontWeight: "800",
+                fontSize: 22,
+                color: "#67480b",
+                flex: 1,
+                minWidth: 0,
+              }}
+            >
+              {notice.text}
+            </Text>
+          </View>
           {!!notice.badge && (
             <View
               style={{
@@ -109,13 +116,15 @@ export function RewardLayer() {
               }}
             >
               {badgeArtwork[notice.badge] ? <Artwork source={badgeArtwork[notice.badge]} size={32} /> : <MaterialIcons name="military-tech" size={22} color="#67480b" />}
-              <Text style={{ fontSize: 18, color: "#67480b" }}>
+              <Text style={{ fontSize: 18, color: "#67480b", flexShrink: 1 }}>
                 {notice.badge}
               </Text>
             </View>
           )}
-          <ShellFlight key={notice.id} reduced={reduced} />
-          <Burst key={notice.id} seed={notice.id} />
+          {height >= 600 && <>
+            <ShellFlight key={notice.id} reduced={reduced} />
+            <Burst key={notice.id} seed={notice.id} />
+          </>}
         </Enter>
       </View>
     </View>
@@ -172,3 +181,4 @@ function ShellFlight({ reduced }: { reduced: boolean }) {
     </View>
   );
 }
+

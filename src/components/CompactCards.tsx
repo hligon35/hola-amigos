@@ -10,7 +10,7 @@ export function PageHeading({ eyebrow, title, subtitle }: { eyebrow?: string; ti
 }
 
 export function SectionHeading({ title, action, onPress }: { title: string; action?: string; onPress?: () => void }) {
-  return <View style={layout.spread}><Text accessibilityRole="header" style={[layout.section, layout.grow]}>{title}</Text>
+  return <View style={[layout.spread, { flexWrap: "wrap" }]}><Text accessibilityRole="header" style={[layout.section, { flexGrow: 1, flexShrink: 1, minWidth: 120 }]}>{title}</Text>
     {action && <Pressable accessibilityRole="button" onPress={onPress} style={styles.link}><Text style={styles.linkText}>{action} →</Text></Pressable>}</View>;
 }
 
@@ -37,12 +37,13 @@ export function ActivityCard({ title, subtitle, onPress, source, icon = "arrow-f
 }
 
 const styles = StyleSheet.create({
-  link: { minHeight: 44, justifyContent: "center", paddingLeft: 8 },
+  link: { minHeight: 44, maxWidth: "100%", justifyContent: "center", paddingHorizontal: 8 },
   linkText: { color: colors.purpleDark, fontSize: 12, fontWeight: "800" },
   feature: { flex: 1, minWidth: 130, borderWidth: 1, borderColor: "#ded8e8", minHeight: 137, borderRadius: 21, padding: 14, overflow: "hidden", gap: 4 },
   featureTitle: { fontSize: 17, fontWeight: "800", color: colors.ink },
-  featureArt: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  featureArt: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: "auto", paddingTop: 4 },
   activity: { flexDirection: "row", alignItems: "center", minHeight: 83, gap: 12, padding: 13, backgroundColor: colors.white, borderRadius: 20, borderWidth: 1, borderColor: colors.line },
   activityArt: { width: 48, height: 48, borderRadius: 15, backgroundColor: colors.lavender, alignItems: "center", justifyContent: "center" },
   activityTitle: { color: colors.ink, fontSize: 16, lineHeight: 22, fontWeight: "800", marginBottom: 3 },
 });
+

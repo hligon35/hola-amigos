@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { TextInput } from "react-native";
-import { Action, Body, Card, Screen, Title, s } from "../components/ui";
+import { Pressable, Text, TextInput, View } from "react-native";
+import { ButtonRow, SettingRow, ToggleRow } from "../components/SettingsRow";
+import { colors } from "../components/theme";
+import { Body, Card, Screen, Title, s } from "../components/ui";
 import { useGame } from "../game/store";
 import { UpdatePanel } from "../components/UpdatePanel";
 import { decode } from "../game/model";
@@ -23,62 +25,23 @@ export default function Settings() {
       <UpdatePanel />
       <Card>
         <Title>Learning preferences</Title>
-        <Action
-          label={`Game sounds: ${save.settings.sfx ? "on" : "off"}`}
-          secondary
-          onPress={() =>
-            update((v) => ({
-              ...v,
-              settings: { ...v.settings, sfx: !v.settings.sfx },
-            }))
-          }
-        />
-        <Action
-          label={`Gentle haptics: ${save.settings.haptics ? "on" : "off"}`}
-          secondary
-          onPress={() =>
-            update((v) => ({
-              ...v,
-              settings: { ...v.settings, haptics: !v.settings.haptics },
-            }))
-          }
-        />
-        <Action
-          label={`Spoken audio: ${save.settings.audio ? "on" : "off"}`}
-          secondary
-          onPress={() =>
-            update((v) => ({
-              ...v,
-              settings: { ...v.settings, audio: !v.settings.audio },
-            }))
-          }
-        />
-        <Action
-          label={`Reduce motion: ${save.settings.reducedMotion ? "on" : "off"}`}
-          secondary
-          onPress={() =>
-            update((v) => ({
-              ...v,
-              settings: {
-                ...v.settings,
-                reducedMotion: !v.settings.reducedMotion,
-              },
-            }))
-          }
-        />
-        {[3, 5, 8].map((goal) => (
-          <Action
-            key={goal}
-            label={`${save.settings.dailyGoal === goal ? "Selected: " : ""}${goal} different challenges per day`}
-            secondary
-            onPress={() =>
-              update((v) => ({
-                ...v,
-                settings: { ...v.settings, dailyGoal: goal },
-              }))
-            }
-          />
-        ))}
+        {([
+          ["sfx", "Game sounds", "Gentle feedback for answers and rewards."],
+          ["haptics", "Gentle haptics", "Small vibrations on supported devices."],
+          ["audio", "Spoken audio", "Hear Spanish words and character voices."],
+          ["reducedMotion", "Reduce motion", "Keep animations still and transitions simple."],
+        ] as const).map(([key, label, description]) => <ToggleRow key={key} label={label} description={description}
+          value={save.settings[key]} onValueChange={(value) => update((v) => ({ ...v, settings: { ...v.settings, [key]: value } }))} />)}
+        <SettingRow label="Daily practice" description="Different challenges per day">
+          <View style={{ flexDirection: "row", gap: 3 }}>
+            {[3, 5, 8].map((goal) => <Pressable key={goal} accessibilityRole="button" accessibilityLabel={`${goal} challenges per day`}
+              accessibilityState={{ selected: save.settings.dailyGoal === goal }} onPress={() => update((v) => ({ ...v, settings: { ...v.settings, dailyGoal: goal } }))}
+              style={{ minWidth: 44, minHeight: 44, borderRadius: 12, alignItems: "center", justifyContent: "center", borderWidth: 1,
+                borderColor: save.settings.dailyGoal === goal ? colors.purple : colors.line, backgroundColor: save.settings.dailyGoal === goal ? colors.lavender : colors.white }}>
+              <Text style={{ color: colors.purpleDark, fontWeight: "800" }}>{goal}</Text>
+            </Pressable>)}
+          </View>
+        </SettingRow>
       </Card>
       <Card>
         <Title>Character intelligence</Title>
@@ -93,45 +56,18 @@ export default function Settings() {
           AI must also be enabled on the deployed Worker. Until then, the app
           uses local responses.
         </Body>
-        {!save.settings.ai ? (
-          <>
-            <Action
-              label="Enable optional AI responses"
-              secondary
-              onPress={() => setConsent(true)}
-            />
-            {consent && (
-              <>
-                <Body>
-                  Parent: enable event-only requests to the app’s Cloudflare
-                  Worker?
-                </Body>
-                <Action
-                  label="Enable for this device"
-                  onPress={() => {
-                    update((v) => ({
-                      ...v,
-                      settings: { ...v.settings, ai: true },
-                    }));
-                    setConsent(false);
-                  }}
-                />
-                <Action
-                  label="Keep local responses"
-                  secondary
-                  onPress={() => setConsent(false)}
-                />
-              </>
-            )}
-          </>
-        ) : (
-          <Action
-            label="AI requests: on · tap to disable"
-            onPress={() =>
-              update((v) => ({ ...v, settings: { ...v.settings, ai: false } }))
-            }
-          />
-        )}
+        <ToggleRow label="Optional AI responses" description="Use approved, event-only character responses." value={save.settings.ai}
+          onValueChange={(enabled) => {
+            if (enabled) setConsent(true);
+            else { setConsent(false); update((v) => ({ ...v, settings: { ...v.settings, ai: false } })); }
+          }} />
+        {consent && <>
+          <Body>Parent: enable event-only requests to the app’s Cloudflare Worker?</Body>
+          <ButtonRow label="Enable for this device" icon="check-circle" onPress={() => {
+            update((v) => ({ ...v, settings: { ...v.settings, ai: true } })); setConsent(false);
+          }} />
+          <ButtonRow label="Keep local responses" icon="close" onPress={() => setConsent(false)} />
+        </>}
       </Card>
       <Card>
         <Title>Backup and transfer</Title>
@@ -140,11 +76,10 @@ export default function Settings() {
           somewhere private to transfer progress. A restore replaces all
           profiles and settings on this device.
         </Body>
-        <Action
+        <ButtonRow
           label="Show backup text"
 
           icon="content-copy"
-          secondary
           onPress={() => setBackup(JSON.stringify(save))}
         />
         {!!backup && (
@@ -153,7 +88,7 @@ export default function Settings() {
             value={backup}
             multiline
             selectTextOnFocus
-            style={s.input}
+            style={[s.input, s.backupInput]}
             onChangeText={setBackup}
           />
         )}
@@ -166,14 +101,13 @@ export default function Settings() {
             setConfirm(false);
           }}
           multiline
-          style={s.input}
+          style={[s.input, s.backupInput]}
         />
-        <Action
+        <ButtonRow
           label="Validate backup"
 
           icon="fact-check"
           disabled={!restore.trim()}
-          secondary
           onPress={() => {
             try {
               if (restore.length > 500000) throw new Error();
@@ -193,7 +127,7 @@ export default function Settings() {
         {!!message && <Body>{message}</Body>}
         {confirm && (
           <>
-            <Action
+            <ButtonRow
               label="Replace current progress with this backup"
               onPress={() => {
                 try {
@@ -207,11 +141,10 @@ export default function Settings() {
                 }
               }}
             />
-            <Action
+            <ButtonRow
               label="Cancel restore"
 
               icon="close"
-              secondary
               onPress={() => setConfirm(false)}
             />
           </>
@@ -233,3 +166,4 @@ export default function Settings() {
     </Screen>
   );
 }
+

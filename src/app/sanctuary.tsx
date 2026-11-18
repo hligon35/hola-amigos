@@ -19,7 +19,7 @@ export default function Sanctuary() {
   const { player, ready } = useGame();
   const p = player(id);
   if (!ready || !p) return <Screen><Body>{ready ? "Choose an explorer first." : "Loading your sanctuary…"}</Body>
-    {ready && <Action label="Choose explorer" onPress={() => router.replace("/")} />}</Screen>;
+    {ready && <Action label="Choose explorer" onPress={() => router.replace("/explorers")} />}</Screen>;
   return <SanctuaryContent key={p.id} p={p} />;
 }
 
@@ -54,3 +54,4 @@ function SanctuaryContent({ p }: { p: Player }) {
     <SanctuaryShop key={p.id} visible={panel === "shop"} player={p} change={change} onClose={() => setPanel(null)} />
   </Screen>;
 }
+

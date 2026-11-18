@@ -28,13 +28,13 @@ export default function Practice() {
   const missed = useRef(false);
   if (!ready)
     return (
-      <Screen>
+      <Screen resetKey={`${started}/${index}`}>
         <Body>Loading…</Body>
       </Screen>
     );
   if (!p)
     return (
-      <Screen>
+      <Screen resetKey={`${started}/${index}`}>
         <Body>Choose an explorer first.</Body>
       </Screen>
     );
@@ -46,7 +46,7 @@ export default function Practice() {
   );
   if (!started)
     return (
-      <Screen>
+      <Screen resetKey={`${started}/${index}`}>
         <Title>Memory trail</Title>
         <Body>Follow your memory trail. We’ll start with the phrases that need a little practice.</Body>
         <Action label="How reviews work" secondary icon="info-outline" onPress={() => setRules(true)} />
@@ -89,7 +89,7 @@ export default function Practice() {
       ?.challenges.find((q) => q.id === entry.id);
   if (!entry || !q)
     return (
-      <Screen>
+      <Screen resetKey={`${started}/${index}`}>
         <Title>Memory trail complete!</Title>
         <Burst />
         <Body>
@@ -105,7 +105,7 @@ export default function Practice() {
       </Screen>
     );
   return (
-    <Screen>
+    <Screen resetKey={`${started}/${index}`}>
       <Title>
         Memory trail · {index + 1} / {queue.length}
       </Title>
@@ -154,3 +154,4 @@ export default function Practice() {
     </Screen>
   );
 }
+

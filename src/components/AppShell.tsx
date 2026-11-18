@@ -9,9 +9,11 @@ import { characterArt, companionIdentity, explorerArt, navigation } from "../gam
 import { useExplorerId } from "./ExplorerProvider";
 import { Artwork } from "./Artwork";
 import { Sheet } from "./Sheet";
+import { FloatingCompanion } from "./FloatingCompanion";
+import { ButtonRow } from "./SettingsRow";
 import { colors, layout } from "./theme";
 
-const logo = require("../../assets/app-icon.png");
+const logo = require("../../public/icon-192.png");
 
 export function AppShell({ children }: { children: ReactNode }) {
   const path = usePathname();
@@ -25,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const current = activeTab(path);
   const parent = parentRoute(path);
   const focusedLesson = path === "/mission";
-  const showNav = !!p && path !== "/" && !focusedLesson && !keyboard;
+  const showNav = !!p && !["/", "/explorers", "/characters"].includes(path) && !keyboard;
   useEffect(() => {
     const show = Keyboard.addListener("keyboardDidShow", () => setKeyboard(true));
     const hide = Keyboard.addListener("keyboardDidHide", () => setKeyboard(false));
@@ -43,7 +45,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           {!!save.players.length && (
             <Pressable accessibilityRole="button" accessibilityLabel={p ? `Switch explorer, currently ${p.name}` : "Choose explorer"}
               onPress={() => setProfiles(true)} style={styles.profile}>
-              {p && <Artwork source={explorerArt(p.name) ?? characterArt(companionIdentity(p.companion), "happy")!} size={28} />}
+              {p && <Artwork source={explorerArt(p.name, p.avatar) ?? characterArt(companionIdentity(p.companion), "happy")!} size={28} />}
+              {!p && <MaterialIcons name="person-outline" size={24} color={colors.purpleDark} />}
               {width >= 380 && <Text numberOfLines={1} style={styles.profileName}>{p?.name ?? "Explorers"}</Text>}
             </Pressable>
           )}
@@ -56,13 +59,18 @@ export function AppShell({ children }: { children: ReactNode }) {
       {parent && (
         <View style={styles.backRow}>
           <Pressable accessibilityRole="button" accessibilityLabel={focusedLesson ? "Pause adventure and keep progress" : "Back"}
-            style={styles.back} onPress={() => router.replace(p ? { pathname: parent, params: { id: p.id } } : "/")}>
+            style={styles.back} onPress={() => router.replace(p ? { pathname: parent, params: { id: p.id } } : parent)}>
             <MaterialIcons name="arrow-back" size={18} color={colors.purpleDark} />
-            <Text style={styles.backText}>{focusedLesson ? "Pause adventure" : parent === "/play" ? "Practice" : parent === "/explore" ? "Explore" : "Family"}</Text>
+            <Text style={styles.backText}>{focusedLesson ? "Pause adventure" : parent === "/play" ? "Practice" : parent === "/explore" ? "Explore" : parent === "/explorers" ? "Explorers" : parent === "/" ? "Welcome" : "Family"}</Text>
           </Pressable>
         </View>
       )}
-      {children}
+      <View style={{ flex: 1, minHeight: 0 }}>
+        {children}
+        {showNav && <View pointerEvents="box-none" style={{ position: "absolute", bottom: 12, right: Math.max(12, (width - 740) / 2 + 12), zIndex: 20 }}>
+          <FloatingCompanion key={p.id} player={p} />
+        </View>}
+      </View>
       {showNav && (
         <View accessibilityRole="tablist" style={[styles.nav, { paddingBottom: Math.max(insets.bottom, 8) }]}>
           {tabs.map((tab) => (
@@ -80,14 +88,15 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Sheet visible={profiles} title="Choose your explorer" onClose={() => setProfiles(false)}>
         {save.players.map((explorer) => (
           <Pressable key={explorer.id} accessibilityRole="button" accessibilityState={{ selected: explorer.id === p?.id }} aria-pressed={explorer.id === p?.id}
-            onPress={() => { setProfiles(false); router.replace({ pathname: "/journey", params: { id: explorer.id } }); }}
+            onPress={() => { setProfiles(false); router.replace({ pathname: explorer.avatar ? "/journey" : "/characters", params: { id: explorer.id } }); }}
             style={[styles.explorer, explorer.id === p?.id && styles.selected]}>
-            <Artwork source={explorerArt(explorer.name) ?? characterArt(companionIdentity(explorer.companion), "happy")!} size={60} />
+            <Artwork source={explorerArt(explorer.name, explorer.avatar) ?? characterArt(companionIdentity(explorer.companion), "happy")!} size={60} />
             <View style={layout.grow}><Text style={layout.section}>{explorer.name}</Text><Text style={layout.small}>{explorer.pets.length} friends · {explorer.coins} shells</Text></View>
             <MaterialIcons name={explorer.id === p?.id ? "check-circle" : "arrow-forward"} size={22} color={colors.purpleDark} />
           </Pressable>
         ))}
-        <Pressable accessibilityRole="button" onPress={() => { setProfiles(false); router.push("/"); }} style={styles.back}>
+        {p && <ButtonRow label="Change my character" icon="face" onPress={() => { setProfiles(false); router.push({ pathname: "/characters", params: { id: p.id } }); }} />}
+        <Pressable accessibilityRole="button" onPress={() => { setProfiles(false); router.push("/explorers"); }} style={styles.back}>
           <MaterialIcons name="person-add" size={20} color={colors.purpleDark} /><Text style={styles.backText}>Add or choose an explorer</Text>
         </Pressable>
       </Sheet>
@@ -96,19 +105,20 @@ export function AppShell({ children }: { children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  shell: { flex: 1, backgroundColor: colors.paper },
+  shell: { flex: 1, minHeight: 0, backgroundColor: colors.paper },
   header: { width: "100%", maxWidth: 740, alignSelf: "center", paddingHorizontal: 16, paddingVertical: 9, minHeight: 65, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
   brand: { fontSize: 20, fontWeight: "900", letterSpacing: -0.7, color: colors.ink },
   iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
-  profile: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 7, minHeight: 44, borderRadius: 24, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.white },
+  profile: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 4, paddingHorizontal: 7, minWidth: 44, minHeight: 44, borderRadius: 24, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.white },
   profileName: { maxWidth: 83, fontSize: 12, fontWeight: "800", color: colors.ink },
   backRow: { width: "100%", maxWidth: 740, alignSelf: "center", paddingHorizontal: 18 },
   back: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44 },
   backText: { fontSize: 13, fontWeight: "700", color: colors.purpleDark, flexShrink: 1 },
-  nav: { width: "100%", maxWidth: 740, alignSelf: "center", flexDirection: "row", gap: 2, paddingTop: 6, paddingHorizontal: 8, borderTopWidth: 1, borderColor: colors.line, backgroundColor: colors.white },
-  tab: { flex: 1, minHeight: 64, borderRadius: 17, alignItems: "center", justifyContent: "center", gap: 2, paddingTop: 4, paddingBottom: 7 },
+  nav: { width: "100%", maxWidth: 740, alignSelf: "center", flexShrink: 0, flexDirection: "row", gap: 2, paddingTop: 6, paddingHorizontal: 8, borderTopWidth: 1, borderColor: colors.line, backgroundColor: colors.white },
+  tab: { flex: 1, minWidth: 0, minHeight: 64, borderRadius: 17, alignItems: "center", justifyContent: "center", gap: 2, paddingTop: 4, paddingBottom: 7 },
   selected: { backgroundColor: colors.lavender },
-  tabLabel: { fontSize: 11, fontWeight: "800", color: colors.muted },
+  tabLabel: { fontSize: 11, fontWeight: "800", color: colors.muted, maxWidth: "100%", textAlign: "center" },
   indicator: { position: "absolute", bottom: 3, width: 14, height: 3, borderRadius: 2, backgroundColor: colors.purple },
   explorer: { minHeight: 82, padding: 12, gap: 12, flexDirection: "row", alignItems: "center", borderWidth: 1, borderColor: colors.line, borderRadius: 20, backgroundColor: colors.white },
 });
+

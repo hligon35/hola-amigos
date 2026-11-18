@@ -28,5 +28,8 @@ export function parentRoute(path: string) {
   if (["/mission", "/adventure"].includes(path)) return "/explore" as const;
   if (["/games", "/practice", "/speaking", "/listening"].includes(path)) return "/play" as const;
   if (path === "/settings") return "/family" as const;
+  if (path === "/characters") return "/explorers" as const;
+  if (path === "/explorers") return "/" as const;
   return undefined;
 }
+

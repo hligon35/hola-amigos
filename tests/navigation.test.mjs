@@ -18,6 +18,8 @@ test("every activity belongs to a tab and deep links have a predictable parent",
   assert.equal(parentRoute("/settings"), "/family");
   assert.equal(activeTab("/"), undefined);
   assert.equal(parentRoute("/journey"), undefined);
+  assert.equal(parentRoute("/explorers"), "/");
+  assert.equal(parentRoute("/characters"), "/explorers");
 });
 
 test("Continue resumes an unfinished unlocked chapter without changing saved progress", () => {
@@ -43,3 +45,4 @@ test("finishing chapters cannot bypass mastery gates and unlock another difficul
   for (const m of missions) p.runs[m.id] = { ...emptyRun(), completed: true };
   assert.equal(nextAdventure(p), undefined);
 });
+

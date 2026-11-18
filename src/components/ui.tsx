@@ -3,34 +3,41 @@ import { navigation } from "../game/artwork";
 import type { ImageSourcePropType } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Enter } from "./Playful";
-import type { ReactNode } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useEffect, useRef, type ComponentRef, type ReactNode } from "react";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { AppShell } from "./AppShell";
 import { colors } from "./theme";
 import { useGame } from "../game/store";
-export function Screen({ children }: { children: ReactNode }) {
+export function Screen({ children, resetKey }: { children: ReactNode; resetKey?: string | number }) {
   const { error, retry, ready } = useGame();
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  useEffect(() => {
+    if (resetKey !== undefined) scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [resetKey]);
   return (
     <AppShell>
-      <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={s.page}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag"
-      >
-        <View style={s.content}>
-          {!!error && (
-            <Card>
-              <Text accessibilityRole="alert">{error}</Text>
-              <Action
-                label={ready ? "Retry save" : "Retry loading"}
-                onPress={retry}
-              />
-            </Card>
-          )}
-          <Enter>{children}</Enter>
-        </View>
-      </ScrollView>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <ScrollView
+          ref={scroll}
+          style={{ flex: 1 }}
+          contentContainerStyle={s.page}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
+        >
+          <View style={s.content}>
+            {!!error && (
+              <Card>
+                <Text accessibilityRole="alert">{error}</Text>
+                <Action
+                  label={ready ? "Retry save" : "Retry loading"}
+                  onPress={retry}
+                />
+              </Card>
+            )}
+            <Enter>{children}</Enter>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </AppShell>
   );
 }
@@ -125,7 +132,7 @@ export function Action({
   );
 }
 export const s = StyleSheet.create({
-  page: { padding: 18, paddingBottom: 28 },
+  page: { padding: 18, paddingBottom: 104 },
   content: { width: "100%", maxWidth: 740, alignSelf: "center", gap: 14 },
   title: { color: colors.ink, fontSize: 21, lineHeight: 28, fontWeight: "800" },
   body: { color: colors.ink, fontSize: 15, lineHeight: 23 },
@@ -139,6 +146,8 @@ export const s = StyleSheet.create({
   },
   wrap: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   button: {
+    minWidth: 0,
+    maxWidth: "100%",
     backgroundColor: "#7353c1",
     borderWidth: 2,
     borderColor: "transparent",
@@ -164,6 +173,8 @@ export const s = StyleSheet.create({
   },
   secondary: { backgroundColor: "#eee7fa" },
   input: {
+    minWidth: 0,
+    maxWidth: "100%",
     backgroundColor: "#fff",
     borderColor: "#6d9488",
     borderWidth: 1,
@@ -172,4 +183,6 @@ export const s = StyleSheet.create({
     fontSize: 16,
     color: "#163f37",
   },
+  backupInput: { minHeight: 100, maxHeight: 180, textAlignVertical: "top" },
 });
+

@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import test from "node:test";
 import ts from "typescript";
+import sharp from "sharp";
 
 const file = fileURLToPath(new URL("../src/game/artwork.ts", import.meta.url));
 const imports = [];
@@ -45,3 +46,21 @@ test("all selected companion names resolve and personal avatars tolerate punctua
   assert.ok(navigation.pets);
   assert.ok(badgeArtwork["First rescue"]);
 });
+
+test("runtime art stays within display budgets and preserves portrait and landscape shapes", async () => {
+  let bytes = 0;
+  for (const file of imports) {
+    const data = readFileSync(file);
+    bytes += data.length;
+    const image = await sharp(data).metadata();
+    const edge = file.includes("/Scenery/") ? 960 : file.includes("Illustrations/") ? 576
+      : file.includes("sanctuary-pet-house") ? 450 : file.includes("/Navigation/") ? 144
+      : file.includes("Badges and Rewards") ? 192 : file.includes("/Players/") ? 288 : 432;
+    assert.ok(image.width <= edge && image.height <= edge, file);
+    assert.ok(file.includes("/runtime/"), "Screens bundle derivatives, never source masters");
+    if (file.includes("/Scenery/")) assert.ok(Math.abs(image.width / image.height - 4 / 3) < 0.01, file);
+    if (file.includes("full-body")) assert.ok(image.height > image.width, file);
+  }
+  assert.ok(bytes < 14_000_000, `Runtime artwork budget: ${bytes} bytes`);
+});
+

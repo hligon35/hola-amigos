@@ -1,13 +1,16 @@
 import { Image, type ImageSourcePropType } from "react-native";
 
 /** Labels belong to the surrounding control unless the illustration adds meaning. */
-export function Artwork({ source, size = 48, label }: {
+export function Artwork({ source, size = 48, label, width = size, height = size }: {
   source: ImageSourcePropType;
   size?: number;
   label?: string;
+  width?: number;
+  height?: number;
 }) {
   return <Image source={source} resizeMode="contain"
-    style={{ width: size, height: size, flexShrink: 0 }}
+    style={{ width, height, maxWidth: "100%", flexShrink: 0 }}
     accessible={!!label} accessibilityLabel={label}
     accessibilityElementsHidden={!label} importantForAccessibility={label ? "auto" : "no"} />;
 }
+

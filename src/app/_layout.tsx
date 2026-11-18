@@ -1,4 +1,5 @@
 import { ExplorerProvider } from "../components/ExplorerProvider";
+import { CompanionProvider } from "../components/CompanionProvider";
 import { RewardLayer } from "../components/Rewards";
 import { useFeedback, FeedbackProvider } from "../components/FeedbackProvider";
 import { Stack } from "expo-router";
@@ -10,10 +11,12 @@ export default function Layout() {
     <GameProvider>
       <ExplorerProvider>
         <FeedbackProvider>
+          <CompanionProvider>
           <WebOffline />
           <StatusBar style="dark" />
           <Navigation />
           <RewardLayer />
+          </CompanionProvider>
         </FeedbackProvider>
       </ExplorerProvider>
     </GameProvider>
@@ -32,3 +35,4 @@ function Navigation() {
     />
   );
 }
+

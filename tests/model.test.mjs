@@ -215,3 +215,16 @@ test("older v2 saves gain independent sound/haptic defaults and reject invalid f
   };
   assert.deepEqual(decode(JSON.stringify(muted)).settings, muted.settings);
 });
+
+
+test("selected character survives backup round trips without changing progress or legacy saves", () => {
+  const save = emptySave();
+  const p = createPlayer("Custom nickname", "avatar-test");
+  p.avatar = "lakelynn";
+  save.players = [p];
+  assert.deepEqual(decode(JSON.stringify(save)).players[0], p);
+  delete p.avatar;
+  assert.deepEqual(decode(JSON.stringify(save)).players[0], p);
+  p.avatar = "unknown";
+  assert.throws(() => decode(JSON.stringify(save)));
+});

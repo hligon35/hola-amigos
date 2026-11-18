@@ -13,6 +13,7 @@ import {
 import { getMission } from "../game/content";
 import { Exercise } from "../components/Exercise";
 import { Burst, Mascot, Progress, Wallet } from "../components/Playful";
+import { petKind } from "../components/SanctuaryScene";
 import { Character } from "../components/Character";
 export default function Mission() {
   const { id, mission = "dock" } = useLocalSearchParams<{
@@ -27,18 +28,18 @@ export default function Mission() {
   const [round, setRound] = useState(0);
   if (!ready)
     return (
-      <Screen>
+      <Screen resetKey={`${mission}/${round}/${finished}`}>
         <Body>Loading…</Body>
       </Screen>
     );
   if (!p || !m || !unlocked(p, mission))
     return (
-      <Screen>
+      <Screen resetKey={`${mission}/${round}/${finished}`}>
         <Body>This mission isn’t available yet.</Body>
         <Action
           label="Choose explorer"
           icon="switch-account"
-          onPress={() => router.replace("/")}
+          onPress={() => router.replace("/explorers")}
         />
       </Screen>
     );
@@ -51,9 +52,9 @@ export default function Mission() {
     }));
   if (finished)
     return (
-      <Screen>
+      <Screen resetKey={`${mission}/${round}/${finished}`}>
         <Title>A new friend is home!</Title>
-        <Mascot mood="celebrate" companion={p.companion} />
+        <Mascot mood="celebrate" mission={mission} kind={petKind(mission)} />
         <Burst />
         <Wallet coins={p.coins} />
         <Body>
@@ -98,7 +99,7 @@ export default function Mission() {
       </Screen>
     );
   return (
-    <Screen>
+    <Screen resetKey={`${mission}/${round}/${finished}`}>
       <Body>
         {m.place} · {p.companion}
       </Body>
@@ -153,3 +154,4 @@ export default function Mission() {
     </Screen>
   );
 }
+
