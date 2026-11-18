@@ -1,3 +1,5 @@
+import { Artwork } from "./Artwork";
+import { artwork, characterArt, companionIdentity, type Pose } from "../game/artwork";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useEffect, useState, type ReactNode } from "react";
 import { Animated, Easing, StyleSheet, Text, View } from "react-native";
@@ -215,9 +217,13 @@ export function Mascot({
   kind = "axolotl",
   mood = "happy",
   small = false,
+  mission,
+  companion,
 }: {
   kind?: "axolotl" | "puppy" | "kitten" | "keeper";
-  mood?: "happy" | "thinking" | "celebrate";
+  mood?: Pose;
+  mission?: string;
+  companion?: string;
   small?: boolean;
 }) {
   const { reduced } = useFeedback();
@@ -243,6 +249,8 @@ export function Mascot({
     a.start();
     return () => a.stop();
   }, [v, mood, reduced]);
+  const identity = kind === "keeper" ? "keeper" : mission ?? (kind === "axolotl" ? companionIdentity(companion) : "");
+  const source = characterArt(identity, mood);
   const color =
     kind === "axolotl"
       ? "#d8b4ef"
@@ -254,10 +262,10 @@ export function Mascot({
   return (
     <Animated.View
       accessible
-      accessibilityLabel={`${kind}, ${mood}`}
+      accessibilityLabel={`${mission ?? (kind === "axolotl" ? companion ?? "Coral axolotl" : kind)}, ${mood}`}
       style={{
-        width: small ? 68 : 96,
-        height: small ? 68 : 96,
+        width: small ? 72 : 144,
+        height: small ? 72 : 144,
         alignSelf: "center",
         transform: [
           {
@@ -269,6 +277,7 @@ export function Mascot({
         ],
       }}
     >
+      {source ? <Artwork source={source} size={small ? 72 : 144} /> : (
       <View
         style={{
           flex: 1,
@@ -314,6 +323,7 @@ export function Mascot({
           }}
         />
       </View>
+      )}
     </Animated.View>
   );
 }
@@ -385,7 +395,7 @@ export function Wallet({ coins }: { coins: number }) {
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <MaterialIcons name="stars" size={22} color="#70500d" />
+        <Artwork source={artwork.shell} size={30} />
         <Text style={{ fontSize: 19, color: "#70500d", fontWeight: "800" }}>
           {coins} shells
         </Text>

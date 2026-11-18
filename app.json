@@ -55,6 +55,6 @@
         "android.permission.MODIFY_AUDIO_SETTINGS"
       ]
     },
-    "icon": "./assets/favicon.png"
+    "icon": "./assets/app-icon.png"
   }
 }

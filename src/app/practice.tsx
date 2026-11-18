@@ -109,6 +109,7 @@ export default function Practice() {
         key={index}
         q={reviewChallenge(q, entry.evidence, true)}
         name={p.name}
+        companion={p.companion}
         guided={false}
         mission={entry.mission}
         onHelp={() => {

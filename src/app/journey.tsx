@@ -1,3 +1,6 @@
+import { View } from "react-native";
+import { Artwork } from "../components/Artwork";
+import { artwork, badgeArtwork, characterArt, companionIdentity } from "../game/artwork";
 import { router, useLocalSearchParams } from "expo-router";
 import { Action, Body, Card, Screen, Title } from "../components/ui";
 import { useGame } from "../game/store";
@@ -42,7 +45,7 @@ export default function Journey() {
       <Body>
         {p.companion} · {p.pets.length} friends rescued
       </Body>
-      <Character event="welcome" />
+      <Character event="welcome" companion={p.companion} />
       <Card>
         <Title>Your daily adventure</Title>
         <Progress
@@ -51,6 +54,7 @@ export default function Journey() {
           label="Today’s quest"
         />
         <Action
+          artwork={artwork.reward}
           label={
             p.dailyClaims.includes(dayKey())
               ? "Daily reward collected"
@@ -69,6 +73,7 @@ export default function Journey() {
           }
         />
         <Action
+          icon="school"
           label={
             due
               ? `Memory trail · ${due} ready to revisit`
@@ -115,15 +120,19 @@ export default function Journey() {
       />
       <Card>
         <Title>Your badges</Title>
-        <Body>
-          {badges(p).join(" · ") || "Your first badge is waiting at the dock."}
-        </Body>
+        {badges(p).length ? badges(p).map((badge) => (
+          <View key={badge} style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+            <Artwork source={badgeArtwork[badge]} size={52} />
+            <View style={{ flex: 1 }}><Body>{badge}</Body></View>
+          </View>
+        )) : <Body>Your first badge is waiting at the dock.</Body>}
       </Card>
       <Card>
         <Title>Choose your companion</Title>
         {companions.map((c) => (
           <Action
             key={c}
+            artwork={characterArt(companionIdentity(c), "happy")}
             label={`${p.companion === c ? "Selected: " : ""}${c}`}
             secondary
             onPress={() =>

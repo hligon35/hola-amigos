@@ -1,5 +1,7 @@
+import { Artwork } from "../components/Artwork";
+import { artwork, explorerArt } from "../game/artwork";
 import { useState } from "react";
-import { TextInput } from "react-native";
+import { TextInput, View } from "react-native";
 import { router } from "expo-router";
 import { Action, Body, Card, Screen, Title, s } from "../components/ui";
 import { useGame } from "../game/store";
@@ -9,6 +11,7 @@ export default function Profiles() {
   const [name, setName] = useState("");
   return (
     <Screen>
+      <View style={{ alignItems: "center" }}><Artwork source={artwork.welcome} size={180} /></View>
       <Title>Your adventure starts here</Title>
       <Body>
         Choose your explorer. Each player has her own progress, pets, and
@@ -20,6 +23,7 @@ export default function Profiles() {
         <>
           {save.players.map((p) => (
             <Card key={p.id}>
+              {explorerArt(p.name) && <View style={{ alignItems: "center" }}><Artwork source={explorerArt(p.name)!} size={140} label={`${p.name}, explorer`} /></View>}
               <Title>{p.name}</Title>
               <Body>
                 {p.companion} ·{" "}

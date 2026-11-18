@@ -175,6 +175,7 @@ export default function Games() {
           key={index}
           q={q}
           name={p.name}
+        companion={p.companion}
           guided={false}
           mission={current.mission}
           onHelp={() => {

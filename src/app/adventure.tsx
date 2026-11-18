@@ -1,3 +1,4 @@
+import { Mascot } from "../components/Playful";
 import { useState } from "react";
 import { router, useLocalSearchParams } from "expo-router";
 import { Action, Body, Card, Screen, Title } from "../components/ui";
@@ -26,6 +27,7 @@ export default function Adventure() {
   return (
     <Screen>
       <Title>The friendship map</Title>
+      <Mascot kind="keeper" mood={feedback.startsWith("¡Muy bien") ? "celebrate" : feedback ? "encouraging" : "neutral"} />
       <Body>
         Recover the map with the sanctuary keeper. Each discovery leads to
         another destination.

@@ -14,12 +14,17 @@ export function Character({
   event,
   mission = "dock",
   character = "axolotl",
+  companion,
+  pet = false,
 }: {
+  companion?: string;
+  pet?: boolean;
   event: GameEvent;
   mission?: string;
   character?: CharacterName;
 }) {
   const { save } = useGame();
+  const [speaking, setSpeaking] = useState(false);
   const [response, setResponse] = useState<{
     key: string;
     text: string;
@@ -93,18 +98,20 @@ export function Character({
         <Mascot
           small
           kind={character}
+          companion={companion}
+          mission={pet ? mission : undefined}
           mood={
-            !line
+            speaking ? "speaking" : !line
               ? "thinking"
               : event === "correct" || event === "rescue"
                 ? "celebrate"
-                : "happy"
+                : event === "retry" ? "encouraging" : "happy"
           }
         />
         <View style={{ flex: 1, gap: 8 }}>
           <Body>
-            {character === "axolotl"
-              ? "Your axolotl companion"
+            {character === "axolotl" && !pet
+              ? `Your ${companion ?? "Coral axolotl"} companion`
               : character === "keeper"
                 ? "The market keeper"
                 : `Your ${character} friend`}
@@ -120,9 +127,14 @@ export function Character({
 
           icon="volume-up"
           secondary
-          onPress={() => {
-            void Speech.stop();
-            Speech.speak(line, { language: "en-US", rate: 0.9 });
+          onPress={async () => {
+            await Speech.stop();
+            Speech.speak(line, { language: "en-US", rate: 0.9,
+              onStart: () => setSpeaking(true),
+              onDone: () => setSpeaking(false),
+              onStopped: () => setSpeaking(false),
+              onError: () => setSpeaking(false),
+            });
           }}
         />
       )}

@@ -1,3 +1,5 @@
+import { Artwork } from "./Artwork";
+import { artwork, badgeArtwork } from "../game/artwork";
 import { MaterialIcons } from "@expo/vector-icons";
 import { useEffect, useRef, useState } from "react";
 import { Animated, Text, View } from "react-native";
@@ -85,6 +87,7 @@ export function RewardLayer() {
         }}
       >
         <Enter>
+          <View style={{ alignItems: "center" }}><Artwork source={artwork.reward} size={64} /></View>
           <Text
             accessibilityLiveRegion="polite"
             style={{
@@ -105,7 +108,7 @@ export function RewardLayer() {
                 gap: 6,
               }}
             >
-              <MaterialIcons name="military-tech" size={22} color="#67480b" />
+              {badgeArtwork[notice.badge] ? <Artwork source={badgeArtwork[notice.badge]} size={32} /> : <MaterialIcons name="military-tech" size={22} color="#67480b" />}
               <Text style={{ fontSize: 18, color: "#67480b" }}>
                 {notice.badge}
               </Text>
@@ -133,11 +136,10 @@ function ShellFlight({ reduced }: { reduced: boolean }) {
   return (
     <View style={{ height: 24, alignItems: "center" }}>
       {[0, 1, 2].map((i) => (
-        <Animated.Text
+        <Animated.View
           key={i}
           style={{
             position: "absolute",
-            fontSize: 24,
             opacity: reduced
               ? 1
               : v.interpolate({
@@ -164,8 +166,8 @@ function ShellFlight({ reduced }: { reduced: boolean }) {
             ],
           }}
         >
-          <MaterialIcons name="stars" size={24} color="#9a6c00" />
-        </Animated.Text>
+          <Artwork source={artwork.shell} size={28} />
+        </Animated.View>
       ))}
     </View>
   );
