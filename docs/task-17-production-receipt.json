@@ -1,0 +1,236 @@
+{
+  "task": "17",
+  "title": "Badges and reward assets",
+  "date": "2026-11-17",
+  "status": "Complete: all 8 individual 1024x1024 transparent PNG masters saved and inspected",
+  "remaining": [],
+  "blocker": null,
+  "style_reference": "assets/Artwork/Coral/companion-coral-neutral.png",
+  "method": "Built-in image generation, one call per asset with visual references",
+  "export": "Uniform high-quality resampling and centering with alpha preserved; 1024x1024 overrides document 512-square target per user request",
+  "assets": [
+    {
+      "filename": "first-rescue.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG RGBA",
+      "transparent_pixels": 637054,
+      "partial_alpha_pixels": 409473,
+      "bounds_alpha_gt_16": [
+        179,
+        102,
+        843,
+        920
+      ],
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source": "assets/Artwork/Badges and Rewards/first-rescue.png",
+      "prompt": "Use case: illustration-story. Create ONE Hola Amigos game reward asset, individual 1024x1024 transparent PNG, not a sheet. Input image is Coral STYLE REFERENCE only. Match its smooth bold dark-plum outlines, rounded friendly flat 2D shapes, simple restrained cel shading, coral pink, teal #21a38c, lavender #7353c1, sky blue and warm gold. Appeal ages 9–12. Crisp readable small-size silhouette, minimal large interior shapes, no tiny ornament. Center entire object within central 80% canvas, at least 10% transparent margins all sides. True alpha background. No text, numbers, letters, watermark, floor, ground shadow, scene or interface. No 3D, photorealism, realistic metal, texture or gradients. Asset first-rescue.png: First rescue achievement badge master, a rounded warm gold medallion with simple teal rim, large coral heart in center cradling a cream pawprint, two short lavender ribbon tails below. Single cohesive badge, straight-on front view. No character.",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "status": "Complete; dimensions, alpha and visual appearance inspected"
+    },
+    {
+      "filename": "cove-explorer.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG RGBA",
+      "transparent_pixels": 637838,
+      "partial_alpha_pixels": 408676,
+      "bounds_alpha_gt_16": [
+        180,
+        102,
+        843,
+        920
+      ],
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source": "assets/Artwork/Badges and Rewards/cove-explorer.png",
+      "prompt": "Use case: illustration-story. Create ONE individual Cove Explorer achievement badge, 1024x1024 PNG with true alpha transparent background. Image 1 Coral is STYLE reference; image 2 First Rescue is BADGE SYSTEM reference. Match the badge's warm gold round medallion, teal circular rim, dark plum outlines and two short lavender ribbon tails exactly. Replace heart and paw emblem with one bold curling teal ocean wave on a pale sky-blue inset and one simple small warm-gold compass star above. Friendly rounded flat 2D game illustration, restrained cel shading, smooth clean bold plum outlines, minimal interior shapes readable at small sizes. Front-facing centered badge entirely inside central 80% canvas with about 10% transparent margins. No lettering, numbers, title, watermark, background, floor, shadow, checkerboard, 3D, photorealism or extra separate objects.\n",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "status": "Complete; dimensions, alpha and visual appearance inspected"
+    },
+    {
+      "filename": "festival-friend.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG RGBA",
+      "transparent_pixels": 637475,
+      "partial_alpha_pixels": 409030,
+      "bounds_alpha_gt_16": [
+        180,
+        102,
+        843,
+        920
+      ],
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source": "assets/Artwork/Badges and Rewards/festival-friend.png",
+      "prompt": "Use case: illustration-story. Create ONE Hola Amigos game reward asset, individual 1024x1024 transparent PNG, not a sheet. Input image is Coral STYLE REFERENCE only. Match its smooth bold dark-plum outlines, rounded friendly flat 2D shapes, simple restrained cel shading, coral pink, teal #21a38c, lavender #7353c1, sky blue and warm gold. Appeal ages 9–12. Crisp readable small-size silhouette, minimal large interior shapes, no tiny ornament. Center entire object within central 80% canvas, at least 10% transparent margins all sides. True alpha background. No text, numbers, letters, watermark, floor, ground shadow, scene or interface. No 3D, photorealism, realistic metal, texture or gradients. Coral and first-rescue badge reference. Match shared gold medallion, teal rim and lavender ribbon tails. Central emblem two interlocking coral and lavender hearts under three festival pennants.",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "status": "Complete; dimensions, alpha and visual appearance inspected"
+    },
+    {
+      "filename": "memory-star.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG RGBA",
+      "transparent_pixels": 637589,
+      "partial_alpha_pixels": 408898,
+      "bounds_alpha_gt_16": [
+        178,
+        102,
+        844,
+        920
+      ],
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source": "assets/Artwork/Badges and Rewards/memory-star.png",
+      "prompt": "Use case: illustration-story. Generate ONE Memory Star achievement badge, separate 1024x1024 PNG with true alpha transparency. Image 1 Coral STYLE reference; image 2 First Rescue BADGE SYSTEM reference. Preserve the badge's warm gold round medallion, teal circular rim, bold dark-plum outlines and two short lavender ribbon tails, matching shape and scale. Replace heart/paw emblem with a lavender round inset holding ONE large rounded warm-gold five-point star and one simple coral heart inside its center. No face. Friendly clean rounded flat 2D game illustration, simple cel shading, clear large shapes readable small. Front-facing centered entire badge within central 80% canvas, transparent 10% margins. No text, numbers, watermark, backdrop, checkerboard, scenery, floor, cast shadow, 3D or realistic metal.\n",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "status": "Complete; dimensions, alpha and visual appearance inspected"
+    },
+    {
+      "filename": "sanctuary-stylist.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG RGBA",
+      "transparent_pixels": 635684,
+      "partial_alpha_pixels": 410839,
+      "bounds_alpha_gt_16": [
+        180,
+        102,
+        843,
+        920
+      ],
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source": "assets/Artwork/Badges and Rewards/sanctuary-stylist.png",
+      "prompt": "Use case: illustration-story. Create ONE Sanctuary Stylist achievement badge, separate 1024x1024 transparent PNG, genuine alpha. Image 1 Coral STYLE reference; image 2 First Rescue BADGE SYSTEM reference. Preserve gold round medallion, teal circular outer rim, smooth bold dark-plum outline and two short lavender ribbon tails. Change center emblem to a large simple cozy coral pet house with lavender roof and cream heart-shaped doorway, one teal leaf at its side. Pet home icon clearly legible and dominant; no pet character. Friendly rounded flat 2D cartoon game art, restrained cel shading, minimal interior lines, clear shapes readable small. Front view centered complete badge occupying central 80% canvas, transparent 10% margins. No words, numbers, titles, watermark, backdrop, scenery, ground, cast shadow, checkerboard, 3D or photorealism.\n",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "status": "Complete; dimensions, alpha and visual appearance inspected"
+    },
+    {
+      "filename": "shell-currency.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG RGBA",
+      "transparent_pixels": 641519,
+      "partial_alpha_pixels": 405263,
+      "bounds_alpha_gt_16": [
+        102,
+        146,
+        920,
+        876
+      ],
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source": "assets/Artwork/Badges and Rewards/shell-currency.png",
+      "prompt": "Use case: illustration-story. Create ONE Hola Amigos game reward asset, individual 1024x1024 transparent PNG, not a sheet. Input image is Coral STYLE REFERENCE only. Match its smooth bold dark-plum outlines, rounded friendly flat 2D shapes, simple restrained cel shading, coral pink, teal #21a38c, lavender #7353c1, sky blue and warm gold. Appeal ages 9–12. Crisp readable small-size silhouette, minimal large interior shapes, no tiny ornament. Center entire object within central 80% canvas, at least 10% transparent margins all sides. True alpha background. No text, numbers, letters, watermark, floor, ground shadow, scene or interface. No 3D, photorealism, realistic metal, texture or gradients. Asset shell-currency.png: ONE shell currency token. A bold rounded scallop seashell silhouette, warm golden yellow shell with coral inner fan and only five broad simple radial ridges, small teal base hinge accent. Front-facing, no circular coin behind it, no numbers, no loose sparkles, no face.",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "status": "Complete; dimensions, alpha and visual appearance inspected"
+    },
+    {
+      "filename": "reward-closed.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG RGBA",
+      "transparent_pixels": 577088,
+      "partial_alpha_pixels": 469519,
+      "bounds_alpha_gt_16": [
+        102,
+        185,
+        920,
+        838
+      ],
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source": "assets/Artwork/Badges and Rewards/reward-closed.png",
+      "prompt": "Use case: illustration-story. Create ONE closed reward treasure chest, individual 1024x1024 PNG with genuine alpha transparent background. Image 1 Coral is STYLE reference, image 2 shell currency is palette and shell-motif reference. Original friendly rounded flat 2D cartoon game sprite, bold smooth dark-plum outlines, simple large color shapes and restrained cel shading. Compact rounded teal treasure chest with a curved barrel lid, two broad warm-gold bands, centered coral scallop-shell latch outlined plum, small lavender side handle accent. Front three-quarter view showing large front and small right side with shallow perspective. Lid completely CLOSED, no gap, treasure not visible. Clean flat surfaces minimal panel lines. Entire chest centered inside central 80% canvas with transparent 10% margins. Keep chest easy to reuse in open-state asset. No text, numbers, watermark, detached sparkles, background, floor, cast shadow, realistic metal, wood grain, 3D rendering or checkerboard.\n",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "status": "Complete; dimensions, alpha and visual appearance inspected"
+    },
+    {
+      "filename": "reward-open.png",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "format": "PNG RGBA",
+      "transparent_pixels": 530867,
+      "partial_alpha_pixels": 515582,
+      "bounds_alpha_gt_16": [
+        142,
+        102,
+        881,
+        920
+      ],
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "source": "assets/Artwork/Badges and Rewards/reward-open.png",
+      "prompt": "Use case: precise-object-edit. Image 1 is the CLOSED CHEST MASTER; image 2 shell currency reference. Create the matching OPEN reward chest state on a 1024x1024 transparent PNG with genuine alpha. Preserve EXACT chest identity, dark plum outline weight, rounded teal base, two broad gold bands, coral/gold scallop shell latch on front of base, lavender U-handle on right side, same front three-quarter angle, right side visible. Change only lid state and contents: rotate curved lid upward on its back hinge to clearly reveal a small pile of warm gold scallop-shell reward tokens inside. Lid remains attached. Interior deep plum/teal; large simple token shapes. Keep base proportions and width unchanged relative to the master. Full open chest and lid in frame, centered within central 80% canvas with 10% transparent margins; allow more headroom above base for open lid. Match flat 2D cartoon style and restrained cel shading. No text, numbers, characters, detached sparkles, glow haze, floor, cast shadow, backdrop, checkerboard, 3D or photorealism.\n",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "status": "Complete; dimensions, alpha and visual appearance inspected"
+    }
+  ],
+  "limitations": "Flattened raster PNGs. No editable layers or rig. Locked silhouette variants not part of these eight exports.",
+  "repository_review": {
+    "brief_sha": "9af44ab590a3cd92336118b452aa3d2c9529dc88",
+    "manifest_sha": "af69cf56692881406b4ac019f45c36bdff0cb3f4",
+    "note": "Current brief title is HolaVerse; reward names and themes unchanged. User 1024x1024 dimensions override manifest 512x512."
+  },
+  "qa": "Full silhouettes, true alpha, bold plum outlines and matching badge system inspected. Chest identity shared through actual closed-master reference. Static chest poses use centered full-artwork fitting; pixel-perfect animation registration is not guaranteed. Original three assets retained."
+}

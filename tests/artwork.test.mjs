@@ -6,6 +6,7 @@ import vm from "node:vm";
 import test from "node:test";
 import ts from "typescript";
 import sharp from "sharp";
+import { missions } from "../src/game/content.ts";
 
 const file = fileURLToPath(new URL("../src/game/artwork.ts", import.meta.url));
 const imports = [];
@@ -15,9 +16,9 @@ const compiled = ts.transpileModule(readFileSync(file, "utf8"), {
 }).outputText;
 vm.runInNewContext(compiled, {
   exports: module.exports,
-  require: (path) => { const full = resolve(dirname(file), path); imports.push(full); return full; },
+  require: (path) => { const full = resolve(dirname(file), path).replaceAll("\\", "/"); imports.push(full); return full; },
 });
-const { characterArt, characters, companionIdentity, explorerArt, navigation, badgeArtwork } = module.exports;
+const { characterArt, characters, companionIdentity, explorerArt, navigation, badgeArtwork, artwork, worldArt, worlds } = module.exports;
 
 test("every bundled artwork reference exists and is a PNG, excluding drafts and sheets", () => {
   assert.ok(imports.length > 60);
@@ -28,8 +29,8 @@ test("every bundled artwork reference exists and is a PNG, excluding drafts and 
   }
 });
 test("missing poses retain the correct character and unavailable pets retain the procedural fallback", () => {
-  assert.equal(characterArt("coral", "resting"), characters.coral.neutral);
-  assert.equal(characterArt("sunny", "encouraging"), characters.sunny.neutral);
+  assert.ok(characterArt("coral", "resting").endsWith("companion-coral-resting.png"));
+  assert.ok(characterArt("sunny", "encouraging").endsWith("companion-sunny-encouraging.png"));
   assert.equal(characterArt("keeper", "speaking"), characters.keeper.neutral);
   for (const pose of ["neutral", "happy", "thinking", "encouraging", "celebrate", "speaking", "resting"]) {
     assert.ok(characterArt("market", pose).endsWith(`pet-market-${pose}.png`));
@@ -53,7 +54,8 @@ test("runtime art stays within display budgets and preserves portrait and landsc
     const data = readFileSync(file);
     bytes += data.length;
     const image = await sharp(data).metadata();
-    const edge = file.includes("/Scenery/") ? 960 : file.includes("Illustrations/") ? 576
+    const edge = file.includes("/worlds/") ? (file.endsWith("journey-map.png") ? 1536 : file.endsWith("-background.png") ? 768 : file.endsWith("-island.png") ? 256 : 480)
+      : file.includes("/brand/") ? 576 : file.includes("/Scenery/") ? 960 : file.includes("Illustrations/") ? 576
       : file.includes("sanctuary-pet-house") ? 450 : file.includes("/Navigation/") ? 144
       : file.includes("Badges and Rewards") ? 192 : file.includes("/Players/") ? 288 : 432;
     assert.ok(image.width <= edge && image.height <= edge, file);
@@ -61,6 +63,28 @@ test("runtime art stays within display budgets and preserves portrait and landsc
     if (file.includes("/Scenery/")) assert.ok(Math.abs(image.width / image.height - 4 / 3) < 0.01, file);
     if (file.includes("full-body")) assert.ok(image.height > image.width, file);
   }
-  assert.ok(bytes < 14_000_000, `Runtime artwork budget: ${bytes} bytes`);
+  assert.ok(bytes < 24_000_000, `Runtime artwork budget: ${bytes} bytes`);
+});
+
+test("every playable chapter has its own island, setting, opening and rescue artwork", () => {
+  assert.equal(Object.keys(worlds).length, missions.length);
+  for (const mission of missions) {
+    for (const kind of ["island", "background", "mission", "rescue"]) {
+      assert.ok(worldArt(mission.id, kind).endsWith(`${mission.id}-${kind}.png`));
+    }
+  }
+  assert.equal(worldArt("missing-chapter", "island"), undefined);
+  assert.ok(artwork.journeyMap.endsWith("journey-map.png"));
+});
+
+test("task 17 badges have distinct masters and chest states preserve real transparency", async () => {
+  const names = ["First rescue", "Cove explorer", "Festival friend", "Memory star", "Sanctuary stylist"];
+  assert.equal(new Set(names.map((name) => badgeArtwork[name])).size, 5);
+  assert.notEqual(artwork.reward, artwork.rewardClosed);
+  for (const file of [...names.map((name) => badgeArtwork[name]), artwork.shell, artwork.reward, artwork.rewardClosed]) {
+    assert.equal((await sharp(file).metadata()).hasAlpha, true, file);
+    const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    assert.equal(data[info.channels - 1], 0, `Corner should be transparent: ${file}`);
+  }
 });
 

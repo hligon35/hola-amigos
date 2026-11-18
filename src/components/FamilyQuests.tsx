@@ -3,6 +3,7 @@ import { useGame } from "../game/store";
 import { claimSibling } from "../game/model";
 import { claimFamily, familyEligible } from "../game/adventure";
 import { difficulties } from "../game/difficulties";
+import { artwork } from "../game/artwork";
 
 export function FamilyQuests() {
   const { save, update } = useGame();
@@ -15,6 +16,7 @@ export function FamilyQuests() {
               / 2 complete. Each qualifying explorer receives 20 shells once.
             </Body>
             <Action
+              artwork={save.siblingClaimed ? artwork.reward : artwork.rewardClosed}
               label={
                 save.siblingClaimed
                   ? "Team reward collected"
@@ -38,6 +40,7 @@ export function FamilyQuests() {
                   stays separate.
                 </Body>
                 <Action
+                  artwork={save.familyQuests?.includes(difficulty.id) ? artwork.reward : artwork.rewardClosed}
                   label={
                     save.familyQuests?.includes(difficulty.id)
                       ? "Team reward collected"

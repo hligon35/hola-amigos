@@ -10,6 +10,7 @@ export default function Intro() {
     <View style={{ alignItems: "center", gap: 12, paddingVertical: 8 }}>
       <Artwork source={artwork.welcome} width={220} height={238} />
       <Text style={layout.eyebrow}>WELCOME TO HOLAVERSE</Text>
+      <Artwork source={artwork.wordmark} width={220} height={60} />
       <Text accessibilityRole="header" style={[layout.heading, { fontSize: 32, lineHeight: 38, textAlign: "center" }]}>Little words.{"\n"}Big adventures.</Text>
       <Text style={[layout.subtitle, { textAlign: "center", maxWidth: 380 }]}>Learn Spanish, rescue new friends and build a world of your own.</Text>
     </View>

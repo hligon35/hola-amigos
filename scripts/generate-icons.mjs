@@ -41,7 +41,7 @@ const enlarged = 1086;
 const master = await sharp(data, { raw: info }).resize(enlarged, enlarged)
   .extract({ left: 31, top: 31, width: 1024, height: 1024 }).png().toBuffer();
 await sharp(master).toFile("assets/app-icon.png");
-const sizes = { "favicon-48.png": 48, "apple-touch-icon.png": 180, "icon-192.png": 192, "icon-512.png": 512 };
+const sizes = { "favicon-16.png": 16, "favicon-32.png": 32, "favicon-48.png": 48, "apple-touch-icon.png": 180, "icon-192.png": 192, "icon-512.png": 512 };
 for (const [name, size] of Object.entries(sizes)) {
   await sharp(master).resize(size, size).png({ compressionLevel: 9 }).toFile(`public/${name}`);
 }

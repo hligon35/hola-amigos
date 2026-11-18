@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { difficulties, type DifficultyId } from "../game/difficulties";
 import { getMission, missions } from "../game/content";
 import { runFor, unlocked, type Player } from "../game/model";
 import { nextAdventure } from "../game/navigation";
-import { characterArt, navigation } from "../game/artwork";
+import { artwork, characterArt, navigation, worldArt } from "../game/artwork";
 import { Action, Body } from "./ui";
 import { Progress } from "./Playful";
 import { Sheet } from "./Sheet";
 import { Artwork } from "./Artwork";
+import { ChapterArtwork } from "./ChapterArtwork";
 import { LearningProgress } from "./LearningProgress";
 import { colors, layout } from "./theme";
 
@@ -19,6 +20,7 @@ export function JourneyMap({ player, onOpen, initialMission }: {
   const initial = initialMission ? getMission(initialMission) : undefined;
   const [selected, setSelected] = useState<string | undefined>(initial?.id);
   const [goals, setGoals] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   const [difficulty, setDifficulty] = useState<DifficultyId>(initial?.difficulty ?? nextAdventure(player)?.difficulty ?? player.unlockedDifficulties.at(-1) ?? "beginner");
   const trail = missions.filter((m) => m.difficulty === difficulty);
   const next = nextAdventure(player);
@@ -35,6 +37,7 @@ export function JourneyMap({ player, onOpen, initialMission }: {
       </Pressable>)}
     </ScrollView>
     <Text style={layout.small}>Choose a chapter. Follow the trail at your own pace.</Text>
+    <Action label="See the whole journey map" secondary icon="map" onPress={() => setMapOpen(true)} />
     {trail.map((m, index) => {
       const completed = runFor(player, m.id).completed;
       const open = unlocked(player, m.id);
@@ -42,7 +45,7 @@ export function JourneyMap({ player, onOpen, initialMission }: {
       return <Pressable key={m.id} accessibilityRole="button"
         accessibilityLabel={`${m.place}, ${completed ? "rescued" : open ? "ready to explore" : "locked"}`}
         onPress={() => setSelected(m.id)} style={({ pressed }) => [styles.mission, current && styles.selected, !open && { backgroundColor: "#efefe8" }, pressed && { opacity: 0.75 }]}>
-        <Artwork source={characterArt(m.id, "happy") ?? navigation.explore} size={70} />
+        <Artwork source={worldArt(m.id, "island") ?? characterArt(m.id, "happy") ?? navigation.explore} size={70} />
         <View style={[layout.grow, { gap: 4 }]}>
           <Text style={layout.eyebrow}>CHAPTER {index + 1}</Text><Text style={layout.section}>{m.place}</Text>
           <Text style={layout.small}>{m.title}</Text>
@@ -54,6 +57,7 @@ export function JourneyMap({ player, onOpen, initialMission }: {
     <Action label="Learning goals & unlocked worlds" secondary icon="school" onPress={() => setGoals(true)} />
     <Sheet visible={!!mission} title={mission?.place ?? "Your adventure"} onClose={() => setSelected(undefined)}>
       {mission && <>
+        <ChapterArtwork mission={mission.id} kind="background" label={`${mission.place} chapter setting`} />
         <Text style={layout.heading}>{mission.title}</Text><Body>{mission.story}</Body>
         <Progress value={run!.completed ? mission.challenges.length : run!.step + Number(run!.solved)} total={mission.challenges.length} label="Chapter progress" />
         {!available && <Body>{player.unlockedDifficulties.includes(mission.difficulty) ? "Finish the previous chapter to meet this friend." : "Complete the previous difficulty’s learning goals to unlock this world."}</Body>}
@@ -62,6 +66,11 @@ export function JourneyMap({ player, onOpen, initialMission }: {
       </>}
     </Sheet>
     <Sheet visible={goals} title="Your learning goals" onClose={() => setGoals(false)}><LearningProgress player={player} /></Sheet>
+    <Sheet visible={mapOpen} title="Your whole learning journey" onClose={() => setMapOpen(false)}>
+      <Body>Twenty destinations to discover. Choose a chapter in Explore to continue your adventure.</Body>
+      <Image source={artwork.journeyMap} resizeMode="contain" accessible accessibilityLabel="Ocean journey map connecting the twenty chapter islands"
+        style={{ width: "100%", aspectRatio: 0.5 }} />
+    </Sheet>
   </View>;
 }
 

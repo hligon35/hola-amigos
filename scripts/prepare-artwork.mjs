@@ -9,9 +9,11 @@ const paths = [...new Set([...registry.matchAll(/require\("\.\.\/\.\.\/assets\/r
 let sourceBytes = 0;
 let outputBytes = 0;
 for (const path of paths) {
-  const source = resolve(root, "assets/Artwork", path);
+  const source = resolve(root, "assets/Artwork", path === "brand/wordmark.png" ? "brand/wordmark.svg" : path);
   const output = resolve(root, "assets/runtime", path);
-  const edge = path.startsWith("Scenery/") ? 960
+  const edge = path.startsWith("worlds/") ? (path.endsWith("journey-map.png") ? 1536 : path.endsWith("-background.png") ? 768 : path.endsWith("-island.png") ? 256 : 480)
+    : path.startsWith("brand/") ? 576
+    : path.startsWith("Scenery/") ? 960
     : path.endsWith("sanctuary-pet-house.png") ? 450
     : path.startsWith("Navigation/") ? 144
     : path.startsWith("Badges and Rewards/") ? 192
@@ -19,7 +21,7 @@ for (const path of paths) {
     : path.startsWith("Players/") ? 288 : 432;
   await mkdir(dirname(output), { recursive: true });
   await sharp(source).resize(edge, edge, { fit: "inside", withoutEnlargement: true })
-    .png({ compressionLevel: 9 }).toFile(output);
+    .png({ compressionLevel: 9, ...(path.startsWith("worlds/") ? { palette: true, quality: 85, effort: 7 } : {}) }).toFile(output);
   sourceBytes += (await stat(source)).size;
   outputBytes += (await stat(output)).size;
 }

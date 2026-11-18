@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 const root = "dist";
 const html = await readFile(join(root, "index.html"), "utf8");
 const additions =
-  '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#166b58"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HolaVerse">';
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#166b58"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HolaVerse"><meta property="og:title" content="HolaVerse"><meta property="og:description" content="Learn Spanish, rescue new friends and build a world of your own."><meta property="og:image" content="https://hola.alphazonelabs.com/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">';
 await writeFile(
   join(root, "index.html"),
   html.replace("</head>", `${additions}<style>button:focus-visible,[role="button"]:focus-visible,[role="tab"]:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #177b70!important;outline-offset:3px}</style></head>`),

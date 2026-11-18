@@ -28,6 +28,7 @@ const ScrollView = React.forwardRef((props, ref) => {
   React.useImperativeHandle(ref, () => ({ scrollTo() {} }), []);
   return React.createElement("ScrollView", props, props.children);
 });
+ScrollView.displayName = "MockScrollView";
 Module._load = function(request, parent, isMain) {
   if (request === "react-native") return {
     View: "View", Text: "Text", Pressable: "Pressable", Image: "Image", TextInput: "TextInput", Switch: "Switch", ScrollView,
@@ -51,7 +52,7 @@ Module._load = function(request, parent, isMain) {
   if (request === "expo-updates") return {};
   return originalLoad.call(this, request, parent, isMain);
 };
-const { createPlayer, emptySave, help } = require("../src/game/model.ts");
+const { createPlayer, emptySave, emptyRun, dayKey, help } = require("../src/game/model.ts");
 const { missions } = require("../src/game/content.ts");
 const { ExplorerProvider } = require("../src/components/ExplorerProvider.tsx");
 const { CompanionProvider } = require("../src/components/CompanionProvider.tsx");
@@ -61,7 +62,7 @@ const Characters = require("../src/app/characters.tsx").default;
 const Settings = require("../src/app/settings.tsx").default;
 function Harness({ seed, children }) {
   const [save, update] = React.useState(seed);
-  latest = save;
+  React.useEffect(() => { latest = save; }, [save]);
   return React.createElement(Store.Provider, { value: { save, update, ready: true, error: "", retry() {}, player: (id) => save.players.find((p) => p.id === id) } },
     React.createElement(ExplorerProvider, null, React.createElement(CompanionProvider, null, children)));
 }
@@ -148,5 +149,68 @@ test("floating companion exposes the current clue only after a tap and records h
   await act(async () => press(renderer, "Give me a hint").props.onPress());
   assert.deepEqual(clues, [q1.id, q2.id]);
   assert.ok(text(renderer).includes(q2.hint));
+  await act(async () => renderer.unmount());
+});
+
+const Journey = require("../src/app/journey.tsx").default;
+const Mission = require("../src/app/mission.tsx").default;
+const { JourneyMap } = require("../src/components/JourneyMap.tsx");
+const artFiles = (renderer) => renderer.root.findAllByType("Image").map((node) => node.props.source?.uri?.split(/[\\/]/).at(-1)).filter(Boolean);
+const action = (renderer, label) => renderer.root.findAllByType("Pressable").find((node) => node.findAllByType("Text").some((t) => t.children.filter((child) => typeof child === "string" || typeof child === "number").join("") === label));
+
+test("home shows chapter art, derives locked badges from masters and opens a claimed daily chest", async () => {
+  params = { id: "a" }; route = "/journey";
+  const seed = emptySave(); seed.players = [createPlayer("Aubrey", "a")];
+  seed.players[0].activity[dayKey()] = ["one", "two", "three", "four", "five"];
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(Journey))); });
+  assert.ok(artFiles(renderer).includes("dock-background.png"));
+  assert.ok(artFiles(renderer).includes("dock-island.png"));
+  assert.ok(artFiles(renderer).includes("reward-closed.png"));
+  await act(async () => action(renderer, "Your badges · 0").props.onPress());
+  for (const id of ["first-rescue", "cove-explorer", "festival-friend", "memory-star", "sanctuary-stylist"]) {
+    const image = renderer.root.findAllByType("Image").find((node) => node.props.source?.uri?.endsWith(`${id}.png`));
+    assert.ok(image, id); assert.equal(image.props.style.tintColor, "#93899e");
+  }
+  assert.equal(latest.players[0].coins, 0, "Opening the gallery never grants rewards");
+  await act(async () => press(renderer, "Close panel").props.onPress());
+  await act(async () => action(renderer, "Collect 10 shells").props.onPress());
+  assert.equal(latest.players[0].coins, 10);
+  assert.ok(artFiles(renderer).includes("reward-open.png"));
+  assert.equal(action(renderer, "Collect 10 shells"), undefined);
+  await act(async () => renderer.unmount());
+});
+
+test("chapter artwork keeps locks and map navigation functional", async () => {
+  params = { id: "a" }; route = "/explore";
+  const seed = emptySave(); seed.players = [createPlayer("Aubrey", "a")];
+  const opened = [];
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(JourneyMap, { player: seed.players[0], onOpen: (id) => opened.push(id) }))); });
+  for (const id of ["dock", "cafe", "lagoon", "market", "park", "festival"]) assert.ok(artFiles(renderer).includes(`${id}-island.png`));
+  await act(async () => press(renderer, "Whisker Village, locked").props.onPress());
+  assert.ok(artFiles(renderer).includes("cafe-background.png"));
+  assert.equal(action(renderer, "Let’s explore!").props.disabled, true);
+  await act(async () => press(renderer, "Close panel").props.onPress());
+  await act(async () => action(renderer, "See the whole journey map").props.onPress());
+  assert.ok(artFiles(renderer).includes("journey-map.png"));
+  await act(async () => press(renderer, "Close panel").props.onPress());
+  await act(async () => press(renderer, "Critter Cove, ready to explore").props.onPress());
+  await act(async () => action(renderer, "Let’s explore!").props.onPress());
+  assert.deepEqual(opened, ["dock"]);
+  await act(async () => renderer.unmount());
+});
+
+test("finishing a lesson displays that chapter’s rescue scene", async () => {
+  params = { id: "a", mission: "dock" }; route = "/mission";
+  const seed = emptySave(); seed.players = [createPlayer("Aubrey", "a")];
+  const dock = missions.find((mission) => mission.id === "dock");
+  seed.players[0].runs.dock = { ...emptyRun(), step: dock.challenges.length - 1, solved: true };
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(Mission))); });
+  await act(async () => renderer.root.findByType(Exercise).props.onNext());
+  assert.ok(artFiles(renderer).includes("dock-rescue.png"));
+  assert.match(text(renderer), /A new friend is home/);
+  assert.equal(latest.players[0].runs.dock.completed, true);
   await act(async () => renderer.unmount());
 });

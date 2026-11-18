@@ -11,6 +11,7 @@ export const characters: Record<string, Poses> = {
     encouraging: require("../../assets/runtime/Coral/companion-coral-encouraging.png"),
     celebrate: require("../../assets/runtime/Coral/companion-coral-celebrate.png"),
     speaking: require("../../assets/runtime/Coral/companion-coral-speaking.png"),
+    resting: require("../../assets/runtime/Coral/companion-coral-resting.png"),
   },
   moon: {
     neutral: require("../../assets/runtime/Moon/companion-moon-neutral.png"),
@@ -25,6 +26,7 @@ export const characters: Record<string, Poses> = {
     neutral: require("../../assets/runtime/Sunny/companion-sunny-neutral.png"),
     happy: require("../../assets/runtime/Sunny/companion-sunny-happy.png"),
     thinking: require("../../assets/runtime/Sunny/companion-sunny-thinking.png"),
+    encouraging: require("../../assets/runtime/Sunny/companion-sunny-encouraging.png"),
     celebrate: require("../../assets/runtime/Sunny/companion-sunny-celebrate.png"),
     speaking: require("../../assets/runtime/Sunny/companion-sunny-speaking.png"),
     resting: require("../../assets/runtime/Sunny/companion-sunny-resting.png"),
@@ -111,8 +113,11 @@ export const navigation: Record<string, ImageSourcePropType> = {
 };
 
 export const artwork = {
+  wordmark: require("../../assets/runtime/brand/wordmark.png"),
   shell: require("../../assets/runtime/Badges and Rewards/shell-currency.png"),
   reward: require("../../assets/runtime/Badges and Rewards/reward-open.png"),
+  rewardClosed: require("../../assets/runtime/Badges and Rewards/reward-closed.png"),
+  journeyMap: require("../../assets/runtime/worlds/journey-map.png"),
   house: require("../../assets/runtime/Navigation/sanctuary-pet-house.png"),
   sky: require("../../assets/runtime/Scenery/sky.png"),
   ground: require("../../assets/runtime/Scenery/ground.png"),
@@ -121,12 +126,12 @@ export const artwork = {
 };
 
 export const badgeArtwork: Record<string, ImageSourcePropType> = {
-  "First rescue": require("../../assets/runtime/Badges and Rewards/badge-pet-care.png"),
-  "Cove explorer": require("../../assets/runtime/Badges and Rewards/badge-explorer.png"),
-  "Festival friend": require("../../assets/runtime/Badges and Rewards/badge-friendship.png"),
-  "Memory star": require("../../assets/runtime/Badges and Rewards/badge-learning-star.png"),
+  "First rescue": require("../../assets/runtime/Badges and Rewards/first-rescue.png"),
+  "Cove explorer": require("../../assets/runtime/Badges and Rewards/cove-explorer.png"),
+  "Festival friend": require("../../assets/runtime/Badges and Rewards/festival-friend.png"),
+  "Memory star": require("../../assets/runtime/Badges and Rewards/memory-star.png"),
   "World Voyager mastery": require("../../assets/runtime/Badges and Rewards/badge-explorer.png"),
-  "Sanctuary stylist": require("../../assets/runtime/Badges and Rewards/badge-pet-care.png"),
+  "Sanctuary stylist": require("../../assets/runtime/Badges and Rewards/sanctuary-stylist.png"),
 };
 
 const explorers: Record<string, ImageSourcePropType> = {
@@ -138,3 +143,132 @@ export function explorerArt(name: string, avatar?: "aubrey" | "lakelynn"): Image
   return explorers[avatar ?? name.toLowerCase().replace(/[^a-z]/g, "")];
 }
 
+
+export type WorldArtKind = "island" | "background" | "mission" | "rescue";
+export const worlds: Record<string, Record<WorldArtKind, ImageSourcePropType>> = {
+  dock: {
+    island: require("../../assets/runtime/worlds/dock-island.png"),
+    background: require("../../assets/runtime/worlds/dock-background.png"),
+    mission: require("../../assets/runtime/worlds/dock-mission.png"),
+    rescue: require("../../assets/runtime/worlds/dock-rescue.png"),
+  },
+  cafe: {
+    island: require("../../assets/runtime/worlds/cafe-island.png"),
+    background: require("../../assets/runtime/worlds/cafe-background.png"),
+    mission: require("../../assets/runtime/worlds/cafe-mission.png"),
+    rescue: require("../../assets/runtime/worlds/cafe-rescue.png"),
+  },
+  lagoon: {
+    island: require("../../assets/runtime/worlds/lagoon-island.png"),
+    background: require("../../assets/runtime/worlds/lagoon-background.png"),
+    mission: require("../../assets/runtime/worlds/lagoon-mission.png"),
+    rescue: require("../../assets/runtime/worlds/lagoon-rescue.png"),
+  },
+  market: {
+    island: require("../../assets/runtime/worlds/market-island.png"),
+    background: require("../../assets/runtime/worlds/market-background.png"),
+    mission: require("../../assets/runtime/worlds/market-mission.png"),
+    rescue: require("../../assets/runtime/worlds/market-rescue.png"),
+  },
+  park: {
+    island: require("../../assets/runtime/worlds/park-island.png"),
+    background: require("../../assets/runtime/worlds/park-background.png"),
+    mission: require("../../assets/runtime/worlds/park-mission.png"),
+    rescue: require("../../assets/runtime/worlds/park-rescue.png"),
+  },
+  festival: {
+    island: require("../../assets/runtime/worlds/festival-island.png"),
+    background: require("../../assets/runtime/worlds/festival-background.png"),
+    mission: require("../../assets/runtime/worlds/festival-mission.png"),
+    rescue: require("../../assets/runtime/worlds/festival-rescue.png"),
+  },
+  home: {
+    island: require("../../assets/runtime/worlds/home-island.png"),
+    background: require("../../assets/runtime/worlds/home-background.png"),
+    mission: require("../../assets/runtime/worlds/home-mission.png"),
+    rescue: require("../../assets/runtime/worlds/home-rescue.png"),
+  },
+  routine: {
+    island: require("../../assets/runtime/worlds/routine-island.png"),
+    background: require("../../assets/runtime/worlds/routine-background.png"),
+    mission: require("../../assets/runtime/worlds/routine-mission.png"),
+    rescue: require("../../assets/runtime/worlds/routine-rescue.png"),
+  },
+  travel: {
+    island: require("../../assets/runtime/worlds/travel-island.png"),
+    background: require("../../assets/runtime/worlds/travel-background.png"),
+    mission: require("../../assets/runtime/worlds/travel-mission.png"),
+    rescue: require("../../assets/runtime/worlds/travel-rescue.png"),
+  },
+  cooking: {
+    island: require("../../assets/runtime/worlds/cooking-island.png"),
+    background: require("../../assets/runtime/worlds/cooking-background.png"),
+    mission: require("../../assets/runtime/worlds/cooking-mission.png"),
+    rescue: require("../../assets/runtime/worlds/cooking-rescue.png"),
+  },
+  school: {
+    island: require("../../assets/runtime/worlds/school-island.png"),
+    background: require("../../assets/runtime/worlds/school-background.png"),
+    mission: require("../../assets/runtime/worlds/school-mission.png"),
+    rescue: require("../../assets/runtime/worlds/school-rescue.png"),
+  },
+  health: {
+    island: require("../../assets/runtime/worlds/health-island.png"),
+    background: require("../../assets/runtime/worlds/health-background.png"),
+    mission: require("../../assets/runtime/worlds/health-mission.png"),
+    rescue: require("../../assets/runtime/worlds/health-rescue.png"),
+  },
+  nature: {
+    island: require("../../assets/runtime/worlds/nature-island.png"),
+    background: require("../../assets/runtime/worlds/nature-background.png"),
+    mission: require("../../assets/runtime/worlds/nature-mission.png"),
+    rescue: require("../../assets/runtime/worlds/nature-rescue.png"),
+  },
+  community: {
+    island: require("../../assets/runtime/worlds/community-island.png"),
+    background: require("../../assets/runtime/worlds/community-background.png"),
+    mission: require("../../assets/runtime/worlds/community-mission.png"),
+    rescue: require("../../assets/runtime/worlds/community-rescue.png"),
+  },
+  stories: {
+    island: require("../../assets/runtime/worlds/stories-island.png"),
+    background: require("../../assets/runtime/worlds/stories-background.png"),
+    mission: require("../../assets/runtime/worlds/stories-mission.png"),
+    rescue: require("../../assets/runtime/worlds/stories-rescue.png"),
+  },
+  opinions: {
+    island: require("../../assets/runtime/worlds/opinions-island.png"),
+    background: require("../../assets/runtime/worlds/opinions-background.png"),
+    mission: require("../../assets/runtime/worlds/opinions-mission.png"),
+    rescue: require("../../assets/runtime/worlds/opinions-rescue.png"),
+  },
+  future: {
+    island: require("../../assets/runtime/worlds/future-island.png"),
+    background: require("../../assets/runtime/worlds/future-background.png"),
+    mission: require("../../assets/runtime/worlds/future-mission.png"),
+    rescue: require("../../assets/runtime/worlds/future-rescue.png"),
+  },
+  culture: {
+    island: require("../../assets/runtime/worlds/culture-island.png"),
+    background: require("../../assets/runtime/worlds/culture-background.png"),
+    mission: require("../../assets/runtime/worlds/culture-mission.png"),
+    rescue: require("../../assets/runtime/worlds/culture-rescue.png"),
+  },
+  solutions: {
+    island: require("../../assets/runtime/worlds/solutions-island.png"),
+    background: require("../../assets/runtime/worlds/solutions-background.png"),
+    mission: require("../../assets/runtime/worlds/solutions-mission.png"),
+    rescue: require("../../assets/runtime/worlds/solutions-rescue.png"),
+  },
+  reflection: {
+    island: require("../../assets/runtime/worlds/reflection-island.png"),
+    background: require("../../assets/runtime/worlds/reflection-background.png"),
+    mission: require("../../assets/runtime/worlds/reflection-mission.png"),
+    rescue: require("../../assets/runtime/worlds/reflection-rescue.png"),
+  },
+};
+
+/** Unknown chapters retain the caller’s existing fallback. */
+export function worldArt(id: string, kind: WorldArtKind): ImageSourcePropType | undefined {
+  return worlds[id]?.[kind];
+}

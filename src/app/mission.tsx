@@ -12,9 +12,9 @@ import {
 } from "../game/model";
 import { getMission } from "../game/content";
 import { Exercise } from "../components/Exercise";
-import { Burst, Mascot, Progress, Wallet } from "../components/Playful";
-import { petKind } from "../components/SanctuaryScene";
+import { Burst, Progress, Wallet } from "../components/Playful";
 import { Character } from "../components/Character";
+import { ChapterArtwork } from "../components/ChapterArtwork";
 export default function Mission() {
   const { id, mission = "dock" } = useLocalSearchParams<{
     id: string;
@@ -54,7 +54,7 @@ export default function Mission() {
     return (
       <Screen resetKey={`${mission}/${round}/${finished}`}>
         <Title>A new friend is home!</Title>
-        <Mascot mood="celebrate" mission={mission} kind={petKind(mission)} />
+        <ChapterArtwork mission={mission} kind="rescue" label={`${m.place}: ${m.pet} welcomed safely home`} />
         <Burst />
         <Wallet coins={p.coins} />
         <Body>
@@ -109,6 +109,7 @@ export default function Mission() {
         total={m.challenges.length}
         label="Rescue progress"
       />
+      {r.step === 0 && !r.solved && <ChapterArtwork mission={mission} kind="mission" compact label={`${m.place}: ${m.story}`} />}
       {q.finale && (
         <Card>
           <Title>Chapter finale</Title>

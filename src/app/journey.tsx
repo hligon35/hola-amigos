@@ -8,7 +8,8 @@ import { FeatureCard, PageHeading, SectionHeading } from "../components/CompactC
 import { colors, layout } from "../components/theme";
 import { LearningProgress } from "../components/LearningProgress";
 import { Wallet, Progress } from "../components/Playful";
-import { artwork, badgeArtwork, characterArt, navigation } from "../game/artwork";
+import { artwork, badgeArtwork, characterArt, navigation, worldArt } from "../game/artwork";
+import { ChapterArtwork } from "../components/ChapterArtwork";
 import { badges, claimDaily, dayKey, dueQuestions, runFor, unlocked } from "../game/model";
 import { missions } from "../game/content";
 import { nextAdventure } from "../game/navigation";
@@ -25,6 +26,7 @@ export default function Journey() {
   const run = next ? runFor(p, next.id) : undefined;
   const today = p.activity[dayKey()]?.length ?? 0;
   const claimed = p.dailyClaims.includes(dayKey());
+  const earnedBadges = badges(p);
   const due = dueQuestions(p).length;
   const trail = missions.filter((m) => m.difficulty === (next?.difficulty ?? p.unlockedDifficulties.at(-1)));
   const nearby = next ? trail.slice(Math.max(0, trail.indexOf(next) - 1), Math.max(0, trail.indexOf(next) - 1) + 3) : trail.slice(-3);
@@ -36,6 +38,7 @@ export default function Journey() {
       </View>
       <Card color={colors.cream}>
         <Text style={layout.eyebrow}>{next ? "YOUR NEXT ADVENTURE" : "YOUR LEARNING VOYAGE"}</Text>
+        {next && <ChapterArtwork mission={next.id} kind="background" compact label={`${next.place} chapter setting`} />}
         <View style={layout.row}>
           <View style={[layout.grow, { gap: 8 }]}>
             <Text accessibilityRole="header" style={styles.heroTitle}>{next?.title ?? "Keep your words growing."}</Text>
@@ -47,7 +50,10 @@ export default function Journey() {
           onPress={() => router.push(next ? { pathname: "/mission", params: { id, mission: next.id } } : { pathname: "/practice", params: { id } })} />
       </Card>
       <Card>
-        <Progress value={Math.min(today, save.settings.dailyGoal)} total={save.settings.dailyGoal} label="Today’s little quest" color="#84af80" />
+        <View style={layout.row}>
+          <Artwork source={claimed ? artwork.reward : artwork.rewardClosed} size={48} />
+          <View style={layout.grow}><Progress value={Math.min(today, save.settings.dailyGoal)} total={save.settings.dailyGoal} label="Today’s little quest" color="#84af80" /></View>
+        </View>
         {claimed ? <Text style={layout.small}>✓ Daily reward collected. Every little step counts.</Text>
           : today >= save.settings.dailyGoal && <Action label="Collect 10 shells" artwork={artwork.reward}
             onPress={() => update((v) => ({ ...v, players: v.players.map((x) => x.id === id ? claimDaily(x, v.settings.dailyGoal) : x) }))} />}
@@ -66,7 +72,7 @@ export default function Journey() {
           return <Pressable key={mission.id} accessibilityRole="button" accessibilityLabel={`Explore ${mission.place}`}
             style={[styles.world, mission.id === next?.id && { backgroundColor: colors.lavender, borderColor: "#b8a3dc" }]}
             onPress={() => router.push({ pathname: "/explore", params: { id, mission: mission.id } })}>
-            <Artwork source={characterArt(mission.id, "happy") ?? navigation.explore} size={55} />
+            <Artwork source={worldArt(mission.id, "island") ?? characterArt(mission.id, "happy") ?? navigation.explore} size={55} />
             <Text style={styles.worldName}>{mission.place}</Text><Text style={layout.small}>{complete ? "Rescued ✓" : mission.id === next?.id ? "Up next" : unlocked(p, mission.id) ? "Ready" : "Locked"}</Text>
           </Pressable>;
         })}
@@ -76,9 +82,16 @@ export default function Journey() {
         <Pressable accessibilityRole="button" style={styles.detailLink} onPress={() => setPanel("progress")}><Text style={styles.companionText}>Learning progress →</Text></Pressable>
       </View>
       <Sheet visible={panel !== null} title={panel === "badges" ? "Your little discoveries" : "Your learning voyage"} onClose={() => setPanel(null)}>
-        {panel === "badges" && (badges(p).length ? badges(p).map((badge) => <View key={badge} style={layout.row}>
-          <Artwork source={badgeArtwork[badge]} size={56} /><Text style={[layout.section, layout.grow]}>{badge}</Text>
-        </View>) : <Body>Your first badge is waiting at the dock.</Body>)}
+        {panel === "badges" && <>
+          {!earnedBadges.length && <Body>Your first badge is waiting at the dock.</Body>}
+          {Object.keys(badgeArtwork).map((badge) => {
+            const earned = earnedBadges.includes(badge);
+            return <View key={badge} style={layout.row}>
+              <Artwork source={badgeArtwork[badge]} tint={earned ? undefined : "#93899e"} size={56} />
+              <View style={layout.grow}><Text style={layout.section}>{badge}</Text><Text style={layout.small}>{earned ? "Earned" : "Still to discover"}</Text></View>
+            </View>;
+          })}
+        </>}
         {panel === "progress" && <LearningProgress player={p} />}
       </Sheet>
     </Screen>

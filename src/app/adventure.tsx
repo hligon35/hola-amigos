@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { Action, Body, Card, Screen, Title } from "../components/ui";
 import { useGame } from "../game/store";
 import { chooseStory, storyChapters, storyReady } from "../game/adventure";
+import { ChapterArtwork } from "../components/ChapterArtwork";
 export default function Adventure() {
   const { id, mission = "dock" } = useLocalSearchParams<{
     id: string;
@@ -35,6 +36,7 @@ export default function Adventure() {
       {chapter && (
         <Card>
           <Title>{chapter.title}</Title>
+          <ChapterArtwork mission={mission} kind={step === 3 ? "rescue" : "mission"} label={`${chapter.place}: ${step === 3 ? "discovery complete" : "friendship adventure"}`} />
           <Body>{chapter.opening}</Body>
           {!storyReady(p, mission) ? (
             <Body>
