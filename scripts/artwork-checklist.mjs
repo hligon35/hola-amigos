@@ -176,7 +176,7 @@ for (const id of ["adventure", "practice", "sanctuary", "family", "settings"])
   );
 for (const [id, label, size, fmt] of [
   ["logo-mark", "Original brand symbol", "1024×1024", "SVG"],
-  ["wordmark", "¡Hola, Amigos! wordmark", "1600×600", "SVG"],
+  ["wordmark", "HolaVerse wordmark", "1600×600", "SVG"],
   [
     "splash-emblem",
     "Centered splash/loading emblem",
@@ -234,7 +234,7 @@ const vocabulary = missions
   .join("\n\n");
 await writeFile(
   "docs/ARTWORK.md",
-  `# Hola Amigos — complete artwork brief\n\nThis is the production artwork checklist for the implemented six-chapter app. No custom images have been generated or connected yet. Current faces, islands, particles, progress bars, and slots use code-drawn placeholders. Proposed paths in the CSV are delivery targets, not files the runtime already loads.\n\nThe manifest contains **${assets.length} export deliverables**. Export variants and platform derivatives are not all separate original drawings. Reuse character rigs, scene layers, crops, and palettes.\n\n| Group | Export entries |\n|---|---:|\n${Object.entries(
+  `# HolaVerse — complete artwork brief\n\nThis is the production artwork checklist for the implemented six-chapter app. No custom images have been generated or connected yet. Current faces, islands, particles, progress bars, and slots use code-drawn placeholders. Proposed paths in the CSV are delivery targets, not files the runtime already loads.\n\nThe manifest contains **${assets.length} export deliverables**. Export variants and platform derivatives are not all separate original drawings. Reuse character rigs, scene layers, crops, and palettes.\n\n| Group | Export entries |\n|---|---:|\n${Object.entries(
     counts,
   )
     .map(([k, v]) => `| ${k} | ${v} |`)

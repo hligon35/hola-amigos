@@ -16,6 +16,7 @@ import { Character } from "./Character";
 export function Exercise({
   q,
   name,
+  companion,
   guided,
   solved = false,
   onAnswer,
@@ -27,6 +28,7 @@ export function Exercise({
 }: {
   q: Challenge;
   name: string;
+  companion?: string;
   guided: boolean;
   solved?: boolean;
   onAnswer: (correct: boolean, helped: boolean) => void;
@@ -282,6 +284,7 @@ export function Exercise({
           key={`${q.id}-${feedback}`}
           event={correct ? "correct" : feedback ? "retry" : "welcome"}
           mission={mission}
+          companion={companion}
         />
       )}
     </View>

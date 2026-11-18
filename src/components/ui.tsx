@@ -1,3 +1,6 @@
+import { Artwork } from "./Artwork";
+import { navigation } from "../game/artwork";
+import type { ImageSourcePropType } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Enter } from "./Playful";
 import type { ReactNode } from "react";
@@ -59,7 +62,9 @@ export function Action({
   secondary = false,
   tone = "neutral",
   icon,
+  artwork,
 }: {
+  artwork?: ImageSourcePropType;
   label: string;
   onPress: () => void;
   disabled?: boolean;
@@ -109,7 +114,9 @@ export function Action({
       ]}
     >
       <View style={s.buttonRow}>
-        {!!glyph && <MaterialIcons name={glyph} size={22} color={textColor} />}
+        {artwork || (icon && navigation[icon]) ? (
+          <Artwork source={(artwork ?? navigation[icon!])} size={40} />
+        ) : !!glyph && <MaterialIcons name={glyph} size={22} color={textColor} />}
         <Text style={[s.buttonText, { color: textColor }]}>{label}</Text>
       </View>
     </Pressable>

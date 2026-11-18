@@ -53,7 +53,8 @@ function PetCard({
       <Card color="#fffaf0">
         <Mascot
           kind={petKind(pet.mission)}
-          mood={answer.startsWith("¡Gracias") ? "celebrate" : "happy"}
+          mission={pet.mission}
+          mood={answer.startsWith("¡Gracias") ? (lastChoice === "Descansar" ? "resting" : "celebrate") : answer ? "encouraging" : activity ? "thinking" : "happy"}
         />
         <Title>{pet.name}</Title>
         <PetTraining player={p} mission={pet.mission} change={change} />
@@ -236,7 +237,7 @@ export default function Sanctuary() {
         onSelect={setSelectedPet}
         onDecorate={() => setShop((v) => !v)}
       />
-      <Character event="care" />
+      <Character event="care" companion={p.companion} />
       {!p.pets.length && (
         <Card>
           <Body>

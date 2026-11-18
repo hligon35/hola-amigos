@@ -1,7 +1,7 @@
 {
  "id": "/",
- "name": "¡Hola, Amigos!",
- "short_name": "Hola Amigos",
+ "name": "HolaVerse",
+ "short_name": "HolaVerse",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",

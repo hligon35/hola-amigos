@@ -53,7 +53,7 @@ export default function Mission() {
     return (
       <Screen>
         <Title>A new friend is home!</Title>
-        <Mascot mood="celebrate" />
+        <Mascot mood="celebrate" companion={p.companion} />
         <Burst />
         <Wallet coins={p.coins} />
         <Body>
@@ -63,6 +63,7 @@ export default function Mission() {
         </Body>
         <Character
           event="rescue"
+          pet
           mission={mission}
           character={
             m.pet.includes("kitten") || m.pet === "Kitten"
@@ -126,6 +127,7 @@ export default function Mission() {
             : "Continue"
         }
         name={p.name}
+        companion={p.companion}
         guided={p.guided}
         solved={r.solved}
         mission={mission}

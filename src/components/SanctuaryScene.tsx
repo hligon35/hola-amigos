@@ -1,5 +1,7 @@
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { artwork } from "../game/artwork";
+import { Artwork } from "./Artwork";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Pressable, Text, View } from "react-native";
 import { Mascot } from "./Playful";
 import type { Player } from "../game/model";
 import { getMission, items } from "../game/content";
@@ -38,11 +40,21 @@ export function SanctuaryScene({
       <View
         style={{
           backgroundColor: "#d3ecf5",
+          overflow: "hidden",
           padding: 20,
           borderRadius: 20,
           gap: 12,
         }}
       >
+        <View pointerEvents="none" accessible={false}
+          style={{ height: 170, borderRadius: 16, overflow: "hidden" }}>
+          <Image source={artwork.sky} resizeMode="cover" style={StyleSheet.absoluteFill} />
+          <Image source={artwork.ground} resizeMode="cover" style={StyleSheet.absoluteFill} />
+          <View style={{ alignItems: "center", paddingTop: 18 }}>
+            <Artwork source={artwork.house} size={140} />
+          </View>
+          <Image source={artwork.foreground} resizeMode="cover" style={StyleSheet.absoluteFill} />
+        </View>
         <Text style={{ fontSize: 20, fontWeight: "800", color: "#22546a" }}>
           Home, sweet sanctuary
         </Text>
@@ -75,7 +87,7 @@ export function SanctuaryScene({
                 gap: 8,
               }}
             >
-              <Mascot small kind={petKind(p.mission)} />
+              <Mascot small kind={petKind(p.mission)} mission={p.mission} />
               <Text
                 style={{
                   fontSize: 15,

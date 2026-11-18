@@ -1,4 +1,4 @@
-# Hola Amigos — complete artwork brief
+# HolaVerse — complete artwork brief
 
 This is the production artwork checklist for the implemented six-chapter app. No custom images have been generated or connected yet. Current faces, islands, particles, progress bars, and slots use code-drawn placeholders. Proposed paths in the CSV are delivery targets, not files the runtime already loads.
 

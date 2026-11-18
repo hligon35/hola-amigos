@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "\u00a1Hola, Amigos!",
+    "name": "HolaVerse",
     "slug": "hola-amigos",
     "version": "0.3.0",
     "orientation": "default",
@@ -17,7 +17,7 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Allow Hola Amigos to record your voice for optional local speaking practice.",
+          "microphonePermission": "Allow HolaVerse to record your voice for optional local speaking practice.",
           "recordAudioAndroid": true,
           "enableBackgroundRecording": false,
           "enableBackgroundPlayback": false
@@ -27,7 +27,7 @@
     "scheme": "hola-amigos",
     "web": {
       "output": "single",
-      "name": "\u00a1Hola, Amigos!",
+      "name": "HolaVerse",
       "favicon": "./public/favicon-48.png"
     },
     "runtimeVersion": {
@@ -55,6 +55,6 @@
         "android.permission.MODIFY_AUDIO_SETTINGS"
       ]
     },
-    "icon": "./assets/favicon.png"
+    "icon": "./assets/app-icon.png"
   }
 }

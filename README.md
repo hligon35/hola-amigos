@@ -1,4 +1,6 @@
-# ¡Hola, Amigos!
+# HolaVerse
+
+HolaVerse is the app display name. The repository/package name remains `hola-amigos`. The existing Expo slug, deep-link scheme, iOS bundle identifier, hosting configuration and saved-progress key retain their original identifiers for continuity.
 
 A modular three-difficulty Spanish pet-rescue learning adventure for iPhone, iPad, and the web. Built with Expo 58, React Native, Expo Router, TypeScript, and a Cloudflare Worker.
 
