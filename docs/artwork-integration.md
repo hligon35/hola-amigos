@@ -28,3 +28,9 @@ Run `npm run artwork:prepare` after adding referenced source files. Artwork test
 
 `node scripts/generate-icons.mjs` preserves the source `assets/favicon.png`, extends its purple background into the former white outer corners and increases the composition by 6%. It writes an opaque square 1024px `assets/app-icon.png` for Expo plus the favicon, Apple touch and 192/512px PWA exports. Platform masks supply rounded corners. Re-run the generator when the original brand source changes. Native launcher icon changes require a new app build.
 
+
+## Voice integration (November 18, 2026)
+
+Character speech now uses explicit offline speech profiles for the three selectable companions and the puppy, kitten and keeper roles. The game chooses installed operating-system voices deterministically, falling back to the device default when a matching voice is unavailable. Spanish conversations select two available Spanish voices when possible; voice variety depends on the device. Audio can be stopped and stale callbacks are ignored after replay changes. The optional speaking studio remains device-local. These are **synthetic device TTS voices**, not newly produced or approved custom character recordings, and there is no child voice cloning.
+
+Artwork gaps remain: the market keeper's speaking and resting PNG masters are not present; the neutral identity-preserving fallback remains active. The original lesson vocabulary/activity and equipment export manifest should be reconciled against actual runtime uses before declaring full artwork completion. New or updated illustrations need visual review on physical devices, and native speech/microphone playback requires iPhone/iPad testing. No device tests or full production asset acceptance were performed as part of this source-only update.
