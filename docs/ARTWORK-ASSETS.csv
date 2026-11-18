@@ -160,7 +160,7 @@ group,id,path,description,size,format,source
 "navigation","family","assets/art/navigation/family.svg","family tab icon; active/inactive colors are runtime tints","24/32 viewBox","SVG","Original illustration"
 "navigation","settings","assets/art/navigation/settings.svg","settings tab icon; active/inactive colors are runtime tints","24/32 viewBox","SVG","Original illustration"
 "brand","logo-mark","assets/art/brand/logo-mark.svg","Original brand symbol","1024×1024","SVG","Original design"
-"brand","wordmark","assets/art/brand/wordmark.svg","¡Hola, Amigos! wordmark","1600×600","SVG","Original design"
+"brand","wordmark","assets/art/brand/wordmark.svg","HolaVerse wordmark","1600×600","SVG","Original design"
 "brand","splash-emblem","assets/art/brand/splash-emblem.png","Centered splash/loading emblem","1024×1024","PNG/WebP alpha","Original design"
 "brand","app-icon","assets/art/brand/app-icon.png","iOS app icon, opaque square, no baked rounded corners","1024×1024","PNG","Derivative from approved brand master"
 "brand","pwa-192","assets/art/brand/pwa-192.png","Web app icon","192×192","PNG","Derivative from approved brand master"

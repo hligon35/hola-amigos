@@ -27,7 +27,7 @@ function Navigation() {
         headerShadowVisible: false,
         headerBackButtonDisplayMode: "minimal",
         contentStyle: { backgroundColor: "#f5f1fc" },
-        title: "¡Hola, Amigos!",
+        title: "HolaVerse",
       }}
     />
   );

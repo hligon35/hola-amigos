@@ -20,7 +20,7 @@ npm run eas:setup
 npm run eas:verify
 ```
 
-Choose the Expo account that should own Hola Amigos. Setup links or creates the real Expo project and writes `extra.eas.projectId` and `updates.url` into `app.json`. Retain the fingerprint runtime policy. Commit those non-secret project settings after setup so builds and updates share the same project identity. The preflight fails clearly until that real configuration exists.
+Choose the Expo account that should own HolaVerse. Setup links or creates the real Expo project and writes `extra.eas.projectId` and `updates.url` into `app.json`. Retain the fingerprint runtime policy. Commit those non-secret project settings after setup so builds and updates share the same project identity. The preflight fails clearly until that real configuration exists.
 
 ## Register each iPhone and iPad, then build
 
