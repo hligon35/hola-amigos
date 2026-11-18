@@ -1,0 +1,17 @@
+{
+  "id": "stars-thumbnail",
+  "path": "assets/Artwork/equipment/stars-thumbnail.png",
+  "width": 512,
+  "height": 512,
+  "sha256": "998e0f84775225659f689089a6a036f4d3cc61eddb4d97368a1bda42c8c6a715",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-e349f107-698a-48a7-bd3a-cc0228ec702e.png",
+  "sourceWidth": 1402,
+  "sourceHeight": 1122,
+  "sourceSha256": "e8c6047563ad68b3453571679c39d9019ddbdab51e876496915bd233b6867f9d",
+  "prompt": "One individual original HolaVerse 2D production asset matching reference: clean rounded plum outlines, gentle cel shading, warm coral, teal, lavender and gold. One isolated starry scarf accessory, lavender cloth with simple gold five-point stars and teal tips, gentle wrap and two short ends. Shop item, no character or mannequin. Transparent background with actual alpha. No text, checkerboard, watermark, contact sheet, environment or interface. Entire subject with 10 percent breathing room.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

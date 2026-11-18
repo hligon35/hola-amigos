@@ -1,5 +1,7 @@
 # HolaVerse world artwork and voice handoff
 
+**Completion update — November 18, 2026:** All 255 static export entries are now delivered, including the 86 non-world gaps. The current paths and checksums are in `assets/Artwork/catalog.json`; see [COMPLETION.md](COMPLETION.md). The comparison below is the original baseline audit.
+
 This package covers all 20 current chapters with 81 world PNGs. See Production-Status.md for the saved count and validation-report.json for completed file checks.
 
 ## Review

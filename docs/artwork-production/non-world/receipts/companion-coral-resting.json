@@ -1,0 +1,14 @@
+{
+  "id": "companion-coral-resting",
+  "path": "assets/Artwork/Coral/companion-coral-resting.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "dbeb782051edd007d85964c53ab81fc16fbaf2a654c8dd95701985c2b56c199c",
+  "mode": "existing",
+  "recipe": 2,
+  "sourceFile": "assets/Artwork/Coral/companion-coral-resting.png",
+  "sourceWidth": 1024,
+  "sourceHeight": 1024,
+  "sourceSha256": "dbeb782051edd007d85964c53ab81fc16fbaf2a654c8dd95701985c2b56c199c",
+  "note": "Existing production asset found during final current-repository check; preserved or dimension-normalized without changing its illustration."
+}

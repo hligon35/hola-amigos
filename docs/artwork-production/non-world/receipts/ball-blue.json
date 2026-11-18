@@ -1,0 +1,15 @@
+{
+  "id": "ball-blue",
+  "path": "assets/Artwork/vocabulary/ball-blue.png",
+  "width": 768,
+  "height": 768,
+  "sha256": "c8d44d39f6fe8e6b94136c84deea3b97352eb40d9dc25963109e5c2f77b3245a",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-0fb0c2bb-0e3f-4a96-9e7d-035e0cf87ee4.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "4cac22a6d427fcbff97978fa488aedd81df734fb8a6dcadf797b7e7b993a6520",
+  "prompt": "One single plain solid blue rubber toy ball for a Spanish color vocabulary lesson. A simple round sphere entirely blue, with a small white curved shine and darker blue cel shading. Clean dark plum outer outline. IMPORTANT: plain unpatterned monochromatic ball, no bands, no stars, no gold trim, no symbols, no other hue on the surface, no ornament, no stand. The color blue must be unambiguous. Original rounded 2D HolaVerse cartoon style. Transparent background with actual alpha, centered circle, 10 percent margin, no words or watermarks. Individual 768 square production asset.",
+  "references": []
+}

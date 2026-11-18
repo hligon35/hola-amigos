@@ -1,0 +1,18 @@
+{
+  "id": "rest",
+  "path": "assets/Artwork/activities/rest.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "22909b30376860d43728ba14fe909bfd38360274bf0a1dd080bbc8a1ba06dc63",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-cac83831-f742-4ef7-a218-8df32888d807.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "cc3131290fd5c9f48a8944be58056a711ea0e76868dec0cba0b6a750d9b527a7",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. Approved Coral curled up peacefully on a simple lavender cushion, eyes closed and gentle smile. No sleep letters or symbols. Export target 1024 by 1024.",
+  "references": [
+    "existing-style-reference.png",
+    "companion-coral-neutral.png"
+  ]
+}

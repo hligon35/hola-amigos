@@ -1,0 +1,17 @@
+{
+  "id": "bubble",
+  "path": "assets/Artwork/vocabulary/bubble.png",
+  "width": 768,
+  "height": 768,
+  "sha256": "ef6b5a9781d0a49201109db96aaa51452c52a0653d54640f21ee4fd429e0e804",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-74340f2e-41ca-4c82-be5c-b0de4ed97705.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "11f3446488d6343ee7be5d2ff85c547c2360818bd27fec43fb179ac73de0600c",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. One large translucent iridescent soap bubble with a delicate teal-lavender outline and clear white highlights, transparent interior and background, no cluster. Export target 768 by 768.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "splash-emblem",
+  "path": "assets/Artwork/brand/splash-emblem.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "820f4ee32e473a82ea999500f6333fc5431b187b90d9a43f4ca33e32c5315ea2",
+  "mode": "derive",
+  "recipe": 2,
+  "sourceFile": "logo-mark.svg",
+  "sourceSha256": "dd6ea4a699e890c41c914b161f24c6dd3d0dc910742561e6ddfc85bcd9610265",
+  "note": "Transparent splash derivative of the editable vector brand mark."
+}

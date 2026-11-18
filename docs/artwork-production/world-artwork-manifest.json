@@ -8,25 +8,25 @@
       "difficulty": "beginner",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/dock-background.png",
+          "path": "assets/Artwork/worlds/dock-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/dock-island.png",
+          "path": "assets/Artwork/worlds/dock-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/dock-mission.png",
+          "path": "assets/Artwork/worlds/dock-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/dock-rescue.png",
+          "path": "assets/Artwork/worlds/dock-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -39,25 +39,25 @@
       "difficulty": "beginner",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/cafe-background.png",
+          "path": "assets/Artwork/worlds/cafe-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/cafe-island.png",
+          "path": "assets/Artwork/worlds/cafe-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/cafe-mission.png",
+          "path": "assets/Artwork/worlds/cafe-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/cafe-rescue.png",
+          "path": "assets/Artwork/worlds/cafe-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -70,25 +70,25 @@
       "difficulty": "beginner",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/lagoon-background.png",
+          "path": "assets/Artwork/worlds/lagoon-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/lagoon-island.png",
+          "path": "assets/Artwork/worlds/lagoon-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/lagoon-mission.png",
+          "path": "assets/Artwork/worlds/lagoon-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/lagoon-rescue.png",
+          "path": "assets/Artwork/worlds/lagoon-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -101,25 +101,25 @@
       "difficulty": "beginner",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/market-background.png",
+          "path": "assets/Artwork/worlds/market-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/market-island.png",
+          "path": "assets/Artwork/worlds/market-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/market-mission.png",
+          "path": "assets/Artwork/worlds/market-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/market-rescue.png",
+          "path": "assets/Artwork/worlds/market-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -132,25 +132,25 @@
       "difficulty": "beginner",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/park-background.png",
+          "path": "assets/Artwork/worlds/park-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/park-island.png",
+          "path": "assets/Artwork/worlds/park-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/park-mission.png",
+          "path": "assets/Artwork/worlds/park-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/park-rescue.png",
+          "path": "assets/Artwork/worlds/park-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -163,25 +163,25 @@
       "difficulty": "beginner",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/festival-background.png",
+          "path": "assets/Artwork/worlds/festival-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/festival-island.png",
+          "path": "assets/Artwork/worlds/festival-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/festival-mission.png",
+          "path": "assets/Artwork/worlds/festival-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/festival-rescue.png",
+          "path": "assets/Artwork/worlds/festival-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -194,25 +194,25 @@
       "difficulty": "beginner",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/home-background.png",
+          "path": "assets/Artwork/worlds/home-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/home-island.png",
+          "path": "assets/Artwork/worlds/home-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/home-mission.png",
+          "path": "assets/Artwork/worlds/home-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/home-rescue.png",
+          "path": "assets/Artwork/worlds/home-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -225,25 +225,25 @@
       "difficulty": "beginner",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/routine-background.png",
+          "path": "assets/Artwork/worlds/routine-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/routine-island.png",
+          "path": "assets/Artwork/worlds/routine-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/routine-mission.png",
+          "path": "assets/Artwork/worlds/routine-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/routine-rescue.png",
+          "path": "assets/Artwork/worlds/routine-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -256,25 +256,25 @@
       "difficulty": "intermediate",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/travel-background.png",
+          "path": "assets/Artwork/worlds/travel-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/travel-island.png",
+          "path": "assets/Artwork/worlds/travel-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/travel-mission.png",
+          "path": "assets/Artwork/worlds/travel-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/travel-rescue.png",
+          "path": "assets/Artwork/worlds/travel-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -287,25 +287,25 @@
       "difficulty": "intermediate",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/cooking-background.png",
+          "path": "assets/Artwork/worlds/cooking-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/cooking-island.png",
+          "path": "assets/Artwork/worlds/cooking-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/cooking-mission.png",
+          "path": "assets/Artwork/worlds/cooking-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/cooking-rescue.png",
+          "path": "assets/Artwork/worlds/cooking-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -318,25 +318,25 @@
       "difficulty": "intermediate",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/school-background.png",
+          "path": "assets/Artwork/worlds/school-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/school-island.png",
+          "path": "assets/Artwork/worlds/school-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/school-mission.png",
+          "path": "assets/Artwork/worlds/school-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/school-rescue.png",
+          "path": "assets/Artwork/worlds/school-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -349,25 +349,25 @@
       "difficulty": "intermediate",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/health-background.png",
+          "path": "assets/Artwork/worlds/health-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/health-island.png",
+          "path": "assets/Artwork/worlds/health-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/health-mission.png",
+          "path": "assets/Artwork/worlds/health-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/health-rescue.png",
+          "path": "assets/Artwork/worlds/health-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -380,25 +380,25 @@
       "difficulty": "intermediate",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/nature-background.png",
+          "path": "assets/Artwork/worlds/nature-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/nature-island.png",
+          "path": "assets/Artwork/worlds/nature-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/nature-mission.png",
+          "path": "assets/Artwork/worlds/nature-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/nature-rescue.png",
+          "path": "assets/Artwork/worlds/nature-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -411,25 +411,25 @@
       "difficulty": "intermediate",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/community-background.png",
+          "path": "assets/Artwork/worlds/community-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/community-island.png",
+          "path": "assets/Artwork/worlds/community-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/community-mission.png",
+          "path": "assets/Artwork/worlds/community-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/community-rescue.png",
+          "path": "assets/Artwork/worlds/community-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -442,25 +442,25 @@
       "difficulty": "advanced",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/stories-background.png",
+          "path": "assets/Artwork/worlds/stories-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/stories-island.png",
+          "path": "assets/Artwork/worlds/stories-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/stories-mission.png",
+          "path": "assets/Artwork/worlds/stories-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/stories-rescue.png",
+          "path": "assets/Artwork/worlds/stories-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -473,25 +473,25 @@
       "difficulty": "advanced",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/opinions-background.png",
+          "path": "assets/Artwork/worlds/opinions-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/opinions-island.png",
+          "path": "assets/Artwork/worlds/opinions-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/opinions-mission.png",
+          "path": "assets/Artwork/worlds/opinions-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/opinions-rescue.png",
+          "path": "assets/Artwork/worlds/opinions-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -504,25 +504,25 @@
       "difficulty": "advanced",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/future-background.png",
+          "path": "assets/Artwork/worlds/future-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/future-island.png",
+          "path": "assets/Artwork/worlds/future-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/future-mission.png",
+          "path": "assets/Artwork/worlds/future-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/future-rescue.png",
+          "path": "assets/Artwork/worlds/future-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -535,25 +535,25 @@
       "difficulty": "advanced",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/culture-background.png",
+          "path": "assets/Artwork/worlds/culture-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/culture-island.png",
+          "path": "assets/Artwork/worlds/culture-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/culture-mission.png",
+          "path": "assets/Artwork/worlds/culture-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/culture-rescue.png",
+          "path": "assets/Artwork/worlds/culture-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -566,25 +566,25 @@
       "difficulty": "advanced",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/solutions-background.png",
+          "path": "assets/Artwork/worlds/solutions-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/solutions-island.png",
+          "path": "assets/Artwork/worlds/solutions-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/solutions-mission.png",
+          "path": "assets/Artwork/worlds/solutions-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/solutions-rescue.png",
+          "path": "assets/Artwork/worlds/solutions-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -597,25 +597,25 @@
       "difficulty": "advanced",
       "assets": {
         "background": {
-          "path": "assets/art/worlds/reflection-background.png",
+          "path": "assets/Artwork/worlds/reflection-background.png",
           "status": "exported",
           "size": "2732×2048",
           "transparent": false
         },
         "island": {
-          "path": "assets/art/worlds/reflection-island.png",
+          "path": "assets/Artwork/worlds/reflection-island.png",
           "status": "exported",
           "size": "1024×1024",
           "transparent": true
         },
         "mission": {
-          "path": "assets/art/worlds/reflection-mission.png",
+          "path": "assets/Artwork/worlds/reflection-mission.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
         },
         "rescue": {
-          "path": "assets/art/worlds/reflection-rescue.png",
+          "path": "assets/Artwork/worlds/reflection-rescue.png",
           "status": "exported",
           "size": "1600×1200",
           "transparent": true
@@ -627,7 +627,7 @@
     "id": "journey-map",
     "group": "worlds",
     "type": "map",
-    "path": "assets/art/worlds/journey-map.png",
+    "path": "assets/Artwork/worlds/journey-map.png",
     "size": "2048×4096",
     "transparent": false,
     "status": "exported",

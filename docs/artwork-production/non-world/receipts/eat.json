@@ -1,0 +1,18 @@
+{
+  "id": "eat",
+  "path": "assets/Artwork/activities/eat.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "a550834ad07b24a3c83e502d25b66e325bdd7f4f7a147e7436068fba7e0a2a04",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-87875329-ef20-412a-bcfa-8484566cf215.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "9988e031da29fcf21e028383ad4b4567827e479bb0ab6eb93cf515de152da020",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. Approved cafe kitten enjoying a small bowl of pet kibble, muzzle near the bowl, one clear eating action, no human cutlery. Export target 1024 by 1024.",
+  "references": [
+    "existing-style-reference.png",
+    "pet-cafe-neutral.png"
+  ]
+}

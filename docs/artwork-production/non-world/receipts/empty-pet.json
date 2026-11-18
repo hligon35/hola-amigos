@@ -1,0 +1,17 @@
+{
+  "id": "empty-pet",
+  "path": "assets/Artwork/Scenery/empty-pet.png",
+  "width": 512,
+  "height": 512,
+  "sha256": "a419f0097e9ca9ca9e63350da7cf64fc18617e227f0885f453ad4866ac4791ab",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-2693a221-bdfa-4a18-9d87-3d5788caaaca.png",
+  "sourceWidth": 1312,
+  "sourceHeight": 1199,
+  "sourceSha256": "7290bcea7c87afd906467a48679c155b01535aadd1a01c29b58e9c5f6da98d10",
+  "prompt": "One individual original HolaVerse 2D production asset, matching image1 style: clean rounded plum outlines, gentle cel shading, warm coral, teal, lavender and gold. A friendly simple lavender silhouette of a seated generic puppy with rounded ears and curled tail. No facial features, no question mark. Soft lavender fill and darker lavender outline for an empty pet slot. Preserve reference identity, proportions and colors. Transparent background with actual alpha. No words, labels, checkerboard, watermarks, contact sheet, environment or interface. Whole subject with 10 percent breathing room.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

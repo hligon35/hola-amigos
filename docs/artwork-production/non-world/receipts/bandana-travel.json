@@ -1,0 +1,12 @@
+{
+  "id": "bandana-travel",
+  "path": "assets/Artwork/equipment/bandana-travel.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "7549064e9baef4d51b5047f59540d055783228afb8d158423d8c283621665e2c",
+  "mode": "reuse",
+  "recipe": 2,
+  "reusedFrom": "bandana-dock",
+  "sourceSha256": "7549064e9baef4d51b5047f59540d055783228afb8d158423d8c283621665e2c",
+  "note": "Same approved species, same neutral-pose canvas and attachment coordinates."
+}

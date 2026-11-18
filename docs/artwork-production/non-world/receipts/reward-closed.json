@@ -1,0 +1,14 @@
+{
+  "id": "reward-closed",
+  "path": "assets/Artwork/exports/rewards/reward-closed.png",
+  "width": 512,
+  "height": 512,
+  "sha256": "0f366bc30fd61a5da07d07276dc95dd6dea73206eceed8fe3941e2af0dea11f0",
+  "mode": "existing",
+  "recipe": 2,
+  "sourceFile": "assets/Artwork/Badges and Rewards/reward-closed.png",
+  "sourceWidth": 1024,
+  "sourceHeight": 1024,
+  "sourceSha256": "271c286dce363754b88307d33b6e280295b94c1783baed968ae12539d411e49f",
+  "note": "Existing production asset found during final current-repository check; preserved or dimension-normalized without changing its illustration."
+}

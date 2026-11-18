@@ -1,0 +1,10 @@
+{
+  "id": "logo-mark",
+  "path": "assets/Artwork/brand/logo-mark.svg",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "dd6ea4a699e890c41c914b161f24c6dd3d0dc910742561e6ddfc85bcd9610265",
+  "mode": "vector",
+  "recipe": 2,
+  "note": "Editable native SVG planet-and-speech-bubble mark, matching the current approved app-icon concept; no embedded raster."
+}

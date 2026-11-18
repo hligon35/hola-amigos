@@ -1,0 +1,694 @@
+{
+  "validated": 86,
+  "planned": 86,
+  "results": [
+    {
+      "id": "companion-coral-resting",
+      "path": "assets/Artwork/Coral/companion-coral-resting.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "dbeb782051edd007d85964c53ab81fc16fbaf2a654c8dd95701985c2b56c199c"
+    },
+    {
+      "id": "companion-sunny-encouraging",
+      "path": "assets/Artwork/Sunny/companion-sunny-encouraging.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "94623400b12e1fadde05825ef0c0a0f096db1ad2fda2f34a8ea9e2ef7a8f019c"
+    },
+    {
+      "id": "keeper-speaking",
+      "path": "assets/Artwork/Market Keeper/task-10/keeper-speaking.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "586a2ebebbb8b0a89504948ff69afdda4cccea1fe8fc0c6a57fee16f8c105426"
+    },
+    {
+      "id": "keeper-resting",
+      "path": "assets/Artwork/Market Keeper/task-10/keeper-resting.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "eb665386cd8d6afc21e85ac844ddd74e51d8a3cbb1e552697d48841b7e972a7c"
+    },
+    {
+      "id": "empty-pet",
+      "path": "assets/Artwork/Scenery/empty-pet.png",
+      "width": 512,
+      "height": 512,
+      "hasAlpha": true,
+      "sha256": "a419f0097e9ca9ca9e63350da7cf64fc18617e227f0885f453ad4866ac4791ab"
+    },
+    {
+      "id": "cozy-bed",
+      "path": "assets/Artwork/equipment/cozy-bed.png",
+      "width": 1024,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "f4fb23091ce328159af7440b20bfd30f787680c16b9eed82663f2dcb219cf2e9"
+    },
+    {
+      "id": "ocean-bed",
+      "path": "assets/Artwork/equipment/ocean-bed.png",
+      "width": 1024,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "00bca96b09d55c8b1530943c165eb71f22bf81c688626e7f2bff4062bd221773"
+    },
+    {
+      "id": "sunny-bed",
+      "path": "assets/Artwork/equipment/sunny-bed.png",
+      "width": 1024,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "214636d0a9c26b6437cb8febad9e88a4dcafffb8f1a46d0349021200a91bc0ec"
+    },
+    {
+      "id": "garden",
+      "path": "assets/Artwork/equipment/garden.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "adbbb252bb08b20a50bb60334b79afb4afa4fa2d0e9fa2aa78cd36aa80bff664"
+    },
+    {
+      "id": "castle",
+      "path": "assets/Artwork/equipment/castle.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "9ac2b8049641aaaaa6e7b34dd16168e19c66082e7eba65bdf6702032790d5528"
+    },
+    {
+      "id": "bandana-thumbnail",
+      "path": "assets/Artwork/equipment/bandana-thumbnail.png",
+      "width": 512,
+      "height": 512,
+      "hasAlpha": true,
+      "sha256": "e37006d535b091807ac23f4e7078b2207964c9f4e3c3895b533f7f0121f34b0d"
+    },
+    {
+      "id": "bandana-dock",
+      "path": "assets/Artwork/equipment/bandana-dock.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "7549064e9baef4d51b5047f59540d055783228afb8d158423d8c283621665e2c"
+    },
+    {
+      "id": "bandana-cafe",
+      "path": "assets/Artwork/equipment/bandana-cafe.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "e28ffa455d1a51169e17b260f50b03e473e878e74a21c29583ecbb73a153a6e5"
+    },
+    {
+      "id": "bandana-lagoon",
+      "path": "assets/Artwork/equipment/bandana-lagoon.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "3b24ac2ee91c712419cd51a2e510120390ca7aa1eadfd0e0a2ed56cdafbe94f4"
+    },
+    {
+      "id": "bandana-market",
+      "path": "assets/Artwork/equipment/bandana-market.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "b847bf84e1b8cc75617f03c1153337ede4fb255429be4921dc75b31342528b23"
+    },
+    {
+      "id": "bandana-park",
+      "path": "assets/Artwork/equipment/bandana-park.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "ad2ee09ae0254eec15ee7f9a46d46aa445a130e0e995fd8bdad6ebe5fa20774d"
+    },
+    {
+      "id": "bandana-festival",
+      "path": "assets/Artwork/equipment/bandana-festival.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "3da75873317576963bd07d6254304f6bda04f5879a414c7602937aa654af55a8"
+    },
+    {
+      "id": "stars-thumbnail",
+      "path": "assets/Artwork/equipment/stars-thumbnail.png",
+      "width": 512,
+      "height": 512,
+      "hasAlpha": true,
+      "sha256": "998e0f84775225659f689089a6a036f4d3cc61eddb4d97368a1bda42c8c6a715"
+    },
+    {
+      "id": "stars-dock",
+      "path": "assets/Artwork/equipment/stars-dock.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "c028f8f7cb1ff0425b38fd59ad30b280ded5d47afb3d4f49f4516309c69066ba"
+    },
+    {
+      "id": "stars-cafe",
+      "path": "assets/Artwork/equipment/stars-cafe.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "262a8a9ef15fe3c9923b8f4f6ea77292940dc8f6bfd99ce7543def5f9add46b3"
+    },
+    {
+      "id": "stars-lagoon",
+      "path": "assets/Artwork/equipment/stars-lagoon.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "94509c791cdeea1a5dde37a76813e77e5ef3628ac39e0cae64ce6d52bd6e100d"
+    },
+    {
+      "id": "stars-market",
+      "path": "assets/Artwork/equipment/stars-market.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "121bd83e0ea942537e2938bbb0822cc9254f0cea437406d8ca3ffc5a01979345"
+    },
+    {
+      "id": "stars-park",
+      "path": "assets/Artwork/equipment/stars-park.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "c8b5d194cee2d571eb7b5b855e752afeec9c468ecc897ef5d60529ac1f9147c3"
+    },
+    {
+      "id": "stars-festival",
+      "path": "assets/Artwork/equipment/stars-festival.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "cbd4d6601925b7a1eba6a9867ca69e04ee4242374fe8397cc310598d0db9c973"
+    },
+    {
+      "id": "ball-red",
+      "path": "assets/Artwork/vocabulary/ball-red.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "089f8a87deb50eea05c86cbbb305d58b4cecb19f22a6f486e1eece7e9fdf39ff"
+    },
+    {
+      "id": "ball-blue",
+      "path": "assets/Artwork/vocabulary/ball-blue.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "c8d44d39f6fe8e6b94136c84deea3b97352eb40d9dc25963109e5c2f77b3245a"
+    },
+    {
+      "id": "ball-yellow",
+      "path": "assets/Artwork/vocabulary/ball-yellow.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "c6dedc0c35f053ca1bc57ceadb709f353d6badcf564110f95764657e9eedc723"
+    },
+    {
+      "id": "ball-green",
+      "path": "assets/Artwork/vocabulary/ball-green.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "c1247dd374243d41fa2d3d1fccffa358e07ee679bc12779753820d57b05d1a30"
+    },
+    {
+      "id": "apple",
+      "path": "assets/Artwork/vocabulary/apple.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "8fe4fad76ec9039f8941782de0968029320466686539b378ca2f61aa638ce004"
+    },
+    {
+      "id": "bread",
+      "path": "assets/Artwork/vocabulary/bread.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "608054639a2a58133386382a88d4e28a74ec8e4f7ad2d91b207d16ae77480b62"
+    },
+    {
+      "id": "water",
+      "path": "assets/Artwork/vocabulary/water.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "b74153af64e08395e15cdb49e55f9ac7612d8746ad4a0a48c4dc4b4cebbbd856"
+    },
+    {
+      "id": "milk",
+      "path": "assets/Artwork/vocabulary/milk.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "7c3a88eaf3d6c7bca7cbc1173a9356b70a4e866f3172ad9820853b4f51f1242b"
+    },
+    {
+      "id": "bowl",
+      "path": "assets/Artwork/vocabulary/bowl.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "41c2349a8eed027718ff9f5256832c63acd7461c7f231b0ab0a28c282840a5ba"
+    },
+    {
+      "id": "food",
+      "path": "assets/Artwork/vocabulary/food.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "096b9a64aab081d3e2aff72be584a0e2886c6b16aa06cb62814ddbaf1380eb04"
+    },
+    {
+      "id": "bubble",
+      "path": "assets/Artwork/vocabulary/bubble.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "ef6b5a9781d0a49201109db96aaa51452c52a0653d54640f21ee4fd429e0e804"
+    },
+    {
+      "id": "family",
+      "path": "assets/Artwork/vocabulary/family.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "c152f3a755a06974f50526b80d53919d75d0b501b52ba3a5464d452dd90bd40d"
+    },
+    {
+      "id": "creature-small",
+      "path": "assets/Artwork/vocabulary/creature-small.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "797bf7de25d35b2d9fb351ef607e3d06c3723ec5cd42c9f0264fe606e2bc09e5"
+    },
+    {
+      "id": "creature-big",
+      "path": "assets/Artwork/vocabulary/creature-big.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "e579bd360c7256a95e4a9f0d136d1ef782d57bb0901ccca6a6919f1579030560"
+    },
+    {
+      "id": "music",
+      "path": "assets/Artwork/vocabulary/music.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "69fb3f23c267393a032af1b3682190b8ae89b91bc8f84b167278641ab1b5d555"
+    },
+    {
+      "id": "apple-basket",
+      "path": "assets/Artwork/vocabulary/apple-basket.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "38f8b4a7f6fee46787edfa6bb309926c51f4f87efaaef49419c77359871cdea0"
+    },
+    {
+      "id": "shell",
+      "path": "assets/Artwork/vocabulary/shell.png",
+      "width": 768,
+      "height": 768,
+      "hasAlpha": true,
+      "sha256": "fbf0381ab85000a59dd33b5f8beea2181af8d34ca8c9202f1d714f06da5fd189"
+    },
+    {
+      "id": "greet",
+      "path": "assets/Artwork/activities/greet.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "c308500687a2638b99a416bac6d363fdc314b472db90f5b8e9340e0f193d1179"
+    },
+    {
+      "id": "introduce",
+      "path": "assets/Artwork/activities/introduce.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "97857d788fb949f74e3127541da877de271a42d8683c7f7a3112d8d175dd409f"
+    },
+    {
+      "id": "thanks",
+      "path": "assets/Artwork/activities/thanks.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "5af37d9e7ba8ac593061f861fcdca2611bde8faa543534fc82aa97319354ddb0"
+    },
+    {
+      "id": "please",
+      "path": "assets/Artwork/activities/please.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "8f7f02c14972a9b390ba5ea0ecc5a0b663b3d3050d6a91b70c116aededc2f155"
+    },
+    {
+      "id": "hungry",
+      "path": "assets/Artwork/activities/hungry.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "f6c39637e0be0b826a340af10042e555a291786b843723cecab821290c21961b"
+    },
+    {
+      "id": "drink",
+      "path": "assets/Artwork/activities/drink.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "5764e1e299d823924668ed38f27f916d214c0a353f5c53a38c4c050a1d627339"
+    },
+    {
+      "id": "eat",
+      "path": "assets/Artwork/activities/eat.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "a550834ad07b24a3c83e502d25b66e325bdd7f4f7a147e7436068fba7e0a2a04"
+    },
+    {
+      "id": "play",
+      "path": "assets/Artwork/activities/play.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "66bb1ee2d031e9dc2e092337180835d04b68951373bee6ac653206de04ed49c6"
+    },
+    {
+      "id": "rest",
+      "path": "assets/Artwork/activities/rest.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "22909b30376860d43728ba14fe909bfd38360274bf0a1dd080bbc8a1ba06dc63"
+    },
+    {
+      "id": "happy",
+      "path": "assets/Artwork/activities/happy.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "b48dd54b5868c1399c5e72d34113f2e582657b69c27cdbab479c6f170f487565"
+    },
+    {
+      "id": "friends",
+      "path": "assets/Artwork/activities/friends.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "d825acc8e899d2d8cdd32b2efa1e2c5513e6c263e05ded1fccd0ee638065d176"
+    },
+    {
+      "id": "directions",
+      "path": "assets/Artwork/activities/directions.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "d63ed3e579b9b2e3f40c49f7a6385aa0e1232d956d0a36be5a3af283bb12ea34"
+    },
+    {
+      "id": "sanctuary-stylist",
+      "path": "assets/Artwork/Badges and Rewards/badge-sanctuary-stylist.png",
+      "width": 512,
+      "height": 512,
+      "hasAlpha": true,
+      "sha256": "9fd8cc6ed45ab505005290b382d5ed3b518d0e227311433362a666928d28983d"
+    },
+    {
+      "id": "reward-closed",
+      "path": "assets/Artwork/exports/rewards/reward-closed.png",
+      "width": 512,
+      "height": 512,
+      "hasAlpha": true,
+      "sha256": "0f366bc30fd61a5da07d07276dc95dd6dea73206eceed8fe3941e2af0dea11f0"
+    },
+    {
+      "id": "logo-mark",
+      "path": "assets/Artwork/brand/logo-mark.svg",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "dd6ea4a699e890c41c914b161f24c6dd3d0dc910742561e6ddfc85bcd9610265"
+    },
+    {
+      "id": "splash-emblem",
+      "path": "assets/Artwork/brand/splash-emblem.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "820f4ee32e473a82ea999500f6333fc5431b187b90d9a43f4ca33e32c5315ea2"
+    },
+    {
+      "id": "pwa-maskable",
+      "path": "assets/Artwork/brand/pwa-maskable.png",
+      "width": 512,
+      "height": 512,
+      "hasAlpha": false,
+      "sha256": "6cb5ed11bb5cf274284c0e4622353a25546ebdec733d7489361884324021a452"
+    },
+    {
+      "id": "bandana-home",
+      "path": "assets/Artwork/equipment/bandana-home.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "e28ffa455d1a51169e17b260f50b03e473e878e74a21c29583ecbb73a153a6e5"
+    },
+    {
+      "id": "bandana-routine",
+      "path": "assets/Artwork/equipment/bandana-routine.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "7549064e9baef4d51b5047f59540d055783228afb8d158423d8c283621665e2c"
+    },
+    {
+      "id": "bandana-travel",
+      "path": "assets/Artwork/equipment/bandana-travel.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "7549064e9baef4d51b5047f59540d055783228afb8d158423d8c283621665e2c"
+    },
+    {
+      "id": "bandana-cooking",
+      "path": "assets/Artwork/equipment/bandana-cooking.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "e28ffa455d1a51169e17b260f50b03e473e878e74a21c29583ecbb73a153a6e5"
+    },
+    {
+      "id": "bandana-school",
+      "path": "assets/Artwork/equipment/bandana-school.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "3b24ac2ee91c712419cd51a2e510120390ca7aa1eadfd0e0a2ed56cdafbe94f4"
+    },
+    {
+      "id": "bandana-health",
+      "path": "assets/Artwork/equipment/bandana-health.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "7549064e9baef4d51b5047f59540d055783228afb8d158423d8c283621665e2c"
+    },
+    {
+      "id": "bandana-nature",
+      "path": "assets/Artwork/equipment/bandana-nature.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "3b24ac2ee91c712419cd51a2e510120390ca7aa1eadfd0e0a2ed56cdafbe94f4"
+    },
+    {
+      "id": "bandana-community",
+      "path": "assets/Artwork/equipment/bandana-community.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "e28ffa455d1a51169e17b260f50b03e473e878e74a21c29583ecbb73a153a6e5"
+    },
+    {
+      "id": "bandana-stories",
+      "path": "assets/Artwork/equipment/bandana-stories.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "3b24ac2ee91c712419cd51a2e510120390ca7aa1eadfd0e0a2ed56cdafbe94f4"
+    },
+    {
+      "id": "bandana-opinions",
+      "path": "assets/Artwork/equipment/bandana-opinions.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "7549064e9baef4d51b5047f59540d055783228afb8d158423d8c283621665e2c"
+    },
+    {
+      "id": "bandana-future",
+      "path": "assets/Artwork/equipment/bandana-future.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "e28ffa455d1a51169e17b260f50b03e473e878e74a21c29583ecbb73a153a6e5"
+    },
+    {
+      "id": "bandana-culture",
+      "path": "assets/Artwork/equipment/bandana-culture.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "3b24ac2ee91c712419cd51a2e510120390ca7aa1eadfd0e0a2ed56cdafbe94f4"
+    },
+    {
+      "id": "bandana-solutions",
+      "path": "assets/Artwork/equipment/bandana-solutions.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "7549064e9baef4d51b5047f59540d055783228afb8d158423d8c283621665e2c"
+    },
+    {
+      "id": "bandana-reflection",
+      "path": "assets/Artwork/equipment/bandana-reflection.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "e28ffa455d1a51169e17b260f50b03e473e878e74a21c29583ecbb73a153a6e5"
+    },
+    {
+      "id": "stars-home",
+      "path": "assets/Artwork/equipment/stars-home.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "262a8a9ef15fe3c9923b8f4f6ea77292940dc8f6bfd99ce7543def5f9add46b3"
+    },
+    {
+      "id": "stars-routine",
+      "path": "assets/Artwork/equipment/stars-routine.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "c028f8f7cb1ff0425b38fd59ad30b280ded5d47afb3d4f49f4516309c69066ba"
+    },
+    {
+      "id": "stars-travel",
+      "path": "assets/Artwork/equipment/stars-travel.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "c028f8f7cb1ff0425b38fd59ad30b280ded5d47afb3d4f49f4516309c69066ba"
+    },
+    {
+      "id": "stars-cooking",
+      "path": "assets/Artwork/equipment/stars-cooking.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "262a8a9ef15fe3c9923b8f4f6ea77292940dc8f6bfd99ce7543def5f9add46b3"
+    },
+    {
+      "id": "stars-school",
+      "path": "assets/Artwork/equipment/stars-school.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "94509c791cdeea1a5dde37a76813e77e5ef3628ac39e0cae64ce6d52bd6e100d"
+    },
+    {
+      "id": "stars-health",
+      "path": "assets/Artwork/equipment/stars-health.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "c028f8f7cb1ff0425b38fd59ad30b280ded5d47afb3d4f49f4516309c69066ba"
+    },
+    {
+      "id": "stars-nature",
+      "path": "assets/Artwork/equipment/stars-nature.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "94509c791cdeea1a5dde37a76813e77e5ef3628ac39e0cae64ce6d52bd6e100d"
+    },
+    {
+      "id": "stars-community",
+      "path": "assets/Artwork/equipment/stars-community.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "262a8a9ef15fe3c9923b8f4f6ea77292940dc8f6bfd99ce7543def5f9add46b3"
+    },
+    {
+      "id": "stars-stories",
+      "path": "assets/Artwork/equipment/stars-stories.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "94509c791cdeea1a5dde37a76813e77e5ef3628ac39e0cae64ce6d52bd6e100d"
+    },
+    {
+      "id": "stars-opinions",
+      "path": "assets/Artwork/equipment/stars-opinions.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "c028f8f7cb1ff0425b38fd59ad30b280ded5d47afb3d4f49f4516309c69066ba"
+    },
+    {
+      "id": "stars-future",
+      "path": "assets/Artwork/equipment/stars-future.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "262a8a9ef15fe3c9923b8f4f6ea77292940dc8f6bfd99ce7543def5f9add46b3"
+    },
+    {
+      "id": "stars-culture",
+      "path": "assets/Artwork/equipment/stars-culture.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "94509c791cdeea1a5dde37a76813e77e5ef3628ac39e0cae64ce6d52bd6e100d"
+    },
+    {
+      "id": "stars-solutions",
+      "path": "assets/Artwork/equipment/stars-solutions.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "c028f8f7cb1ff0425b38fd59ad30b280ded5d47afb3d4f49f4516309c69066ba"
+    },
+    {
+      "id": "stars-reflection",
+      "path": "assets/Artwork/equipment/stars-reflection.png",
+      "width": 1024,
+      "height": 1024,
+      "hasAlpha": true,
+      "sha256": "262a8a9ef15fe3c9923b8f4f6ea77292940dc8f6bfd99ce7543def5f9add46b3"
+    }
+  ]
+}

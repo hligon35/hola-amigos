@@ -1,0 +1,18 @@
+{
+  "id": "thanks",
+  "path": "assets/Artwork/activities/thanks.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "5af37d9e7ba8ac593061f861fcdca2611bde8faa543534fc82aa97319354ddb0",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-ced09064-3162-4fdf-a617-5219d4e5ac9e.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "ab3c160f82e8655c4e08c9925e229b931c2179d579a857bc1d815c887bebc3d1",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. Approved Coral with forepaws together near chest and a warm grateful smile, a small heart above paws; no text. Export target 1024 by 1024.",
+  "references": [
+    "existing-style-reference.png",
+    "companion-coral-neutral.png"
+  ]
+}

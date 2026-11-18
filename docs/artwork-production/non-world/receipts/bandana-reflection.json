@@ -1,0 +1,12 @@
+{
+  "id": "bandana-reflection",
+  "path": "assets/Artwork/equipment/bandana-reflection.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "e28ffa455d1a51169e17b260f50b03e473e878e74a21c29583ecbb73a153a6e5",
+  "mode": "reuse",
+  "recipe": 2,
+  "reusedFrom": "bandana-cafe",
+  "sourceSha256": "e28ffa455d1a51169e17b260f50b03e473e878e74a21c29583ecbb73a153a6e5",
+  "note": "Same approved species, same neutral-pose canvas and attachment coordinates."
+}

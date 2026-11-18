@@ -28,12 +28,12 @@ test("every bundled artwork reference exists and is a PNG, excluding drafts and 
     assert.doesNotMatch(file, /draft|preview|sheet/i);
   }
 });
-test("missing poses retain the correct character and unavailable pets retain the procedural fallback", () => {
-  assert.ok(characterArt("coral", "resting").endsWith("companion-coral-resting.png"));
-  assert.ok(characterArt("sunny", "encouraging").endsWith("companion-sunny-encouraging.png"));
-  assert.equal(characterArt("keeper", "speaking"), characters.keeper.neutral);
-  for (const pose of ["neutral", "happy", "thinking", "encouraging", "celebrate", "speaking", "resting"]) {
-    assert.ok(characterArt("market", pose).endsWith(`pet-market-${pose}.png`));
+test("every production character has seven distinct poses and unavailable pets retain the procedural fallback", () => {
+  const poses = ["neutral", "happy", "thinking", "encouraging", "celebrate", "speaking", "resting"];
+  assert.equal(Object.keys(characters).length, 10);
+  for (const [identity, artwork] of Object.entries(characters)) {
+    assert.equal(new Set(poses.map((pose) => characterArt(identity, pose))).size, 7, identity);
+    for (const pose of poses) assert.equal(characterArt(identity, pose), artwork[pose], `${identity}/${pose}`);
   }
   assert.equal(characterArt("unavailable-pet", "happy"), undefined);
   assert.notEqual(characterArt("lagoon", "happy"), characterArt("coral", "happy"));

@@ -1,0 +1,14 @@
+{
+  "id": "sanctuary-stylist",
+  "path": "assets/Artwork/Badges and Rewards/badge-sanctuary-stylist.png",
+  "width": 512,
+  "height": 512,
+  "sha256": "9fd8cc6ed45ab505005290b382d5ed3b518d0e227311433362a666928d28983d",
+  "mode": "existing",
+  "recipe": 2,
+  "sourceFile": "assets/Artwork/Badges and Rewards/sanctuary-stylist.png",
+  "sourceWidth": 1024,
+  "sourceHeight": 1024,
+  "sourceSha256": "8d9e5005fa6c71fe16f8ac734bd93d88dbf8737626c2912cf282d032b8f19249",
+  "note": "Existing production asset found during final current-repository check; preserved or dimension-normalized without changing its illustration."
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bandana-lagoon",
+  "path": "assets/Artwork/equipment/bandana-lagoon.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "3b24ac2ee91c712419cd51a2e510120390ca7aa1eadfd0e0a2ed56cdafbe94f4",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-4751f48a-ac76-4e7f-9802-ee5edade2c6c.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "7313bee9c4c76f57b9e8eb500cb085ee75337a70331f7d17bf036dfa278ba6d0",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. Only the coral triangular explorer bandana with gold piping and tiny teal compass ornament. This is a clothing-only transparent overlay for the EXACT pet neutral image 2. Output ONLY the garment, NO pet, no body parts, no face, no mannequin. Preserve the reference square canvas coordinates. Position the garment around the visible neck immediately below the chin, in matching three-quarter perspective, with short ends over the upper chest, not the face or feet. All other pixels transparent. The reference pet will be rendered beneath this clothing layer. Do not center/enlarge the garment to fill the whole canvas. Target 1024 square with garment at the reference neck position. Export target 1024 by 1024.",
+  "references": [
+    "existing-style-reference.png",
+    "pet-lagoon-neutral.png"
+  ]
+}

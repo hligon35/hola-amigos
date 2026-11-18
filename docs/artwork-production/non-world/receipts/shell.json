@@ -1,0 +1,17 @@
+{
+  "id": "shell",
+  "path": "assets/Artwork/vocabulary/shell.png",
+  "width": 768,
+  "height": 768,
+  "sha256": "fbf0381ab85000a59dd33b5f8beea2181af8d34ca8c9202f1d714f06da5fd189",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-c46f903e-a1c1-4c4c-a36f-fd65e18bae17.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "51fed672b202a8179c7ac1010bbef9ef912ecb93b55c6a679171cb511a1995ea",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. One peach and lavender scallop seashell with clean rounded ridges, three-quarter view. Export target 768 by 768.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "stars-future",
+  "path": "assets/Artwork/equipment/stars-future.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "262a8a9ef15fe3c9923b8f4f6ea77292940dc8f6bfd99ce7543def5f9add46b3",
+  "mode": "reuse",
+  "recipe": 2,
+  "reusedFrom": "stars-cafe",
+  "sourceSha256": "262a8a9ef15fe3c9923b8f4f6ea77292940dc8f6bfd99ce7543def5f9add46b3",
+  "note": "Same approved species, same neutral-pose canvas and attachment coordinates."
+}

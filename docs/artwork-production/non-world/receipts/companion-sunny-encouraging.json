@@ -1,0 +1,14 @@
+{
+  "id": "companion-sunny-encouraging",
+  "path": "assets/Artwork/Sunny/companion-sunny-encouraging.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "94623400b12e1fadde05825ef0c0a0f096db1ad2fda2f34a8ea9e2ef7a8f019c",
+  "mode": "existing",
+  "recipe": 2,
+  "sourceFile": "assets/Artwork/Sunny/companion-sunny-encouraging.png",
+  "sourceWidth": 1024,
+  "sourceHeight": 1024,
+  "sourceSha256": "94623400b12e1fadde05825ef0c0a0f096db1ad2fda2f34a8ea9e2ef7a8f019c",
+  "note": "Existing production asset found during final current-repository check; preserved or dimension-normalized without changing its illustration."
+}

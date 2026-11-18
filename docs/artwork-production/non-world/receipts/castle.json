@@ -1,0 +1,17 @@
+{
+  "id": "castle",
+  "path": "assets/Artwork/equipment/castle.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "9ac2b8049641aaaaa6e7b34dd16168e19c66082e7eba65bdf6702032790d5528",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-09183119-043a-4103-aaea-ec6a3e81e8f6.png",
+  "sourceWidth": 1312,
+  "sourceHeight": 1199,
+  "sourceSha256": "302610a0a28418954d6c71118da3375d24945a1a1361c953a4e9a1a7047b6e4d",
+  "prompt": "One individual original HolaVerse 2D production asset matching reference: clean rounded plum outlines, gentle cel shading, warm coral, teal, lavender and gold. One friendly small bubble castle sanctuary decoration, rounded turquoise and lavender towers, pearly bubble domes, coral doorway, gold trim, toy-like proportions. Isolated small base. Transparent background with actual alpha. No text, checkerboard, watermark, contact sheet, environment or interface. Entire subject with 10 percent breathing room.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

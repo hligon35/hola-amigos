@@ -1,0 +1,17 @@
+{
+  "id": "bandana-thumbnail",
+  "path": "assets/Artwork/equipment/bandana-thumbnail.png",
+  "width": 512,
+  "height": 512,
+  "sha256": "e37006d535b091807ac23f4e7078b2207964c9f4e3c3895b533f7f0121f34b0d",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-97bb153b-21b7-4c6b-9dff-1192782cea42.png",
+  "sourceWidth": 1402,
+  "sourceHeight": 1122,
+  "sourceSha256": "4687f661aed58c0b836e7e3725b7235737cf65e020f60b5a1dff69483df81cca",
+  "prompt": "One individual original HolaVerse 2D production asset matching reference: clean rounded plum outlines, gentle cel shading, warm coral, teal, lavender and gold. One isolated explorer bandana accessory, coral triangular cloth, gold piping, tiny teal compass ornament, folded neckline and tied side knot. Shop item, no character or mannequin. Transparent background with actual alpha. No text, checkerboard, watermark, contact sheet, environment or interface. Entire subject with 10 percent breathing room.",
+  "references": [
+    "existing-style-reference.png"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "hungry",
+  "path": "assets/Artwork/activities/hungry.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "f6c39637e0be0b826a340af10042e555a291786b843723cecab821290c21961b",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-0ffce8ca-daba-4ad7-920e-bbb85b21bd12.png",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "sourceSha256": "942ed1f691ab93ed67741e9e4181e66eb745f16c43c0fd9ce47c7e8f208d7d2d",
+  "prompt": "Use case: illustration-story. One original HolaVerse production game asset. Match the approved reference: rounded clean plum outlines, simple gentle cel shading, coral, teal, lavender and warm gold, friendly for ages 9–12. Transparent background with real alpha, no checkerboard, no text, no labels, no watermark, no contact sheet, no interface. Full subject contained with ten percent breathing room. Approved dock puppy looking gently hungry, one paw resting near tummy, small EMPTY pet bowl beside it, friendly hopeful face, no distressed expression. Export target 1024 by 1024.",
+  "references": [
+    "existing-style-reference.png",
+    "pet-dock-neutral.png"
+  ]
+}

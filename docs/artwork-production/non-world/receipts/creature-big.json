@@ -1,0 +1,12 @@
+{
+  "id": "creature-big",
+  "path": "assets/Artwork/vocabulary/creature-big.png",
+  "width": 768,
+  "height": 768,
+  "sha256": "e579bd360c7256a95e4a9f0d136d1ef782d57bb0901ccca6a6919f1579030560",
+  "mode": "derive",
+  "recipe": 2,
+  "sourceFile": "pet-lagoon-neutral.png",
+  "sourceSha256": "e97b396d87f6460cf895257fadc6258b708cfb955651334829380605adbebfda",
+  "note": "Derivative from approved master; no new generated design."
+}

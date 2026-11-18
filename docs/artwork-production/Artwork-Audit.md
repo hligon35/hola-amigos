@@ -1,5 +1,7 @@
 # HolaVerse artwork audit
 
+**Completion update — November 18, 2026:** All 255 static export entries are now delivered, including the 86 non-world gaps. The current paths and checksums are in `assets/Artwork/catalog.json`; see [COMPLETION.md](COMPLETION.md). The comparison below is the original baseline audit.
+
 Compared the repository’s `assets/` and `public/` folders with `docs/ARTWORK.md`, `docs/ARTWORK-ASSETS.csv`, the runtime artwork registry and all 20 current chapter definitions. The opening paragraph of the old artwork brief is stale: production images are already implemented.
 
 ## What is already present

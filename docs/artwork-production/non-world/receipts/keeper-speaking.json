@@ -1,0 +1,18 @@
+{
+  "id": "keeper-speaking",
+  "path": "assets/Artwork/Market Keeper/task-10/keeper-speaking.png",
+  "width": 1024,
+  "height": 1024,
+  "sha256": "586a2ebebbb8b0a89504948ff69afdda4cccea1fe8fc0c6a57fee16f8c105426",
+  "mode": "generate",
+  "recipe": 2,
+  "sourceFile": "exec-7b3132bd-16db-485c-9de9-02495639886f.png",
+  "sourceWidth": 1199,
+  "sourceHeight": 1312,
+  "sourceSha256": "8027123fd682b9252a5eb6562ca5f0f7e4390abfc636b9b0441f337dd6a7c606",
+  "prompt": "One individual original HolaVerse 2D production asset, matching image1 style: clean rounded plum outlines, gentle cel shading, warm coral, teal, lavender and gold. Exact market keeper from image2, same curly hair, cream shirt, teal apron, mauve trousers and shoes. Full body standing, mouth open speaking warmly, one modest open-hand conversational gesture. Preserve reference identity, proportions and colors. Transparent background with actual alpha. No words, labels, checkerboard, watermarks, contact sheet, environment or interface. Whole subject with 10 percent breathing room.",
+  "references": [
+    "existing-style-reference.png",
+    "keeper-neutral.png"
+  ]
+}

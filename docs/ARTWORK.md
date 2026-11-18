@@ -1,6 +1,6 @@
 # HolaVerse — complete artwork brief
 
-This is the production artwork checklist for the current 20-chapter app. Production character, navigation, reward and sanctuary artwork is already implemented. The CSV lists delivery targets; actual file mappings, remaining gaps and new world artwork are tracked in ARTWORK-AUDIT.md and WORLD-ARTWORK-PRODUCTION-STATUS.md.
+This is the production artwork checklist for the current 20-chapter app. All 255 static export entries are delivered. assets/Artwork/catalog.json maps the current files and checksums; the CSV uses those same paths. See artwork-production/COMPLETION.md for scope and validation. Character, world, navigation, sanctuary and reward artwork is connected; newly delivered lesson and equipment assets are ready for their screen integration.
 
 The manifest contains **255 export deliverables**. Export variants and platform derivatives are not all separate original drawings. Reuse character rigs, scene layers, crops, and palettes.
 
@@ -35,7 +35,7 @@ Warm, playful original 2D characters with soft rounded shapes and expressive fac
 
 Every design needs: **neutral, happy, thinking, encouraging/retry, celebrate, speaking, and resting**. Encouraging expressions should feel supportive, never disappointed or angry. Deliver transparent 1024×1024 PNG/WebP pose exports, consistent feet baseline, centered pivot, full ears/tail/gills inside the canvas, and about 10% breathing room.
 
-For animation-ready production, also retain layered source/rig parts: body, head, eyes/open/blink, mouth/rest/talk, cheeks, limbs/paws, ears/gills, tail, and outfit attachment points. Suggested loops: idle 2–3 seconds, blink, talk 2–3 mouth frames, success hop under 0.6 seconds, gentle puzzled tilt under 0.4 seconds, and cozy rest. These can replace the code motion later; they are not extra AI features.
+Separate animation-source brief (not included in these static exports): layered source/rig parts include body, head, eyes/open/blink, mouth/rest/talk, cheeks, limbs/paws, ears/gills, tail, and outfit attachment points. Suggested loops: idle 2–3 seconds, blink, talk 2–3 mouth frames, success hop under 0.6 seconds, gentle puzzled tilt under 0.4 seconds, and cozy rest. These can replace the code motion later; they are not extra AI features.
 
 ## 2. Adventure environments
 
