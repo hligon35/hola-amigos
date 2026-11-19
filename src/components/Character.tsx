@@ -9,7 +9,8 @@ import {
 } from "../game/dialogue";
 import { Mascot, Enter } from "./Playful";
 import { Action, Body, Card } from "./ui";
-import * as Speech from "expo-speech";
+import { useGameSpeech } from "./useGameSpeech";
+import { characterVoice } from "../game/speech";
 export function Character({
   event,
   mission = "dock",
@@ -24,6 +25,7 @@ export function Character({
   character?: CharacterName;
 }) {
   const { save } = useGame();
+  const { play, stop } = useGameSpeech(save.settings.audio);
   const [speaking, setSpeaking] = useState(false);
   const [response, setResponse] = useState<{
     key: string;
@@ -31,6 +33,7 @@ export function Character({
   } | null>(null);
   const responseKey = `${event}/${mission}/${character}/${save.settings.ai}/${save.settings.reducedMotion}`;
   const line = response?.key === responseKey ? response.text : "";
+  useEffect(() => { stop(); }, [responseKey, companion, stop]);
   useEffect(() => {
     let live = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -128,8 +131,7 @@ export function Character({
           icon="volume-up"
           secondary
           onPress={async () => {
-            await Speech.stop();
-            Speech.speak(line, { language: "en-US", rate: 0.9,
+            await play({ text: line, voice: characterVoice({ companion, mission, character, pet }), language: "en-US", rate: 0.9,
               onStart: () => setSpeaking(true),
               onDone: () => setSpeaking(false),
               onStopped: () => setSpeaking(false),

@@ -15,6 +15,7 @@ A modular three-difficulty Spanish pet-rescue learning adventure for iPhone, iPa
 - Collectible chapter pets, names, care activities, shell rewards, a shop, beds, outfits, decorations, badges, and a cooperative sibling quest.
 - Family progress, audio settings, short-delay preference, and optional event-only AI consent.
 - Character-specific local dialogue and prepared Workers AI response/timing selection with local fallbacks.
+- 399 bundled ElevenLabs recordings across twelve approved voices for lessons, characters, care, commands and conversations. Playback works offline, respects spoken-audio settings and falls back to device speech. See [recorded speech integration](docs/audio-integration.md).
 - Installable Safari web app shell and offline asset caching. Worker configuration targets `hola.alphazonelabs.com`.
 
 Production character, navigation, reward and sanctuary artwork is connected; additional environment and equipment exports remain in the artwork brief. External API activation is deferred: Workers AI is wired in code but disabled by default. The production hostname is configured, not yet deployed from this workspace because Cloudflare authentication is unavailable. See [deployment instructions](docs/DEPLOYMENT.md).

@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { router, useLocalSearchParams, useFocusEffect } from "expo-router";
-import * as Speech from "expo-speech";
+import { useGameSpeech } from "../components/useGameSpeech";
 import { Action, Body, Card, Screen, Title } from "../components/ui";
 import { useGame } from "../game/store";
 import { conversations } from "../game/listening";
 export default function Listening() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { player, save } = useGame();
+  const { play: playSpeech, stop: stopSpeech } = useGameSpeech(save.settings.audio);
   const p = player(id);
   const [selected, setSelected] = useState(0);
   const [transcript, setTranscript] = useState(false);
@@ -15,16 +16,16 @@ export default function Listening() {
   const generation = useRef(0);
   const stop = useCallback(() => {
     generation.current++;
-    void Speech.stop();
+    stopSpeech();
     setLine(-1);
-  }, [setLine]);
+  }, [setLine, stopSpeech]);
   useFocusEffect(useCallback(() => () => stop(), [stop]));
   useEffect(() => {
     if (!save.settings.audio) {
       generation.current++;
-      void Speech.stop();
+      stopSpeech();
     }
-  }, [save.settings.audio]);
+  }, [save.settings.audio, stopSpeech]);
   if (!p)
     return (
       <Screen resetKey={selected}>
@@ -57,38 +58,31 @@ export default function Listening() {
               stop();
               setError("");
               const turn = ++generation.current;
-              const voices = (
-                await Speech.getAvailableVoicesAsync().catch(() => [])
-              ).filter((v) => v.language.startsWith("es"));
-              if (generation.current !== turn) return;
-              const play = (index: number) => {
+              for (let index = 0; index < conversation.turns.length; index++) {
                 if (generation.current !== turn) return;
-                if (index >= conversation.turns.length) {
-                  setLine(-1);
-                  return;
-                }
                 setLine(index);
-                Speech.speak(conversation.turns[index][0], {
+                const result = await playSpeech({
+                  id: `conversations/${conversations.indexOf(conversation) + 1}/turn-${index + 1}`,
+                  text: conversation.turns[index][0],
+                  voice: index % 2 ? "lesson-b" : "lesson-a",
                   language: "es-MX",
-                  voice: voices.length
-                    ? voices[index % Math.min(2, voices.length)].identifier
-                    : undefined,
                   rate:
                     conversation.difficulty === "advanced"
                       ? 1
                       : conversation.difficulty === "intermediate"
                         ? 0.88
                         : 0.78,
-                  onDone: () => play(index + 1),
                   onError: () => {
                     setError(
-                      "Audio is unavailable. Read the transcript or check your device’s speech voices.",
+                      "Audio is unavailable. You can still read the transcript.",
                     );
                     setLine(-1);
                   },
                 });
-              };
-              play(0);
+                if (generation.current !== turn) return;
+                if (result !== "done") { setLine(-1); return; }
+              }
+              if (generation.current === turn) setLine(-1);
             })()
           }
         />
@@ -111,7 +105,7 @@ export default function Listening() {
           {error ||
             (!save.settings.audio
               ? "Enable spoken audio in settings, or use the transcript."
-              : "Different voices are used when your device provides them.")}
+              : "Two recorded lesson voices. Read along whenever you like.")}
         </Body>
       </Card>
       <Action

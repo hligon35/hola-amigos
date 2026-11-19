@@ -24,6 +24,8 @@ Module._extensions[".ts"] = Module._extensions[".tsx"] = (module, file) => {
   } }).outputText, file);
 };
 Module._extensions[".png"] = (module, file) => { module.exports = { uri: file }; };
+Module._extensions[".mp3"] = (module, file) => { module.exports = { uri: file }; };
+const speechPlayers = [];
 const ScrollView = React.forwardRef((props, ref) => {
   React.useImperativeHandle(ref, () => ({ scrollTo() {} }), []);
   return React.createElement("ScrollView", props, props.children);
@@ -49,6 +51,11 @@ Module._load = function(request, parent, isMain) {
   if (request.endsWith("/game/store")) return { useGame: () => React.useContext(Store) };
   if (request.endsWith("/FeedbackProvider")) return { useFeedback: () => ({ reduced: true, signal() {} }) };
   if (request === "expo-speech") return { stop: async () => {}, speak() {}, getAvailableVoicesAsync: async () => [] };
+  if (request === "expo-audio") return { createAudioPlayer: (source) => {
+    const player = { source, removed: false, play() {}, pause() {}, remove() { this.removed = true; },
+      addListener(event, callback) { this.status = callback; return { remove() {} }; } };
+    speechPlayers.push(player); return player;
+  } };
   if (request === "expo-updates") return {};
   return originalLoad.call(this, request, parent, isMain);
 };
@@ -212,5 +219,41 @@ test("finishing a lesson displays that chapter’s rescue scene", async () => {
   assert.ok(artFiles(renderer).includes("dock-rescue.png"));
   assert.match(text(renderer), /A new friend is home/);
   assert.equal(latest.players[0].runs.dock.completed, true);
+  await act(async () => renderer.unmount());
+});
+
+test("lesson playback uses its bundled recording and the spoken-audio setting stops it", async () => {
+  params = { id: "a" }; route = "/mission"; speechPlayers.length = 0;
+  const seed = emptySave(); seed.players = [createPlayer("Aubrey", "a")];
+  const lesson = React.createElement(Exercise, { q: missions[0].challenges[0], name: "Aubrey", mission: "dock", guided: true, onAnswer() {}, onHelp() {}, onNext() {} });
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(React.Fragment, null, lesson, React.createElement(Settings)))); });
+  await act(async () => { action(renderer, "Listen to the Spanish").props.onPress(); await flush(); });
+  assert.equal(speechPlayers.length, 1);
+  assert.ok(speechPlayers[0].source.uri.replaceAll("\\", "/").endsWith("curriculum/dock/hello.mp3"));
+  const toggle = renderer.root.findAllByType("Switch").find((node) => node.props.accessibilityLabel === "Spoken audio");
+  await act(async () => toggle.props.onValueChange(false));
+  assert.equal(speechPlayers[0].removed, true);
+  assert.equal(action(renderer, "Listen to the Spanish"), undefined);
+  await act(async () => renderer.unmount());
+});
+
+test("recorded conversations wait for each turn and Stop audio prevents the next turn", async () => {
+  const Listening = require("../src/app/listening.tsx").default;
+  params = { id: "a" }; route = "/listening"; speechPlayers.length = 0;
+  const seed = emptySave(); seed.players = [createPlayer("Aubrey", "a")];
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(Listening))); });
+  await act(async () => { action(renderer, "Play conversation").props.onPress(); await flush(); });
+  assert.equal(speechPlayers.length, 1);
+  assert.ok(speechPlayers[0].source.uri.replaceAll("\\", "/").endsWith("conversations/1/turn-1.mp3"));
+  await act(async () => { speechPlayers[0].status({ playing: false, didJustFinish: true, duration: 1 }); await flush(); });
+  assert.equal(speechPlayers.length, 2);
+  assert.ok(speechPlayers[1].source.uri.replaceAll("\\", "/").endsWith("conversations/1/turn-2.mp3"));
+  const stale = speechPlayers[1].status;
+  await act(async () => { action(renderer, "Stop audio").props.onPress(); await flush(); });
+  await act(async () => { stale({ playing: false, didJustFinish: true, duration: 1 }); await flush(); });
+  assert.equal(speechPlayers.length, 2);
+  assert.equal(speechPlayers[1].removed, true);
   await act(async () => renderer.unmount());
 });

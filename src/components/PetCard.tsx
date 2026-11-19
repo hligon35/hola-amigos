@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Pressable, Text, TextInput, View } from "react-native";
-import * as Speech from "expo-speech";
+import { useGameSpeech } from "./useGameSpeech";
 import { Action, Body, Card, Title, s } from "./ui";
 import { Mascot, FeedbackPanel, Reaction } from "./Playful";
 import { petKind } from "./SanctuaryScene";
@@ -25,6 +25,7 @@ export function PetCard({
   audio: boolean;
 }) {
   const [name, setName] = useState("");
+  const { play, stop } = useGameSpeech(audio);
   const [panel, setPanel] = useState<"wardrobe" | "training" | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [lastChoice, setLastChoice] = useState("");
@@ -64,7 +65,7 @@ export function PetCard({
           {choices.map((c) => (
             <Pressable key={c} accessibilityRole="button" accessibilityState={{ disabled: done.includes(c), selected: activity === c }} aria-pressed={activity === c}
               accessibilityLabel={`${c === "food" ? "Snack time" : c === "play" ? "Play together" : "Cozy rest"}${done.includes(c) ? ", done today" : ""}`}
-              disabled={done.includes(c)} onPress={() => { setActivity(c); setLastChoice(""); setAnswer(""); }}
+              disabled={done.includes(c)} onPress={() => { stop(); setActivity(c); setLastChoice(""); setAnswer(""); }}
               style={{ flex: 1, minHeight: 82, borderRadius: 17, borderWidth: 1, borderColor: colors.line,
                 backgroundColor: done.includes(c) ? colors.mint : activity === c ? colors.lavender : colors.white,
                 alignItems: "center", justifyContent: "center", gap: 7, padding: 8 }}>
@@ -80,12 +81,11 @@ export function PetCard({
             </Body>
             {audio && (
               <Action
-                label="Listen to your pet"
+                label="Hear the request"
                 icon="volume-up"
                 secondary
                 onPress={() => {
-                  void Speech.stop();
-                  Speech.speak(selected.es, { language: "es-MX" });
+                  void play({ id: `care/${choices.indexOf(activity as (typeof choices)[number]) + 1}`, text: selected.es, voice: "lesson-a", language: "es-MX" });
                 }}
               />
             )}

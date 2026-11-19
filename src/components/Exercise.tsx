@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Text, TextInput, View } from "react-native";
-import * as Speech from "expo-speech";
+import { useGameSpeech } from "./useGameSpeech";
+import { speechRecording } from "../game/speech";
 import {
   normalize,
   personalize,
@@ -38,6 +39,7 @@ export function Exercise({
   nextLabel?: string;
 }) {
   const { save } = useGame();
+  const { play, stop } = useGameSpeech(save.settings.audio);
   const { signal } = useFeedback();
   const [attempt, setAttempt] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState("");
@@ -53,33 +55,19 @@ export function Exercise({
   const [audioError, setAudioError] = useState("");
   const [spelling, setSpelling] = useState("");
   const submitted = useRef(solved);
-  const speechToken = useRef(0);
   useCompanionHint({
     text: q.hint, used: hint, disabled: correct || phase === "learn", mission,
     event: correct ? "correct" : feedback ? "retry" : "welcome",
     onHint: () => { if (!hint && !correct && phase === "try") { setHint(true); onHelp(); } },
   });
-  useEffect(
-    () => () => {
-      speechToken.current++;
-      void Speech.stop();
-    },
-    [],
-  );
   const text = (v: string) => personalize(v, name);
+  const recordingId = `curriculum/${mission}/${q.id}`;
+  const spokenExample = q.spanish.includes("{name}") ? speechRecording({ id: recordingId, text: q.spanish })?.text : undefined;
   const speak = async () => {
-    const token = ++speechToken.current;
-    void Speech.stop();
-    const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
-    if (speechToken.current !== token) return;
-    const spanish = voices.filter((voice) => voice.language.startsWith("es"));
-    const index = [...q.id].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
     const difficulty = getMission(mission)?.difficulty;
-    Speech.speak(text(q.spanish), {
+    setAudioError("");
+    await play({ id: recordingId, text: text(q.spanish),
       language: "es-MX",
-      voice: spanish.length
-        ? spanish[index % spanish.length].identifier
-        : undefined,
       rate:
         difficulty === "advanced"
           ? 1
@@ -96,10 +84,9 @@ export function Exercise({
       (answer) => normalize(value) === normalize(text(answer)),
     );
     submitted.current = ok;
-    speechToken.current++;
     setSelectedAnswer(value);
     setAttempt((n) => n + 1);
-    void Speech.stop();
+    stop();
     signal(ok ? "success" : "retry");
     onAnswer(ok, hint || transcript);
     setCorrect(ok);
@@ -118,6 +105,7 @@ export function Exercise({
               <Title>Discover: {q.skill}</Title>
               <Body>{teachingNote(q)}</Body>
               <Body>{text(q.spanish)}</Body>
+              {spokenExample && <Body>Spoken example: {spokenExample} Use your own name when you answer.</Body>}
               {guided && <Body>{text(q.meaning)}</Body>}
               {save.settings.audio && (
                 <Action
@@ -132,7 +120,7 @@ export function Exercise({
                 label="Ready to try"
                 icon="mic"
                 onPress={() => {
-                  void Speech.stop();
+                  stop();
                   setPhase("try");
                 }}
               />
@@ -262,7 +250,7 @@ export function Exercise({
                   onPress={() => {
                     if (submitted.current) {
                       submitted.current = false;
-                      void Speech.stop();
+                      stop();
                       onNext();
                     }
                   }}

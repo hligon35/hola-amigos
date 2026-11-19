@@ -11,8 +11,12 @@ import {
 } from "expo-audio";
 import { File } from "expo-file-system";
 import * as Speech from "expo-speech";
+import { useGameSpeech, stopGameSpeech } from "./useGameSpeech";
+import { speechRecording } from "../game/speech";
 import { Action, Body, Card, Title } from "./ui";
-export function SpeakingPractice({ phrase }: { phrase: string }) {
+export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: string; speechId?: string; audio?: boolean }) {
+  const { play: playExample, stop: stopExample } = useGameSpeech(audio);
+  const spokenExample = speechRecording({ id: speechId, text: phrase })?.text;
   const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
   const status = useAudioRecorderState(recorder, 200);
   const playback = useAudioPlayer();
@@ -86,10 +90,10 @@ export function SpeakingPractice({ phrase }: { phrase: string }) {
       return () => {
         active.current = false;
         sub.remove();
-        void Speech.stop();
+        stopExample();
         void erase();
       };
-    }, [erase]),
+    }, [erase, stopExample]),
   );
   const act = async (fn: () => Promise<void>) => {
     if (lock.current) return;
@@ -112,6 +116,7 @@ export function SpeakingPractice({ phrase }: { phrase: string }) {
     <Card>
       <Title>Listen, repeat, compare</Title>
       <Body>{phrase}</Body>
+      {spokenExample && spokenExample !== phrase && <Body>Spoken example: {spokenExample} Use your own name when you practise.</Body>}
       <Body>
         Optional, temporary recording on this device. Nothing is uploaded or
         included in backups. Listen to yourself; this is not pronunciation
@@ -120,11 +125,10 @@ export function SpeakingPractice({ phrase }: { phrase: string }) {
       <Action
         label="Hear the example"
         icon="volume-up"
-        disabled={busy || status.isRecording}
+        disabled={!audio || busy || status.isRecording}
         onPress={() => {
           playback.pause();
-          void Speech.stop();
-          Speech.speak(phrase, { language: "es-MX", rate: 0.8 });
+          void playExample({ id: speechId, text: phrase, language: "es-MX", rate: 0.8 });
         }}
       />
       {!consent && (
@@ -167,6 +171,7 @@ export function SpeakingPractice({ phrase }: { phrase: string }) {
                 );
                 return;
               }
+              stopGameSpeech();
               await Speech.stop();
               await setAudioModeAsync({
                 allowsRecording: true,
@@ -199,6 +204,7 @@ export function SpeakingPractice({ phrase }: { phrase: string }) {
               void act(async () => {
                 const path = uri;
                 if (path) {
+                  stopExample();
                   files.current.add(path);
                   playback.replace(path);
                   playback.play();
