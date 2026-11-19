@@ -1,4 +1,3 @@
-import { MaterialIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import { Text, View } from "react-native";
 import { difficulties } from "../game/difficulties";
@@ -12,6 +11,7 @@ import {
 } from "../game/model";
 import { Body, Card, Title, s } from "./ui";
 import { ToggleRow } from "./SettingsRow";
+import { Glyph } from "./Glyph";
 import { Progress } from "./Playful";
 
 export function LearningProgress({
@@ -38,8 +38,8 @@ export function LearningProgress({
             <View
               style={{ flexDirection: "row", gap: 10, alignItems: "center" }}
             >
-              <MaterialIcons
-                name={d.complete ? "verified" : d.unlocked ? "explore" : "lock"}
+              <Glyph
+                name={d.complete ? "verified" : d.unlocked ? "lock-open" : "lock"}
                 size={26}
                 color="#124e45"
               />

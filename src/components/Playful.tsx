@@ -4,6 +4,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { useEffect, useState, type ReactNode } from "react";
 import { Animated, Easing, StyleSheet, Text, View } from "react-native";
 import { useFeedback } from "./FeedbackProvider";
+import { Glyph } from "./Glyph";
 export function Enter({ children }: { children: ReactNode }) {
   const { reduced } = useFeedback();
   const [value] = useState(() => new Animated.Value(0));
@@ -109,7 +110,7 @@ export function Burst({ seed = 0 }: { seed?: number }) {
     return (
       <View style={{ flexDirection: "row", justifyContent: "center", gap: 6 }}>
         {[0, 1, 2].map((i) => (
-          <MaterialIcons key={i} name="star" size={28} color="#8b5b00" />
+          <Glyph key={i} name="star" size={28} color="#8b5b00" />
         ))}
       </View>
     );
@@ -347,7 +348,7 @@ export function FeedbackPanel({
       ]}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <MaterialIcons
+        <Glyph
           name={success ? "check-circle" : "refresh"}
           size={26}
           color={success ? "#16532e" : "#8a3924"}

@@ -3,6 +3,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Switch, Text, View, type ImageSourcePropType } from "react-native";
 import { Artwork } from "./Artwork";
 import { colors, layout } from "./theme";
+import { Glyph } from "./Glyph";
 
 function Label({ label, description }: { label: string; description?: string }) {
   return <View style={[layout.grow, { gap: 4 }]}><Text style={styles.label}>{label}</Text>
@@ -29,7 +30,7 @@ export function ButtonRow({ label, description, icon = "chevron-right", artwork,
     disabled={disabled} onPress={onPress} style={({ pressed }) => [styles.row, selected && styles.selected, disabled && { opacity: 0.5 }, pressed && { backgroundColor: colors.lavender }]}>
     {artwork && <Artwork source={artwork} size={40} />}
     <Label label={label} description={description} />
-    <View style={styles.control}><MaterialIcons name={selected ? "check-circle" : icon} size={24} color={colors.purpleDark} /></View>
+    <View style={styles.control}><Glyph name={selected ? "check-circle" : icon} size={24} color={colors.purpleDark} /></View>
   </Pressable>;
 }
 

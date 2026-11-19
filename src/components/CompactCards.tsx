@@ -2,6 +2,7 @@ import { MaterialIcons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Text, View, useWindowDimensions, type ImageSourcePropType } from "react-native";
 import { Artwork } from "./Artwork";
 import { colors, layout } from "./theme";
+import { Glyph } from "./Glyph";
 
 export function PageHeading({ eyebrow, title, subtitle }: { eyebrow?: string; title: string; subtitle?: string }) {
   return <View style={{ gap: 6, maxWidth: "100%", flexShrink: 1 }}>{eyebrow && <Text style={layout.eyebrow}>{eyebrow}</Text>}
@@ -20,7 +21,7 @@ export function FeatureCard({ title, subtitle, source, color = colors.lavender, 
   return <Pressable accessibilityRole="button" accessibilityLabel={`${title}. ${subtitle}`} onPress={onPress}
     style={({ pressed }) => [styles.feature, { backgroundColor: color }, pressed && { opacity: 0.75 }]}>
     <Text style={styles.featureTitle}>{title}</Text><Text style={layout.small}>{subtitle}</Text>
-    <View pointerEvents="none" style={styles.featureArt}><MaterialIcons name="arrow-forward" size={19} color={colors.purpleDark} /><Artwork source={source} size={50} /></View>
+    <View pointerEvents="none" style={styles.featureArt}><Glyph name="arrow-forward" size={19} color={colors.purpleDark} /><Artwork source={source} size={50} /></View>
   </Pressable>;
 }
 
@@ -34,7 +35,7 @@ export function ActivityCard({ title, subtitle, onPress, source, icon = "arrow-f
     style={({ pressed }) => [styles.activity, disabled && { opacity: 0.55 }, pressed && { backgroundColor: colors.lavender }]}>
     <View style={[styles.activityArt, mobile && styles.activityArtPlain]}>{source ? <Artwork source={source} size={mobile ? 47 : 43} /> : <MaterialIcons name={icon} size={mobile ? 29 : 26} color={colors.purpleDark} />}</View>
     <View style={layout.grow}><Text style={styles.activityTitle}>{title}</Text><Text style={layout.small}>{subtitle}</Text></View>
-    <MaterialIcons name={disabled ? "lock-outline" : "arrow-forward"} size={20} color={colors.purpleDark} />
+    <Glyph name={disabled ? "lock-outline" : "arrow-forward"} size={20} color={colors.purpleDark} />
   </Pressable>;
 }
 

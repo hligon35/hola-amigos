@@ -1,5 +1,5 @@
 import { Artwork } from "./Artwork";
-import { navigation } from "../game/artwork";
+import { glyphArt, navigation } from "../game/artwork";
 import type { ImageSourcePropType } from "react-native";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Enter } from "./Playful";
@@ -101,6 +101,8 @@ export function Action({
       : tone === "retry"
         ? "refresh"
         : undefined);
+  // Navigation art first, then the matching sticker glyph from the UI icon sheet.
+  const art = artwork ?? (icon && navigation[icon]) ?? glyphArt(glyph);
   return (
     <Pressable
       accessibilityRole="button"
@@ -127,9 +129,7 @@ export function Action({
       ]}
     >
       <View style={s.buttonRow}>
-        {artwork || (icon && navigation[icon]) ? (
-          <Artwork source={(artwork ?? navigation[icon!])} size={32} />
-        ) : !!glyph && <MaterialIcons name={glyph} size={22} color={textColor} />}
+        {art ? <Artwork source={art} size={32} /> : !!glyph && <MaterialIcons name={glyph} size={22} color={textColor} />}
         <Text style={[s.buttonText, { color: textColor }]}>{label}</Text>
       </View>
     </Pressable>

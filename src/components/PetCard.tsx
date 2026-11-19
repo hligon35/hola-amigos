@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { MaterialIcons } from "@expo/vector-icons";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { useGameSpeech } from "./useGameSpeech";
 import { Action, Body, Card, Title, s } from "./ui";
@@ -15,6 +14,7 @@ import { colors, layout } from "./theme";
 import { activities, bedArt, outfitArt, shopArt } from "../game/artwork";
 import { careFor, dayKey, type Pet, type Player } from "../game/model";
 import { items, getMission } from "../game/content";
+import { Glyph } from "./Glyph";
 export function PetCard({
   pet,
   p,
@@ -73,7 +73,7 @@ export function PetCard({
                 alignItems: "center", justifyContent: "center", gap: 7, padding: 8 }}>
               <View style={{ width: 34, height: 34, alignItems: "center", justifyContent: "center" }}>
                 {done.includes(c)
-                  ? <MaterialIcons name="check-circle-outline" size={24} color={colors.purpleDark} />
+                  ? <Glyph name="check-circle-outline" size={24} color={colors.purpleDark} />
                   : <Artwork source={c === "food" ? activities.eat : c === "play" ? activities.play : activities.rest} size={34} />}
               </View>
               <Text style={{ fontSize: 13, color: colors.ink, fontWeight: "800", textAlign: "center" }}>{c === "food" ? "Snack" : c === "play" ? "Play" : "Rest"}</Text>

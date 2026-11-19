@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { MaterialIcons } from "@expo/vector-icons";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { difficulties, type DifficultyId } from "../game/difficulties";
 import { getMission, missions } from "../game/content";
@@ -13,6 +12,7 @@ import { Artwork } from "./Artwork";
 import { ChapterArtwork } from "./ChapterArtwork";
 import { LearningProgress } from "./LearningProgress";
 import { colors, layout } from "./theme";
+import { Glyph } from "./Glyph";
 
 export function JourneyMap({ player, onOpen, initialMission }: {
   player: Player; onOpen: (mission: string) => void; initialMission?: string;
@@ -32,7 +32,7 @@ export function JourneyMap({ player, onOpen, initialMission }: {
       {difficulties.map((d) => <Pressable key={d.id} accessibilityRole="button" accessibilityState={{ selected: difficulty === d.id }} aria-pressed={difficulty === d.id}
         accessibilityLabel={`${d.label}${player.unlockedDifficulties.includes(d.id) ? "" : ", locked"}`}
         onPress={() => setDifficulty(d.id)} style={[styles.level, difficulty === d.id && styles.selected]}>
-        {!player.unlockedDifficulties.includes(d.id) && <MaterialIcons name="lock-outline" size={14} color={colors.muted} />}
+        {!player.unlockedDifficulties.includes(d.id) && <Glyph name="lock-outline" size={14} color={colors.muted} />}
         <Text style={[styles.levelText, difficulty === d.id && { color: colors.purpleDark }]}>{d.label}</Text>
       </Pressable>)}
     </ScrollView>
@@ -51,7 +51,7 @@ export function JourneyMap({ player, onOpen, initialMission }: {
           <Text style={layout.small}>{m.title}</Text>
           <Text style={[styles.status, current && { color: colors.purpleDark }]}>{completed ? "Rescued ✓" : open ? "Ready to explore" : "Still to discover"}</Text>
         </View>
-        <MaterialIcons name={completed ? "check-circle-outline" : open ? "arrow-forward" : "lock-outline"} size={21} color={open ? colors.purpleDark : colors.muted} />
+        <Glyph name={completed ? "check-circle-outline" : open ? "lock-open" : "lock-outline"} size={21} color={open ? colors.purpleDark : colors.muted} />
       </Pressable>;
     })}
     <Action label="Learning goals & unlocked worlds" secondary icon="school" onPress={() => setGoals(true)} />

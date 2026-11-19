@@ -18,7 +18,7 @@ vm.runInNewContext(compiled, {
   exports: module.exports,
   require: (path) => { const full = resolve(dirname(file), path).replaceAll("\\", "/"); imports.push(full); return full; },
 });
-const { characterArt, characters, companionIdentity, explorerArt, navigation, badgeArtwork, artwork, worldArt, worlds } = module.exports;
+const { characterArt, characters, companionIdentity, explorerArt, navigation, badgeArtwork, artwork, worldArt, worlds, ui, glyphArt } = module.exports;
 
 test("every bundled artwork reference exists and is a PNG, excluding drafts and sheets", () => {
   assert.ok(imports.length > 60);
@@ -58,7 +58,7 @@ test("runtime art stays within display budgets and preserves portrait and landsc
       : file.includes("/brand/") ? 576 : file.endsWith("empty-pet.png") ? 384 : file.includes("/Scenery/") ? 960 : file.includes("Illustrations/") ? 576
       : file.includes("sanctuary-pet-house") ? 450 : file.includes("/Navigation/") ? 144
       : file.includes("Badges and Rewards") ? 192 : file.includes("/vocabulary/") ? 288 : file.includes("/activities/") ? 320
-      : file.includes("/equipment/") ? 384 : file.includes("/Players/") ? 288 : 432;
+      : file.includes("/equipment/") ? 384 : file.includes("/ui/") ? 96 : file.includes("/Players/") ? 288 : 432;
     assert.ok(image.width <= edge && image.height <= edge, file);
     assert.ok(file.includes("/runtime/"), "Screens bundle derivatives, never source masters");
     if (file.includes("/Scenery/") && !file.endsWith("empty-pet.png")) assert.ok(Math.abs(image.width / image.height - 4 / 3) < 0.01, file);
@@ -89,3 +89,21 @@ test("task 17 badges have distinct masters and chest states preserve real transp
   }
 });
 
+
+test("UI sticker glyphs are clean cutouts from the icon sheet and map to their vector names", async () => {
+  assert.equal(Object.keys(ui).length, 15);
+  for (const [name, file] of Object.entries(ui)) {
+    const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    assert.equal(data[info.channels - 1], 0, `${name}: transparent corner, no black matte`);
+    let dark = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i + 3] > 200 && data[i] < 30 && data[i + 1] < 30 && data[i + 2] < 30) dark++;
+    assert.ok(dark < (info.width * info.height) * 0.01, `${name}: no leftover sheet background`);
+  }
+  assert.equal(glyphArt("check"), ui.check);
+  assert.equal(glyphArt("refresh"), ui.retry);
+  assert.equal(glyphArt("lock-outline"), ui.lock);
+  assert.equal(glyphArt("lock-open"), ui.unlock);
+  assert.notEqual(ui.lock, ui.unlock);
+  assert.equal(glyphArt("arrow-back"), ui.back);
+  assert.equal(glyphArt("shopping-bag"), undefined, "icons without a sticker keep the vector glyph");
+});

@@ -22,6 +22,7 @@ for (const path of paths) {
     : path.startsWith("Navigation/") ? 144
     : path.startsWith("Badges and Rewards/") ? 192
     : path.includes("Illustrations/") ? 576
+    : path.startsWith("ui/") ? 96
     : path.startsWith("Players/") ? 288 : 432;
   const quantize = ["worlds/", "equipment/", "vocabulary/", "activities/"].some((group) => path.startsWith(group));
   await mkdir(dirname(output), { recursive: true });

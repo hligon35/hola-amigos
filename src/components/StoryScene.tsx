@@ -9,13 +9,13 @@ import { ButtonRow } from "./SettingsRow";
 import { useFeedback } from "./FeedbackProvider";
 import { useGameSpeech } from "./useGameSpeech";
 import { useKeyboardVisible } from "./useKeyboardVisible";
-import { characterArt, worldArt } from "../game/artwork";
+import { characterArt, glyphArt, ui, worldArt } from "../game/artwork";
 import type { StoryBeat } from "../game/story";
 import { useGame } from "../game/store";
 import { colors } from "./theme";
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-type Control = { label: string; icon: keyof typeof MaterialIcons.glyphMap; onPress: () => void; disabled?: boolean };
+type Control = { label: string; icon: keyof typeof MaterialIcons.glyphMap; onPress: () => void; disabled?: boolean; muted?: boolean };
 
 /**
  * The cinematic half of a chapter: the chapter background, characters, the current speech bubble
@@ -151,7 +151,7 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
       </Animated.View>
 
       <View style={styles.topBar}>
-        <SceneControl label="Pause adventure" icon="pause" onPress={() => { stop(); setPaused(true); }} />
+        <SceneControl label="Pause adventure" icon="menu" onPress={() => { stop(); setPaused(true); }} />
         <View style={styles.titlePill}>
           <Text numberOfLines={1} style={styles.title}>{title}</Text>
           <View accessible accessibilityRole="progressbar" accessibilityLabel="Rescue progress"
@@ -161,14 +161,14 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
         </View>
         <View style={styles.controls}>
           <SceneControl label="Replay dialogue" icon="replay" onPress={say} disabled={!audio || !beat.speech} />
-          <SceneControl label={audio ? "Turn spoken audio off" : "Turn spoken audio on"} icon={audio ? "volume-up" : "volume-off"}
+          <SceneControl label={audio ? "Turn spoken audio off" : "Turn spoken audio on"} icon="volume-up" muted={!audio}
             onPress={() => update((v) => ({ ...v, settings: { ...v.settings, audio: !v.settings.audio } }))} />
         </View>
       </View>
 
       <Sheet visible={paused} title="Adventure paused" onClose={() => setPaused(false)}>
         <Text style={styles.pauseText}>Your progress is saved after every answer.</Text>
-        <ButtonRow label="Keep playing" icon="play-arrow" onPress={() => setPaused(false)} />
+        <ButtonRow label="Keep playing" icon="arrow-forward" onPress={() => setPaused(false)} />
         <ButtonRow label="Exit adventure" description="Return to your journey map" icon="logout"
           onPress={() => { setPaused(false); onExit(); }} />
       </Sheet>
@@ -176,11 +176,13 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
   );
 }
 
-function SceneControl({ label, icon, onPress, disabled = false }: Control) {
+function SceneControl({ label, icon, onPress, disabled = false, muted = false }: Control) {
+  const art = glyphArt(icon);
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }}
     disabled={disabled} onPress={onPress}
-    style={({ pressed }) => [styles.control, disabled && { opacity: 0.45 }, pressed && { transform: [{ scale: 0.94 }] }]}>
-    <MaterialIcons name={icon} size={24} color={colors.purpleDark} />
+    style={({ pressed }) => [styles.control, !!art && styles.sticker, disabled && { opacity: 0.45 }, pressed && { transform: [{ scale: 0.94 }] }]}>
+    {art ? <View style={muted && styles.muted}><Artwork source={art} size={44} /></View> : <MaterialIcons name={icon} size={24} color={colors.purpleDark} />}
+    {muted && <View style={styles.mutedBadge}><Artwork source={ui.cancel} size={20} /></View>}
   </Pressable>;
 }
 
@@ -200,6 +202,9 @@ const styles = StyleSheet.create({
   burst: { position: "absolute", left: 0, right: 0, alignItems: "center" },
   topBar: { position: "absolute", top: 8, left: 10, right: 10, flexDirection: "row", alignItems: "flex-start", gap: 8 },
   controls: { flexDirection: "row", gap: 6 },
+  sticker: { backgroundColor: "transparent", boxShadow: "none" },
+  muted: { opacity: 0.5 },
+  mutedBadge: { position: "absolute", right: -2, bottom: -2 },
   control: { width: 44, height: 44, borderRadius: 22, backgroundColor: "#ffffffe6", alignItems: "center", justifyContent: "center", boxShadow: "0 2px 8px #1d2f2b33" },
   titlePill: { flex: 1, minWidth: 0, alignItems: "center", gap: 5, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 16, backgroundColor: "#ffffffcc" },
   title: { maxWidth: "100%", fontSize: 12, fontWeight: "800", color: colors.ink },

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { MaterialIcons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
 import { characterArt, companionIdentity } from "../game/artwork";
@@ -11,6 +10,7 @@ import { Character } from "./Character";
 import { useCompanion } from "./CompanionProvider";
 import { ButtonRow, ToggleRow } from "./SettingsRow";
 import { colors, layout } from "./theme";
+import { Glyph } from "./Glyph";
 
 /** Inline placement sits among a lesson's answer controls instead of floating over the page. */
 export function FloatingCompanion({ player, inline = false }: { player: Player; inline?: boolean }) {
@@ -24,7 +24,7 @@ export function FloatingCompanion({ player, inline = false }: { player: Player; 
       accessibilityHint="Opens your companion’s help panel" accessibilityState={{ expanded: open }} onPress={() => { setChoosing(false); setOpen(true); }}
       style={({ pressed }) => [styles.bubble, inline && styles.inline, pressed && { opacity: 0.8 }]}>
       <Artwork source={characterArt(companionIdentity(player.companion), hint?.event === "correct" ? "celebrate" : hint?.event === "retry" ? "encouraging" : "happy")!} size={inline ? 56 : 64} />
-      <View style={styles.help}><MaterialIcons name="chat-bubble-outline" size={15} color={colors.purpleDark} /></View>
+      <View style={styles.help}><Glyph name="help-outline" size={18} /></View>
     </Pressable>
     <Sheet visible={open} title={choosing ? "Choose your companion" : `${player.companion.split(" ")[0]} is here to help`} onClose={() => setOpen(false)}>
       {open && (choosing ? companions.map((companion) => <View key={companion} style={layout.row}>

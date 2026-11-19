@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { MaterialIcons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useGameSpeech } from "../components/useGameSpeech";
@@ -11,6 +10,7 @@ import { recordings } from "../game/speech";
 import { colors, layout } from "../components/theme";
 import { companions, createPlayer, type Player } from "../game/model";
 import { useGame } from "../game/store";
+import { Glyph } from "../components/Glyph";
 
 export default function Characters() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -50,7 +50,7 @@ function CharacterSelection({ player }: { player?: Player }) {
         style={[styles.character, companion === choice && { backgroundColor: colors.lavender, borderColor: colors.purple }]}>
         <Artwork source={characterArt(companionIdentity(choice), speaking === choice ? "speaking" : companion === choice ? "celebrate" : "happy")!} size={96} />
         <Text style={[layout.section, { textAlign: "center" }]}>{choice.split(" ")[0]}</Text>
-        <MaterialIcons name={companion === choice ? "check-circle" : "radio-button-unchecked"} size={24} color={colors.purpleDark} />
+        <Glyph name={companion === choice ? "check-circle" : "radio-button-unchecked"} size={24} color={colors.purpleDark} />
       </Pressable>)}
     </View>
     <Action label="Start exploring" icon="arrow-forward" disabled={!companion} onPress={() => {
@@ -67,7 +67,7 @@ function CharacterSelection({ player }: { player?: Player }) {
         style={[styles.character, avatar === choice && { backgroundColor: colors.lavender, borderColor: colors.purple }]}>
         <Artwork source={explorerArt("", choice)!} width={104} height={156} />
         <Text style={[layout.section, { textAlign: "center" }]}>{choice === "aubrey" ? "Aubrey" : "Lake’lynn (Lake)"}</Text>
-        <MaterialIcons name={avatar === choice ? "check-circle" : "radio-button-unchecked"} size={24} color={colors.purpleDark} />
+        <Glyph name={avatar === choice ? "check-circle" : "radio-button-unchecked"} size={24} color={colors.purpleDark} />
       </Pressable>)}
     </View>
     <Text style={layout.section}>What should we call you?</Text>

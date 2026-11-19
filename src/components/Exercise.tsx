@@ -10,10 +10,11 @@ import {
   type Challenge,
 } from "../game/content";
 import { teachingNote } from "../game/teaching";
-import { lessonArt, optionArt } from "../game/artwork";
+import { glyphArt, lessonArt, optionArt } from "../game/artwork";
 import { exerciseBeat, lessonRate, type StoryBeat } from "../game/story";
 import { shuffle } from "../game/shuffle";
 import { Artwork } from "./Artwork";
+import { Glyph } from "./Glyph";
 import { StoryPanel } from "./StoryScene";
 import { Action, Body, Card, Title, s } from "./ui";
 import { useGame } from "../game/store";
@@ -203,7 +204,7 @@ export function Exercise({
               {art[i] && <Artwork source={art[i]!} size={48} />}
               <Text style={styles.tileText}>{value}</Text>
               {checked && <View style={styles.badge}>
-                <MaterialIcons name={correct ? "check-circle" : "cancel"} size={24} color={correct ? "#21804b" : "#bc5637"} />
+                <Glyph name={correct ? "check-circle" : "cancel"} size={22} color={correct ? "#21804b" : "#bc5637"} />
               </View>}
             </Pressable>
           );
@@ -297,8 +298,9 @@ function IconButton({ label, icon, onPress, disabled = false, primary = false }:
   label: string; icon: keyof typeof MaterialIcons.glyphMap; onPress: () => void; disabled?: boolean; primary?: boolean;
 }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
-    style={({ pressed }) => [styles.icon, primary && styles.iconPrimary, disabled && { opacity: 0.45 }, pressed && styles.pressed]}>
-    <MaterialIcons name={icon} size={primary ? 30 : 26} color={primary ? colors.white : colors.purpleDark} />
+    style={({ pressed }) => [styles.icon, primary && styles.iconPrimary, !!glyphArt(icon) && styles.iconSticker, disabled && { opacity: 0.45 }, pressed && styles.pressed]}>
+    {glyphArt(icon) ? <Artwork source={glyphArt(icon)!} size={primary ? 60 : 48} />
+      : <MaterialIcons name={icon} size={primary ? 30 : 26} color={primary ? colors.white : colors.purpleDark} />}
   </Pressable>;
 }
 
@@ -306,7 +308,7 @@ const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 10, paddingTop: 6 },
   tile: { alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 10, paddingHorizontal: 12,
     borderRadius: 18, borderWidth: 2, borderBottomWidth: 4, borderColor: "#ddd3ef", backgroundColor: colors.white },
-  badge: { position: "absolute", top: -13, right: -11, borderRadius: 14, backgroundColor: colors.white },
+  badge: { position: "absolute", top: -14, right: -12 },
   tileText: { fontSize: 16, lineHeight: 21, fontWeight: "800", color: colors.ink, textAlign: "center" },
   selected: { borderColor: colors.purple, backgroundColor: colors.lavender },
   success: { borderColor: "#21804b", backgroundColor: "#e2f6e8" },
@@ -326,6 +328,7 @@ const styles = StyleSheet.create({
   space: { flexGrow: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 14 },
   icon: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center", backgroundColor: colors.lavender },
   iconPrimary: { width: 60, height: 60, borderRadius: 30, backgroundColor: colors.purple, borderBottomWidth: 4, borderColor: colors.purpleDark },
+  iconSticker: { backgroundColor: "transparent", borderBottomWidth: 0 },
   bar: { flexDirection: "row", alignItems: "center", gap: 12 },
   grow: { flex: 1, minWidth: 0 },
   note: { fontSize: 14, lineHeight: 21, color: colors.ink },

@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from "react";
-import { MaterialIcons } from "@expo/vector-icons";
 import { router, usePathname } from "expo-router";
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -13,6 +12,7 @@ import { FloatingCompanion } from "./FloatingCompanion";
 import { ButtonRow } from "./SettingsRow";
 import { useKeyboardVisible } from "./useKeyboardVisible";
 import { colors, layout } from "./theme";
+import { Glyph } from "./Glyph";
 
 const logo = require("../../public/icon-192.png");
 
@@ -42,7 +42,7 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
     <Pressable accessibilityRole="button" accessibilityLabel={p ? `Switch explorer, currently ${p.name}` : "Choose explorer"}
       onPress={() => setProfiles(true)} style={styles.profile}>
       {p && <Artwork source={explorerArt(p.name, p.avatar) ?? characterArt(companionIdentity(p.companion), "happy")!} size={28} />}
-      {!p && <MaterialIcons name="person-outline" size={24} color={colors.purpleDark} />}
+      {!p && <Glyph name="person-outline" size={24} color={colors.purpleDark} />}
       {!mobile && <Text numberOfLines={1} style={styles.profileName}>{p?.name ?? "Explorers"}</Text>}
     </Pressable>
   );
@@ -78,7 +78,7 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
         <View style={styles.backRow}>
           <Pressable accessibilityRole="button" accessibilityLabel={focusedLesson ? "Pause adventure and keep progress" : "Back"}
             style={styles.back} onPress={() => router.replace(p ? { pathname: parent, params: { id: p.id } } : parent)}>
-            <MaterialIcons name="arrow-back" size={18} color={colors.purpleDark} />
+            <Glyph name="arrow-back" size={18} color={colors.purpleDark} />
             <Text style={styles.backText}>{focusedLesson ? "Pause adventure" : parent === "/play" ? "Practice" : parent === "/explore" ? "Explore" : parent === "/explorers" ? "Explorers" : parent === "/" ? "Welcome" : "Family"}</Text>
           </Pressable>
         </View>
@@ -110,12 +110,12 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
             style={[styles.explorer, explorer.id === p?.id && styles.selected]}>
             <Artwork source={explorerArt(explorer.name, explorer.avatar) ?? characterArt(companionIdentity(explorer.companion), "happy")!} size={60} />
             <View style={layout.grow}><Text style={layout.section}>{explorer.name}</Text><Text style={layout.small}>{explorer.pets.length} friends · {explorer.coins} shells</Text></View>
-            <MaterialIcons name={explorer.id === p?.id ? "check-circle" : "arrow-forward"} size={22} color={colors.purpleDark} />
+            <Glyph name={explorer.id === p?.id ? "check-circle" : "arrow-forward"} size={22} color={colors.purpleDark} />
           </Pressable>
         ))}
         {p && <ButtonRow label="Change my character" icon="face" onPress={() => { setProfiles(false); router.push({ pathname: "/characters", params: { id: p.id } }); }} />}
         <Pressable accessibilityRole="button" onPress={() => { setProfiles(false); router.push("/explorers"); }} style={styles.back}>
-          <MaterialIcons name="person-add" size={20} color={colors.purpleDark} /><Text style={styles.backText}>Add or choose an explorer</Text>
+          <Glyph name="person-add" size={20} color={colors.purpleDark} /><Text style={styles.backText}>Add or choose an explorer</Text>
         </Pressable>
       </Sheet>
     </SafeAreaView>

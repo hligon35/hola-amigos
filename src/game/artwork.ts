@@ -114,6 +114,37 @@ export const navigation: Record<string, ImageSourcePropType> = {
   "settings": require("../../assets/runtime/Navigation/navigation-settings.png"),
 };
 
+// Sticker-style UI glyphs cut from the approved icon sheet (scripts/extract-ui-icons.mjs).
+export const ui = {
+  back: require("../../assets/runtime/ui/ui-back.png"),
+  next: require("../../assets/runtime/ui/ui-next.png"),
+  audio: require("../../assets/runtime/ui/ui-audio.png"),
+  speak: require("../../assets/runtime/ui/ui-speak.png"),
+  retry: require("../../assets/runtime/ui/ui-retry.png"),
+  check: require("../../assets/runtime/ui/ui-check.png"),
+  cancel: require("../../assets/runtime/ui/ui-cancel.png"),
+  info: require("../../assets/runtime/ui/ui-info.png"),
+  help: require("../../assets/runtime/ui/ui-help.png"),
+  menu: require("../../assets/runtime/ui/ui-menu.png"),
+  star: require("../../assets/runtime/ui/ui-star.png"),
+  lock: require("../../assets/runtime/ui/ui-lock.png"),
+  unlock: require("../../assets/runtime/ui/ui-unlock.png"),
+  profile: require("../../assets/runtime/ui/ui-profile.png"),
+  exit: require("../../assets/runtime/ui/ui-exit.png"),
+};
+
+// Vector icon names that have a matching sticker glyph; anything else keeps its vector icon.
+const glyphs: Record<string, ImageSourcePropType> = {
+  "arrow-forward": ui.next, "arrow-back": ui.back, check: ui.check, "check-circle": ui.check, "check-circle-outline": ui.check,
+  verified: ui.check, cancel: ui.cancel, close: ui.cancel, "volume-up": ui.audio, mic: ui.speak, "mic-none": ui.speak,
+  refresh: ui.retry, replay: ui.retry, "restart-alt": ui.retry, pause: ui.exit, logout: ui.exit, "info-outline": ui.info,
+  "lightbulb-outline": ui.help, "help-outline": ui.help, menu: ui.menu, star: ui.star, lock: ui.lock, "lock-outline": ui.lock,
+  "lock-open": ui.unlock, "person-outline": ui.profile, "person-add": ui.profile, face: ui.profile,
+};
+export function glyphArt(name?: string): ImageSourcePropType | undefined {
+  return name ? glyphs[name] : undefined;
+}
+
 export const artwork = {
   wordmark: require("../../assets/runtime/brand/wordmark.png"),
   shell: require("../../assets/runtime/Badges and Rewards/shell-currency.png"),

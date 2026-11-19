@@ -202,7 +202,7 @@ export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: s
         <>
           <Action
             label="Play my recording"
-            icon="play-arrow"
+            icon="volume-up"
             disabled={busy || !uri}
             onPress={() =>
               void act(async () => {
