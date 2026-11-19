@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Text, TextInput, View } from "react-native";
 import * as Speech from "expo-speech";
+import { useAudioPlayer } from "expo-audio";
+import { curriculumRecording } from "../game/recorded-speech";
+import { chooseSpeechVoice } from "../game/voices";
 import {
   normalize,
   personalize,
@@ -56,6 +59,7 @@ export function Exercise({
   const [spelling, setSpelling] = useState("");
   const submitted = useRef(solved);
   const speechToken = useRef(0);
+  const clipPlayer = useAudioPlayer(null);
   useCompanionHint({
     text: q.hint, used: hint, disabled: correct || phase === "learn", mission,
     event: correct ? "correct" : feedback ? "retry" : "welcome",
@@ -65,8 +69,9 @@ export function Exercise({
     () => () => {
       speechToken.current++;
       void Speech.stop();
+      clipPlayer.pause();
     },
-    [],
+    [clipPlayer],
   );
   const text = (v: string) => personalize(v, name);
   // Illustrations appear while learning and after success; never beside open answer choices.
@@ -74,16 +79,20 @@ export function Exercise({
   const speak = async () => {
     const token = ++speechToken.current;
     void Speech.stop();
+    clipPlayer.pause();
+    const recording = curriculumRecording(mission, q.id);
+    if (recording) {
+      clipPlayer.replace(recording);
+      clipPlayer.play();
+      return;
+    }
     const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
     if (speechToken.current !== token) return;
-    const spanish = voices.filter((voice) => voice.language.startsWith("es"));
     const index = [...q.id].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
     const difficulty = getMission(mission)?.difficulty;
     Speech.speak(text(q.spanish), {
       language: "es-MX",
-      voice: spanish.length
-        ? spanish[index % spanish.length].identifier
-        : undefined,
+      voice: chooseSpeechVoice(voices, "es-MX", index),
       rate:
         difficulty === "advanced"
           ? 1
@@ -104,6 +113,7 @@ export function Exercise({
     setSelectedAnswer(value);
     setAttempt((n) => n + 1);
     void Speech.stop();
+    clipPlayer.pause();
     signal(ok ? "success" : "retry");
     onAnswer(ok, hint || transcript);
     setCorrect(ok);
@@ -142,6 +152,7 @@ export function Exercise({
                 icon="mic"
                 onPress={() => {
                   void Speech.stop();
+                  clipPlayer.pause();
                   setPhase("try");
                 }}
               />
