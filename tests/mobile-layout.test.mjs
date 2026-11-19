@@ -59,8 +59,8 @@ test("all five mobile destinations render at narrow phone, phone and tablet widt
   for (width of [320, 390, 768]) for (const [file, route] of [["journey", "/journey"], ["explore", "/explore"], ["play", "/play"], ["sanctuary", "/sanctuary"], ["family", "/family"]]) {
     const html = render(file, route);
     assert.match(html, /HolaVerse/);
-    assert.equal((html.match(/role="tab"/g) ?? []).length, 5, `${route}, ${width}`);
-    assert.equal((html.match(/aria-selected="true"/g) ?? []).length, 1, `${route}: one current tab`);
+    assert.equal((html.match(/role="tab"/g) ?? []).length, route === "/explore" ? 8 : 5, `${route}, ${width}`);
+    assert.equal((html.match(/aria-selected="true"/g) ?? []).length, route === "/explore" ? 2 : 1, `${route}: one current tab per tab list`);
     for (const label of ["Home", "Explore", "Practice", "Pets", "Family"]) assert.ok(html.includes(`aria-label="${label}"`));
   }
 });

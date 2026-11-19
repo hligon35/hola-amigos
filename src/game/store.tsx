@@ -67,12 +67,12 @@ export function GameProvider({ children }: { children: ReactNode }) {
       if (AppState.currentState === "background" || AppState.currentState === "inactive") return;
       const now = Date.now();
       const rolls = new Map(save.players.map((player) => [
-        player.id, new Map(player.pets.map((pet) => [pet.mission, Math.random()])),
+        player.id, { pet: Math.random(), delay: Math.random(), need: Math.random() },
       ]));
-      setSave((current) => advancePetCare(current, now, (id, mission) => rolls.get(id)?.get(mission) ?? 0.5));
+      setSave((current) => advancePetCare(current, now, (id) => rolls.get(id) ?? { pet: 0.5, delay: 0.5, need: 0.5 }));
     };
     tick();
-    const timer = setInterval(tick, 15_000);
+    const timer = setInterval(tick, 1_000);
     const subscription = AppState.addEventListener("change", (state) => { if (state === "active") tick(); });
     return () => { clearInterval(timer); subscription.remove(); };
   }, [ready, save.players]);

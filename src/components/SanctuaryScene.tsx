@@ -3,7 +3,7 @@ import { artwork, bedArt, characterArt, decorations, outfitArt, petIdentity, sho
 import { Artwork } from "./Artwork";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Mascot } from "./Playful";
-import { careQuestions, type Player } from "../game/model";
+import { activeCareRequest, careQuestions, type Player } from "../game/model";
 import { getMission, items } from "../game/content";
 import { CareBadge } from "./CareBadge";
 export const petKind = (mission: string): "puppy" | "kitten" | "axolotl" => {
@@ -75,11 +75,13 @@ export function SanctuaryScene({
             gap: 10,
           }}
         >
-          {player.pets.map((p) => (
+          {player.pets.map((p) => {
+            const need = activeCareRequest(p)?.need;
+            return (
             <Pressable
               key={p.mission}
               accessibilityRole="button"
-              accessibilityLabel={`Select ${p.name}${p.careRequest?.need ? `, ${careQuestions[p.careRequest.need].label} requested` : ""}`}
+              accessibilityLabel={`Select ${p.name}${need ? `, ${careQuestions[need].label} requested` : ""}`}
               accessibilityState={{ selected: p.mission === selected }}
               onPress={() => onSelect(p.mission)}
               style={{
@@ -95,7 +97,7 @@ export function SanctuaryScene({
                 gap: 8,
               }}
             >
-              {p.careRequest?.need && <View style={{ position: "absolute", right: 7, top: 7 }}><CareBadge /></View>}
+              {need && <View style={{ position: "absolute", right: 7, top: 7 }}><CareBadge /></View>}
               <Mascot small kind={petKind(p.mission)} mission={p.mission} />
               <Text
                 style={{
@@ -108,7 +110,8 @@ export function SanctuaryScene({
                 {p.name}
               </Text>
             </Pressable>
-          ))}
+            );
+          })}
         </View>
         {!player.pets.length && (
           <View style={{ alignItems: "center", gap: 6 }}>

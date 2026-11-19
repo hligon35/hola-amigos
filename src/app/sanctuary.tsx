@@ -12,7 +12,7 @@ import { Wallet } from "../components/Playful";
 import { colors, layout } from "../components/theme";
 import { activityIcons, artwork, characterArt, navigation } from "../game/artwork";
 import { useGame } from "../game/store";
-import { careQuestions, type Player } from "../game/model";
+import { activeCareRequest, careQuestions, type Player } from "../game/model";
 import { CareBadge } from "../components/CareBadge";
 import { FloatingCompanion } from "../components/FloatingCompanion";
 
@@ -27,7 +27,7 @@ export default function Sanctuary() {
 
 function SanctuaryContent({ p, fromLesson }: { p: Player; fromLesson: boolean }) {
   const { save, update } = useGame();
-  const [selectedPet, setSelectedPet] = useState(() => p.pets.find((pet) => pet.careRequest?.need)?.mission ?? "");
+  const [selectedPet, setSelectedPet] = useState(() => p.pets.find((pet) => activeCareRequest(pet))?.mission ?? "");
   const [panel, setPanel] = useState<"home" | "shop" | null>(null);
   const active = p.pets.find((pet) => pet.mission === selectedPet) ?? p.pets[0];
   const change = (fn: (p: Player) => Player) => update((v) => ({ ...v, players: v.players.map((x) => x.id === p.id ? fn(x) : x) }));
@@ -39,14 +39,17 @@ function SanctuaryContent({ p, fromLesson }: { p: Player; fromLesson: boolean })
     <View style={[layout.spread, { flexWrap: "wrap" }]}><PageHeading eyebrow="YOUR SANCTUARY" title="Hello, little friends." /><Wallet coins={p.coins} /></View>
     {p.pets.length ? <>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 9 }}>
-        {p.pets.map((pet) => <Pressable key={pet.mission} accessibilityRole="button"
-          accessibilityLabel={`Select ${pet.name}${pet.careRequest?.need ? `, ${careQuestions[pet.careRequest.need].label} requested` : ""}`}
+        {p.pets.map((pet) => {
+          const need = activeCareRequest(pet)?.need;
+          return <Pressable key={pet.mission} accessibilityRole="button"
+          accessibilityLabel={`Select ${pet.name}${need ? `, ${careQuestions[need].label} requested` : ""}`}
           accessibilityState={{ selected: active?.mission === pet.mission }} aria-pressed={active?.mission === pet.mission} onPress={() => setSelectedPet(pet.mission)}
           style={{ minHeight: 58, flexDirection: "row", alignItems: "center", gap: 7, paddingHorizontal: 12, borderWidth: 1,
             borderColor: active?.mission === pet.mission ? "#b8a3dc" : colors.line, borderRadius: 18, backgroundColor: active?.mission === pet.mission ? colors.lavender : colors.white }}>
           <Artwork source={characterArt(pet.mission, "happy") ?? navigation.pets} size={40} /><Text style={[layout.small, { fontWeight: "800", color: colors.ink }]}>{pet.name}</Text>
-          {pet.careRequest?.need && <CareBadge />}
-        </Pressable>)}
+          {need && <CareBadge />}
+        </Pressable>;
+        })}
       </ScrollView>
       <PetCard key={active.mission} pet={active} p={p} change={change} audio={save.settings.audio} />
     </> : <Card color={colors.mint}>

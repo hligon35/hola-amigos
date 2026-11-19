@@ -18,8 +18,10 @@ import {
   dayKey,
   careFor,
   advancePetCare,
-  answerPetCare,
+  careBonus,
+  careWindowMs,
   pendingPetCare,
+  answerPetCare,
 } from "../src/game/model.ts";
 import { missions, normalize } from "../src/game/content.ts";
 const finish = (p, id) => {
@@ -178,37 +180,53 @@ test("pet care is repeat-safe and unavailable before rescue", () => {
   assert.equal(cared.coins, rescued.coins);
 });
 
-test("pet care requests are staggered, survive a reload and clear only for the correct need", () => {
-  const now = new Date(2025, 6, 1, 12).getTime();
-  const minute = 60_000;
-  const save = emptySave();
+test("five random pet care requests expire, pay once, survive reload and reset the next day", () => {
+  let now = new Date(2025, 6, 1, 9).getTime();
+  let save = emptySave();
   save.players = [finish(finish(createPlayer("A", "a"), "dock"), "cafe"), createPlayer("B", "b")];
-  const roll = (_id, mission) => mission === "dock" ? 0 : 0.75;
-  const planned = advancePetCare(decode(JSON.stringify(save)), now, roll);
-  assert.deepEqual(planned.players[0].pets.map((pet) => pet.careRequest.at), [now + 2 * minute, now + 6.5 * minute]);
-  assert.equal(advancePetCare(planned, now + minute, roll), planned);
-  const first = advancePetCare(planned, now + 2 * minute, roll);
-  assert.equal(pendingPetCare(first.players[0]), 1);
-  assert.equal(first.players[0].pets[0].careRequest.need, "food");
+  const coins = save.players[0].coins;
+  let draw = { pet: 0, delay: 0, need: 0 };
+  const tick = (at) => advancePetCare(save, at, () => draw);
+  save = tick(now);
+  assert.equal(save.players[0].pets[0].careRequest.at, now + 120_000);
+  assert.equal(tick(now + 60_000), save);
 
-  const later = new Date(2025, 6, 2, 12).getTime();
-  const both = decode(JSON.stringify(advancePetCare(first, later, roll)));
-  const player = both.players[0];
-  assert.equal(pendingPetCare(player), 2);
-  assert.equal(pendingPetCare(both.players[1]), 0);
-  assert.equal(player.pets[1].careRequest.need, "rest");
-  assert.equal(answerPetCare(player, "dock", "food", "Jugar", later, 0), player);
-  const played = answerPetCare(player, "dock", "play", "Jugar", later, 0);
-  assert.equal(pendingPetCare(played), 2, "Other care does not clear a snack request");
-  const fed = answerPetCare(played, "dock", "food", "comida", later, 0);
-  assert.equal(pendingPetCare(fed), 1);
-  assert.equal(fed.pets[0].careRequest.at, later + 45 * minute);
-  assert.equal(fed.pets[1], player.pets[1]);
-  assert.equal(fed.coins, player.coins);
-  const again = advancePetCare({ ...both, players: [fed, both.players[1]] }, later + 45 * minute, roll);
-  assert.equal(again.players[0].pets[0].careRequest.need, "rest", "Completed care is skipped for the day");
-  both.players[0].pets[0].careRequest.need = "unknown";
-  assert.throws(() => decode(JSON.stringify(both)), /Invalid save/);
+  for (let chance = 1; chance <= 5; chance++) {
+    const waiting = save.players[0].pets.find((pet) => pet.careRequest);
+    now = waiting.careRequest.at;
+    save = decode(JSON.stringify(tick(now)));
+    const player = save.players[0];
+    const request = player.pets.find((pet) => pet.careRequest);
+    assert.equal(player.careChances.offered, chance);
+    assert.equal(pendingPetCare(player, now), 1);
+    assert.equal(pendingPetCare(save.players[1], now), 0);
+    assert.equal(request.careRequest.need, chance === 3 ? "rest" : "food");
+    assert.equal(answerPetCare(player, request.mission, request.careRequest.need, "Jugar", now, now), player);
+    assert.equal(answerPetCare(player, request.mission, "play", "Jugar", now, now), player);
+    assert.equal(answerPetCare(player, request.mission, request.careRequest.need, "Comida", now, now - 1), player);
+    if (chance === 3) {
+      assert.equal(answerPetCare(player, "cafe", "rest", "Descansar", now + careWindowMs, now), player);
+      assert.equal(pendingPetCare(player, now + careWindowMs), 0);
+      now += careWindowMs;
+    } else {
+      const fed = answerPetCare(player, waiting.mission, "food", "comida", now + careWindowMs - 1, now);
+      assert.equal(fed.coins, player.coins + careBonus);
+      assert.equal(answerPetCare(fed, waiting.mission, "food", "Comida", now + careWindowMs - 1, now), fed);
+      save = { ...save, players: [fed, save.players[1]] };
+      now += careWindowMs - 1;
+    }
+    draw = { pet: chance === 2 ? 0.75 : 0, delay: chance / 10, need: chance === 2 ? 0.9 : 0 };
+    save = tick(now);
+  }
+
+  assert.equal(save.players[0].coins, coins + 4 * careBonus);
+  assert.equal(pendingPetCare(save.players[0], now), 0);
+  assert.equal(tick(now + 180 * 60_000), save);
+  const tomorrow = tick(new Date(2025, 6, 2, 9).getTime());
+  assert.equal(tomorrow.players[0].careChances.offered, 0);
+  assert.ok(tomorrow.players[0].pets.some((pet) => pet.careRequest));
+  tomorrow.players[0].careChances.offered = 6;
+  assert.throws(() => decode(JSON.stringify(tomorrow)), /Invalid save/);
 });
 test("content ids, sentence solutions, and answer choices are internally consistent", () => {
   for (const m of missions) {

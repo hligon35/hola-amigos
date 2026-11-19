@@ -12,11 +12,11 @@ export default function Explore() {
   if (!ready || !p) return <Screen><Body>{ready ? "Choose an explorer first." : "Loading your world…"}</Body>
     {ready && <Action label="Return to HolaVerse" onPress={() => router.replace("/")} />}</Screen>;
   return <Screen>
-    <PageHeading eyebrow="ADVENTURE TRAIL" title="One friend at a time." subtitle="Every little step leads to a new discovery." />
-    <ActivityCard title="The friendship map" subtitle="Story discoveries with the market keeper" source={navigation.explore}
-      onPress={() => router.push({ pathname: "/adventure", params: { id } })} />
+    <PageHeading title="Your learning journey" />
     <JourneyMap key={`${id}-${mission ?? ""}`} initialMission={mission} player={p}
       onOpen={(mission) => router.push({ pathname: "/mission", params: { id, mission } })} />
+    <ActivityCard title="The friendship map" subtitle="Story discoveries with the market keeper" source={navigation.explore}
+      onPress={() => router.push({ pathname: "/adventure", params: { id } })} />
   </Screen>;
 }
 

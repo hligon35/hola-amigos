@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { useGameSpeech } from "./useGameSpeech";
 import { Action, Body, Card, Title, s } from "./ui";
@@ -12,9 +12,8 @@ import { Sheet } from "./Sheet";
 import { ActivityCard } from "./CompactCards";
 import { colors, layout } from "./theme";
 import { activities, activityIcons, bedArt, outfitArt, shopArt } from "../game/artwork";
-import { answerPetCare, careNeeds, careQuestions, dayKey, isCorrectCareAnswer, type CareNeed, type Pet, type Player } from "../game/model";
+import { activeCareRequest, answerPetCare, careBonus, careDailyLimit, careNeeds, careQuestions, careWindowMs, dayKey, isCorrectCareAnswer, type Pet, type Player } from "../game/model";
 import { items, getMission } from "../game/content";
-import { Glyph } from "./Glyph";
 import { CareBadge } from "./CareBadge";
 import { shuffle } from "../game/shuffle";
 export function PetCard({
@@ -34,21 +33,31 @@ export function PetCard({
   const [attempt, setAttempt] = useState(0);
   const [lastChoice, setLastChoice] = useState("");
   const { signal } = useFeedback();
-  const [activity, setActivity] = useState<CareNeed>();
+  const [openedAt, setOpenedAt] = useState<number>();
   const [hint, setHint] = useState(false);
   const [options, setOptions] = useState<string[]>([]);
   const [answer, setAnswer] = useState("");
+  const [clock, setClock] = useState(() => Date.now());
+  const request = activeCareRequest(pet);
+  const requested = request?.need;
+  const activity = request && openedAt === request.at ? request.need : undefined;
   const selected = activity && careQuestions[activity];
-  const requested = pet.careRequest?.need;
-  const chooseCare = (need: CareNeed) => {
+  const seconds = request ? Math.ceil((request.at + careWindowMs - Math.max(clock, request.at)) / 1000) : 0;
+  useEffect(() => {
+    if (!requested) return;
+    const timer = setInterval(() => setClock(Date.now()), 250);
+    return () => clearInterval(timer);
+  }, [requested]);
+  const chooseCare = (need: typeof careNeeds[number]) => {
+    if (!request || activeCareRequest(pet)?.need !== need) return;
     stop();
-    setActivity(need);
+    setOpenedAt(request.at);
     setOptions(shuffle(careNeeds.map((option) => careQuestions[option].correct)));
     setLastChoice("");
     setAnswer("");
     setHint(false);
   };
-  const done = p.care[`${dayKey()}/${pet.mission}`] ?? [];
+  const offered = p.careChances?.day === dayKey() ? p.careChances.offered : 0;
   return (
     <Reaction
       attempt={attempt}
@@ -63,31 +72,31 @@ export function PetCard({
           mood={answer.startsWith("¡Gracias") ? (lastChoice === "Descansar" ? "resting" : "celebrate") : answer ? "encouraging" : activity || requested ? "thinking" : "happy"}
         />
         <View style={{ alignItems: "center", gap: 4 }}><Title>{pet.name}</Title><Text style={layout.small}>A happy friend, even when you’re away.</Text></View>
-        <View style={layout.spread}><Text style={layout.section}>A little care</Text><Text style={layout.small}>{done.length} / 3 today</Text></View>
-        {requested && <Text accessibilityLiveRegion="polite" style={layout.small}>{pet.name} would like to {requested === "food" ? "have a snack" : requested}.</Text>}
+        <View style={layout.spread}><Text style={layout.section}>A little care</Text><Text style={layout.small}>{offered} / {careDailyLimit} chances today</Text></View>
+        {requested ? <View style={layout.spread}>
+          <Text accessibilityLiveRegion="polite" style={[layout.small, layout.grow]}>{pet.name} would like to {requested === "food" ? "have a snack" : requested}. Earn {careBonus} shop shells.</Text>
+          <Text accessibilityLabel={`${seconds} seconds left`} style={{ color: colors.purpleDark, fontWeight: "800", fontVariant: ["tabular-nums"] }}>{seconds}s</Text>
+        </View> : <Text style={layout.small}>{offered >= careDailyLimit ? "All care chances have appeared today." : "Look for the Pets badge when a friend asks for care."}</Text>}
         <View style={{ flexDirection: "row", gap: 8 }}>
           {careNeeds.map((need) => {
             const pending = requested === need;
-            const complete = done.includes(need) && !pending;
             const question = careQuestions[need];
-            return <Pressable key={need} accessibilityRole="button" accessibilityState={{ disabled: complete, selected: activity === need }}
+            return <Pressable key={need} accessibilityRole="button" accessibilityState={{ disabled: !pending, selected: activity === need }}
               aria-pressed={activity === need}
-              accessibilityLabel={`${question.action}${pending ? ", care requested" : complete ? ", done today" : ""}`}
-              disabled={complete} onPress={() => chooseCare(need)}
+              accessibilityLabel={`${question.action}${pending ? ", care requested" : ""}`}
+              disabled={!pending} onPress={() => chooseCare(need)}
               style={{ flex: 1, minHeight: 82, borderRadius: 17, borderWidth: 1, borderColor: pending ? "#a63550" : colors.line,
-                backgroundColor: complete ? colors.mint : activity === need ? colors.lavender : colors.white,
+                backgroundColor: activity === need ? colors.lavender : colors.white, opacity: pending ? 1 : 0.58,
                 alignItems: "center", justifyContent: "center", gap: 7, padding: 8 }}>
               <View style={{ width: 34, height: 34, alignItems: "center", justifyContent: "center" }}>
-                {complete
-                  ? <Glyph name="check-circle-outline" size={24} color={colors.purpleDark} />
-                  : <Artwork source={need === "food" ? activities.eat : need === "play" ? activities.play : activities.rest} size={34} />}
+                <Artwork source={need === "food" ? activities.eat : need === "play" ? activities.play : activities.rest} size={34} />
                 {pending && <View style={{ position: "absolute", top: -4, right: -9 }}><CareBadge /></View>}
               </View>
               <Text style={{ fontSize: 13, color: colors.ink, fontWeight: "800", textAlign: "center" }}>{question.label}</Text>
             </Pressable>;
           })}
         </View>
-        {activity && selected && (
+        {activity && selected && request && (
           <>
             <Body>{selected.prompt}</Body>
             {options.map((choice) => (
@@ -97,17 +106,17 @@ export function PetCard({
                 secondary
                 tone={lastChoice === choice ? "retry" : "neutral"}
                 onPress={() => {
+                  const now = Date.now();
+                  if (!activeCareRequest(pet, now)) return;
                   const correct = isCorrectCareAnswer(activity, choice);
                   setLastChoice(choice);
                   setAttempt((v) => v + 1);
                   signal(correct ? "success" : "retry");
                   if (correct) {
                     stop();
-                    const now = Date.now();
-                    const roll = Math.random();
-                    change((x) => answerPetCare(x, pet.mission, activity, choice, now, roll));
-                    setActivity(undefined);
-                    setAnswer("¡Gracias! Your friend enjoyed that.");
+                    change((x) => answerPetCare(x, pet.mission, activity, choice, now, request.at));
+                    setOpenedAt(undefined);
+                    setAnswer(`¡Gracias! You earned ${careBonus} shop shells.`);
                   } else {
                     setAnswer("Try another word. You can use a hint if you need one.");
                   }
@@ -120,11 +129,12 @@ export function PetCard({
               : !!lastChoice && <ButtonRow label="Show a hint" onPress={() => setHint(true)} />}
           </>
         )}
-        {!!answer && (
+        {(activity || answer.startsWith("¡Gracias")) && !!answer && (
           <FeedbackPanel success={answer.startsWith("¡Gracias")}>
             <Body>{answer}</Body>
           </FeedbackPanel>
         )}
+        {openedAt !== undefined && !request && <Text accessibilityLiveRegion="polite" style={layout.small}>This care chance ended. Another may pop up later.</Text>}
         <ActivityCard title="Learn together" subtitle="Spanish commands & your friendship bond" source={activityIcons.learnTogether} onPress={() => setPanel("training")} />
         <ActivityCard title="Name & wardrobe" subtitle={`${getMission(pet.mission)?.pet} · ${pet.bed}`} source={activityIcons.nameWardrobe} onPress={() => setPanel("wardrobe")} />
         <Sheet visible={panel === "training"} title={`Learn with ${pet.name}`} headingArt={activityIcons.learnTogether} onClose={() => setPanel(null)}>

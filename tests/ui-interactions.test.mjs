@@ -227,34 +227,37 @@ test("pet care badges lead from an active lesson to the right pet and Spanish qu
   params = { id: "a" }; route = "/mission"; navigation.length = 0;
   const seed = emptySave();
   seed.players = [createPlayer("Aubrey", "a")];
+  seed.players[0].careChances = { day: dayKey(), offered: 1 };
   seed.players[0].pets = [
-    { mission: "dock", name: "Puppy", bed: "Cozy bed", outfit: "", careRequest: { at: 1, need: "food" } },
-    { mission: "cafe", name: "Kitten", bed: "Cozy bed", outfit: "", careRequest: { at: 1, need: "rest" } },
+    { mission: "dock", name: "Puppy", bed: "Cozy bed", outfit: "", careRequest: { at: Date.now(), need: "food" } },
+    { mission: "cafe", name: "Kitten", bed: "Cozy bed", outfit: "" },
   ];
   let renderer;
   await act(async () => { renderer = create(tree(seed, React.createElement(Mission))); });
-  await act(async () => press(renderer, "Pets, 2 pets need care").props.onPress());
+  await act(async () => press(renderer, "Pets, 1 pet needs care").props.onPress());
   assert.deepEqual(navigation.at(-1), { pathname: "/sanctuary", params: { id: "a", fromLesson: "1" } });
   await act(async () => renderer.unmount());
   route = "/sanctuary"; params = { id: "a", fromLesson: "1" };
   await act(async () => { renderer = create(tree(seed, React.createElement(Sanctuary))); });
   try {
     assert.ok(action(renderer, "Back to lesson"));
-    assert.ok(press(renderer, "Pets, 2 pets need care"));
+    assert.ok(press(renderer, "Pets, 1 pet needs care"));
     assert.ok(press(renderer, "Select Puppy, Snack requested"));
-    assert.ok(press(renderer, "Select Kitten, Rest requested"));
+    assert.ok(press(renderer, "Select Kitten"));
+    assert.equal(press(renderer, "Play together").props.disabled, true);
+    assert.equal(press(renderer, "Cozy rest").props.disabled, true);
     await act(async () => press(renderer, "Snack time, care requested").props.onPress());
     assert.match(text(renderer), /Which Spanish word means “food”/);
     assert.doesNotMatch(text(renderer), /Comida, por favor/, "The question does not print the answer in the prompt");
     await act(async () => action(renderer, "Jugar").props.onPress());
     assert.ok(press(renderer, "Snack time, care requested"));
     await act(async () => action(renderer, "Comida").props.onPress());
-    assert.ok(press(renderer, "Snack time, done today"));
+    assert.equal(press(renderer, "Snack time").props.disabled, true);
+    assert.equal(latest.players[0].coins, 5);
     assert.ok(press(renderer, "Select Puppy"));
-    assert.ok(press(renderer, "Pets, 1 pet needs care"));
-    assert.ok(press(renderer, "Select Kitten, Rest requested"));
-    await act(async () => press(renderer, "Select Kitten, Rest requested").props.onPress());
-    assert.ok(press(renderer, "Cozy rest, care requested"));
+    assert.ok(press(renderer, "Pets"));
+    await act(async () => press(renderer, "Select Kitten").props.onPress());
+    assert.equal(press(renderer, "Cozy rest").props.disabled, true);
   } finally {
     await act(async () => renderer.unmount());
   }
@@ -423,21 +426,23 @@ test("chapter artwork keeps locks and map navigation functional", async () => {
   const opened = [];
   let renderer;
   await act(async () => { renderer = create(tree(seed, React.createElement(JourneyMap, { player: seed.players[0], onOpen: (id) => opened.push(id) }))); });
-  for (const id of ["dock", "cafe", "lagoon", "market", "park", "festival"]) assert.ok(artFiles(renderer).includes(`${id}-island.png`));
-  await act(async () => press(renderer, "Whisker Village, locked").props.onPress());
-  assert.ok(artFiles(renderer).includes("cafe-background.png"));
-  assert.equal(action(renderer, "Let’s explore!").props.disabled, true);
-  await act(async () => press(renderer, "Close panel").props.onPress());
-  await act(async () => action(renderer, "See the whole journey map").props.onPress());
   assert.ok(artFiles(renderer).includes("journey-map.png"));
-  const mapLabels = renderer.root.findAllByType("Pressable")
-    .map((node) => node.props.accessibilityLabel).filter((label) => label?.startsWith("Map stop:"));
-  assert.equal(mapLabels.length, missions.length);
-  for (const chapter of missions) assert.ok(artFiles(renderer).includes(`${chapter.id}-island.png`), chapter.id);
+  for (const [tier, label] of [["beginner", "Cove Explorer"], ["intermediate", "Island Adventurer, locked"], ["advanced", "World Voyager, locked"]]) {
+    await act(async () => press(renderer, label).props.onPress());
+    assert.equal(press(renderer, label).props.accessibilityState.selected, true);
+    const chapters = missions.filter((chapter) => chapter.difficulty === tier);
+    const stops = renderer.root.findAllByType("Pressable").filter((node) => node.props.accessibilityLabel?.startsWith("Map stop:"));
+    assert.equal(stops.length, chapters.length);
+    for (const [index, chapter] of chapters.entries()) {
+      assert.ok(artFiles(renderer).includes(`${chapter.id}-island.png`), chapter.id);
+      assert.deepEqual(stops[index].findByType("Text").children, [chapter.place.replace(/\s+/g, "\n")]);
+    }
+  }
+  await act(async () => press(renderer, "Cove Explorer").props.onPress());
   await act(async () => press(renderer, "Map stop: Whisker Village, locked").props.onPress());
   assert.ok(artFiles(renderer).includes("cafe-background.png"));
   assert.equal(action(renderer, "Let’s explore!").props.disabled, true);
-  await act(async () => action(renderer, "Back to journey map").props.onPress());
+  await act(async () => press(renderer, "Close panel").props.onPress());
   await act(async () => press(renderer, "Map stop: Critter Cove, ready to explore").props.onPress());
   await act(async () => action(renderer, "Let’s explore!").props.onPress());
   assert.deepEqual(opened, ["dock"]);

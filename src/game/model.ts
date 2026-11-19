@@ -36,6 +36,7 @@ export type Pet = {
   outfit: string;
 };
 export type Player = {
+  careChances?: { day: string; offered: number };
   avatar?: "aubrey" | "lakelynn";
   story?: Record<string, number>;
   training?: Record<string, string[]>;
@@ -407,29 +408,47 @@ export function careFor(
   return { ...p, care: { ...p.care, [key]: [...tasks, activity] } };
 }
 const minute = 60_000;
+export const careDailyLimit = 5;
+export const careWindowMs = minute;
+export const careBonus = 5;
 
-export function pendingPetCare(p: Player | undefined) {
-  return p?.pets.filter((pet) => pet.careRequest?.need).length ?? 0;
+export function activeCareRequest(pet: Pet, now = Date.now()) {
+  const request = pet.careRequest;
+  return request?.need && request.at <= now && now < request.at + careWindowMs
+    ? { at: request.at, need: request.need }
+    : undefined;
 }
 
-export function advancePetCare(save: Save, now: number, roll: (playerId: string, mission: string) => number): Save {
+export function pendingPetCare(p: Player | undefined, now = Date.now()) {
+  return p?.pets.filter((pet) => activeCareRequest(pet, now)).length ?? 0;
+}
+
+export function advancePetCare(save: Save, now: number, roll: (playerId: string) => { pet: number; delay: number; need: number }): Save {
   const today = dayKey(now);
   const players = save.players.map((p) => {
-    let petsChanged = false;
-    const pets = p.pets.map((pet) => {
-      const request = pet.careRequest;
-      if (!request) {
-        petsChanged = true;
-        return { ...pet, careRequest: { at: now + Math.round((2 + roll(p.id, pet.mission) * 6) * minute) } };
-      }
-      if (request.need || request.at > now) return pet;
-      const done = p.care[`${today}/${pet.mission}`] ?? [];
-      const available = careNeeds.filter((need) => !done.includes(need));
-      if (!available.length) return pet;
-      petsChanged = true;
-      return { ...pet, careRequest: { ...request, need: available[Math.floor(roll(p.id, pet.mission) * available.length)] } };
-    });
-    return petsChanged ? { ...p, pets } : p;
+    if (!p.pets.length) return p;
+    const hasActive = p.careChances && p.pets.some((pet) => activeCareRequest(pet, now));
+    if (hasActive) return p;
+    const sameDay = p.careChances?.day === today;
+    const offered = sameDay ? p.careChances!.offered : 0;
+    const scheduled = sameDay ? p.pets.find((pet) => pet.careRequest && !pet.careRequest.need) : undefined;
+    const withRequest = (mission?: string, careRequest?: Pet["careRequest"]) =>
+      p.pets.map((pet) => pet.mission === mission ? { ...pet, careRequest }
+        : pet.careRequest ? { ...pet, careRequest: undefined } : pet);
+    if (offered >= careDailyLimit) {
+      return p.pets.some((pet) => pet.careRequest) ? { ...p, pets: withRequest() } : p;
+    }
+    if (scheduled?.careRequest) {
+      if (now < scheduled.careRequest.at) return p;
+      const need = careNeeds[Math.floor(roll(p.id).need * careNeeds.length)];
+      return { ...p, careChances: { day: today, offered: offered + 1 },
+        pets: withRequest(scheduled.mission, { at: now, need }) };
+    }
+    const rolls = roll(p.id);
+    const pet = p.pets[Math.floor(rolls.pet * p.pets.length)];
+    const delay = offered ? 10 + rolls.delay * 35 : 2 + rolls.delay * 6;
+    return { ...p, careChances: { day: today, offered },
+      pets: withRequest(pet.mission, { at: now + Math.round(delay * minute) }) };
   });
   const changed = players.some((player, index) => player !== save.players[index]);
   return changed ? { ...save, players } : save;
@@ -439,12 +458,13 @@ export function isCorrectCareAnswer(need: CareNeed, answer: string) {
   return normalize(answer) === normalize(careQuestions[need].correct);
 }
 
-export function answerPetCare(p: Player, mission: string, need: CareNeed, answer: string, now: number, roll: number): Player {
-  if (!isCorrectCareAnswer(need, answer)) return p;
+export function answerPetCare(p: Player, mission: string, need: CareNeed, answer: string, now: number, requestAt: number): Player {
+  const pet = p.pets.find((item) => item.mission === mission);
+  const request = pet && activeCareRequest(pet, now);
+  if (!p.careChances || request?.at !== requestAt || request.need !== need || !isCorrectCareAnswer(need, answer)) return p;
   const cared = careFor(p, mission, need, now);
-  if (cared.pets.find((pet) => pet.mission === mission)?.careRequest?.need !== need) return cared;
-  const at = now + Math.round((45 + roll * 75) * minute);
-  return { ...cared, pets: cared.pets.map((pet) => pet.mission === mission ? { ...pet, careRequest: { at } } : pet) };
+  return { ...cared, coins: cared.coins + careBonus,
+    pets: cared.pets.map((pet) => pet.mission === mission ? { ...pet, careRequest: undefined } : pet) };
 }
 
 export function badges(p: Player) {
@@ -584,6 +604,9 @@ export function decode(raw: string): Save {
       !obj(p.activity) ||
       !Array.isArray(p.dailyClaims) ||
       !obj(p.care) ||
+      (p.careChances !== undefined &&
+        (!obj(p.careChances) || !/^\d{4}-\d{2}-\d{2}$/.test(p.careChances.day) ||
+          !integer(p.careChances.offered, careDailyLimit))) ||
       !text(p.decoration)
     )
       fail();
