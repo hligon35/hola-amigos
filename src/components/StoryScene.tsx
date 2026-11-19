@@ -29,7 +29,7 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
   pet?: string; petName: string; explorer?: ImageSourcePropType;
   /** Companion identity (coral, moon or sunny) shown when the companion speaks. */
   companion: string;
-  /** Opening or homecoming vignette shown in place of the characters. */
+  /** Self-contained opening or homecoming illustration. */
   stage?: ImageSourcePropType;
   /** Lesson object revealed when an answer succeeds. */
   found?: ImageSourcePropType;
@@ -52,7 +52,7 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
   const figure = Math.round(sceneHeight * 0.46);
   const speaking = speakingKey === beat.key;
   const fraction = total ? Math.min(1, progress / total) : 0;
-  const background = worldArt(mission, "background");
+  const background = stage ? undefined : worldArt(mission, "background");
 
   // Speech always reads the latest beat; autoplay runs once per story moment.
   const latest = useRef(beat);
@@ -99,20 +99,65 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
   const success = beat.moment === "success" || beat.moment === "rescue";
   const showCast = !stage && !keyboard;
   const petSide = beat.speaker === "pet" && showCast;
+  const compactDialogue = !stage && keyboard;
+
+  const dialogue = (
+    <Animated.View style={[!stage && styles.liveDialogue, compactDialogue && { top: 52 },
+      { alignItems: petSide ? "flex-end" : "center" }, {
+      opacity: pop.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }),
+      transform: beat.moment === "retry"
+        ? [{ translateX: pop.interpolate({ inputRange: [0, 0.2, 0.4, 0.6, 0.8, 1], outputRange: [0, -6, 6, -4, 4, 0] }) }]
+        : [{ scale: pop.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }],
+    }]}>
+      <View accessibilityLiveRegion="polite" style={styles.bubble}>
+        <View style={styles.speaker}>
+          {speakerArt && <Artwork source={speakerArt} size={26} />}
+          <Text style={styles.speakerName}>{speakerName}</Text>
+          {speaking && <MaterialIcons name="graphic-eq" size={16} color={colors.purple} />}
+        </View>
+        <Text style={[styles.line, compactDialogue && styles.lineCompact]} numberOfLines={compactDialogue ? 3 : undefined}>{beat.line}</Text>
+        {!!beat.detail && <Text style={styles.detail}>{beat.detail}</Text>}
+        {failedKey === beat.key && <Text style={styles.note}>Audio is unavailable. Read along instead.</Text>}
+        <View style={[styles.tail, petSide ? { right: 34 } : { left: "50%", marginLeft: -8 }]} />
+      </View>
+    </Animated.View>
+  );
+  const controls = (
+    <View style={[styles.topBar, stage ? styles.stageControls : styles.liveControls]}>
+      <SceneControl label="Pause adventure" source={storyIcons.pauseAdventure} onPress={() => { stop(); setPaused(true); }} />
+      <View style={styles.titlePill}>
+        <Text numberOfLines={1} style={styles.title}>{title}</Text>
+        <View accessible accessibilityRole="progressbar" accessibilityLabel="Rescue progress"
+          accessibilityValue={{ min: 0, max: total, now: Math.min(progress, total), text: `${progress} of ${total}` }} style={styles.pips}>
+          {Array.from({ length: total }, (_, i) => <View key={i} style={[styles.pip, i < progress && styles.pipDone]} />)}
+        </View>
+      </View>
+      <View style={styles.controls}>
+        <SceneControl label="Replay dialogue" source={storyIcons.storyReplay} onPress={say} disabled={!audio || !beat.speech} />
+        <SceneControl label={audio ? "Turn spoken audio off" : "Turn spoken audio on"} icon="volume-up" muted={!audio}
+          onPress={() => update((v) => ({ ...v, settings: { ...v.settings, audio: !v.settings.audio } }))} />
+      </View>
+    </View>
+  );
 
   return (
-    <View style={[styles.scene, { height: sceneHeight }]}>
+    <View style={[styles.scene, stage ? [styles.illustratedScene, { minHeight: sceneHeight }] : { height: sceneHeight }]}>
       {background && <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, {
         transform: [{ scale: 1.12 }, { translateX: approach.interpolate({ inputRange: [0, 1], outputRange: [14, -14] }) }],
       }]}>
         <Image source={background} resizeMode="cover" accessible={false} style={styles.fill} />
       </Animated.View>}
-      {success && !reduced && <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.glow, {
+      {!stage && success && !reduced && <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.glow, {
         opacity: pop.interpolate({ inputRange: [0, 0.4, 1], outputRange: [0, 0.45, 0] }),
       }]} />}
-      {stage && <Animated.View pointerEvents="none" style={[styles.stage, { opacity: enter }]}>
-        <Artwork source={stage} width={sceneWidth * 0.86} height={sceneHeight * 0.64} label={title} />
-      </Animated.View>}
+      {stage && <>
+        {controls}
+        {dialogue}
+        <Animated.View pointerEvents="none" style={[styles.stageArt, { opacity: enter }]}>
+          {success && <Burst key={beat.key} />}
+          <Artwork source={stage} width={Math.min(sceneWidth, 640)} height={Math.max(128, Math.round(sceneHeight * 0.62))} label={title} />
+        </Animated.View>
+      </>}
       {showCast && explorer && <Animated.View pointerEvents="none" style={[styles.explorer, {
         opacity: enter, transform: [{ translateX: enter.interpolate({ inputRange: [0, 1], outputRange: [-48, 0] }) }],
       }]}>
@@ -131,42 +176,10 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
       }]}>
         <Artwork source={found} size={figure * 0.46} />
       </Animated.View>}
-      {success && !keyboard && <View pointerEvents="none" style={[styles.burst, { top: sceneHeight * 0.42 }]}><Burst key={beat.key} /></View>}
+      {!stage && success && !keyboard && <View pointerEvents="none" style={[styles.burst, { top: sceneHeight * 0.42 }]}><Burst key={beat.key} /></View>}
 
-      <Animated.View style={[styles.bubbleRow, { top: keyboard ? 52 : 60, alignItems: petSide ? "flex-end" : "center" }, {
-        opacity: pop.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }),
-        transform: beat.moment === "retry"
-          ? [{ translateX: pop.interpolate({ inputRange: [0, 0.2, 0.4, 0.6, 0.8, 1], outputRange: [0, -6, 6, -4, 4, 0] }) }]
-          : [{ scale: pop.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }],
-      }]}>
-        <View accessibilityLiveRegion="polite" style={styles.bubble}>
-          <View style={styles.speaker}>
-            {speakerArt && <Artwork source={speakerArt} size={26} />}
-            <Text style={styles.speakerName}>{speakerName}</Text>
-            {speaking && <MaterialIcons name="graphic-eq" size={16} color={colors.purple} />}
-          </View>
-          <Text style={[styles.line, keyboard && styles.lineCompact]} numberOfLines={keyboard ? 3 : undefined}>{beat.line}</Text>
-          {!!beat.detail && <Text style={styles.detail}>{beat.detail}</Text>}
-          {failedKey === beat.key && <Text style={styles.note}>Audio is unavailable. Read along instead.</Text>}
-          <View style={[styles.tail, petSide ? { right: 34 } : { left: "50%", marginLeft: -8 }]} />
-        </View>
-      </Animated.View>
-
-      <View style={styles.topBar}>
-        <SceneControl label="Pause adventure" source={storyIcons.pauseAdventure} onPress={() => { stop(); setPaused(true); }} />
-        <View style={styles.titlePill}>
-          <Text numberOfLines={1} style={styles.title}>{title}</Text>
-          <View accessible accessibilityRole="progressbar" accessibilityLabel="Rescue progress"
-            accessibilityValue={{ min: 0, max: total, now: Math.min(progress, total), text: `${progress} of ${total}` }} style={styles.pips}>
-            {Array.from({ length: total }, (_, i) => <View key={i} style={[styles.pip, i < progress && styles.pipDone]} />)}
-          </View>
-        </View>
-        <View style={styles.controls}>
-          <SceneControl label="Replay dialogue" source={storyIcons.storyReplay} onPress={say} disabled={!audio || !beat.speech} />
-          <SceneControl label={audio ? "Turn spoken audio off" : "Turn spoken audio on"} icon="volume-up" muted={!audio}
-            onPress={() => update((v) => ({ ...v, settings: { ...v.settings, audio: !v.settings.audio } }))} />
-        </View>
-      </View>
+      {!stage && dialogue}
+      {!stage && controls}
 
       <Sheet visible={paused} title="Adventure paused" onClose={() => setPaused(false)}>
         <Text style={styles.pauseText}>Your progress is saved after every answer.</Text>
@@ -200,12 +213,15 @@ const styles = StyleSheet.create({
   scene: { width: "100%", overflow: "hidden", backgroundColor: "#cfe7ef" },
   fill: { width: "100%", height: "100%" },
   glow: { backgroundColor: "#fff3c4" },
-  stage: { position: "absolute", left: 0, right: 0, bottom: 24, alignItems: "center" },
+  illustratedScene: { backgroundColor: "#e5f2ef", paddingBottom: 24 },
+  stageArt: { flexGrow: 1, justifyContent: "center", alignItems: "center", paddingTop: 10 },
   explorer: { position: "absolute", left: "5%", bottom: 22 },
   pet: { position: "absolute", right: "8%", bottom: 24 },
   found: { position: "absolute", bottom: 26 },
   burst: { position: "absolute", left: 0, right: 0, alignItems: "center" },
-  topBar: { position: "absolute", top: 8, left: 10, right: 10, flexDirection: "row", alignItems: "flex-start", gap: 8 },
+  topBar: { flexDirection: "row", alignItems: "flex-start", gap: 8 },
+  liveControls: { position: "absolute", top: 8, left: 10, right: 10 },
+  stageControls: { marginHorizontal: 10, marginTop: 8, marginBottom: 8 },
   controls: { flexDirection: "row", gap: 6 },
   sticker: { backgroundColor: "transparent", boxShadow: "none" },
   muted: { opacity: 0.5 },
@@ -216,7 +232,7 @@ const styles = StyleSheet.create({
   pips: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 4 },
   pip: { width: 8, height: 8, borderRadius: 4, backgroundColor: "#d8d0ea" },
   pipDone: { backgroundColor: colors.purple },
-  bubbleRow: { position: "absolute", left: 12, right: 12 },
+  liveDialogue: { position: "absolute", left: 12, right: 12, top: 60 },
   bubble: { maxWidth: "92%", minWidth: 150, backgroundColor: colors.white, borderRadius: 22, paddingVertical: 10, paddingHorizontal: 14, gap: 4, boxShadow: "0 4px 14px #1d2f2b2e" },
   speaker: { flexDirection: "row", alignItems: "center", gap: 6 },
   speakerName: { fontSize: 12, fontWeight: "800", color: colors.purpleDark },

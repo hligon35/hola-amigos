@@ -25,7 +25,7 @@ Module._extensions[".ts"] = Module._extensions[".tsx"] = (module, file) => {
 Module._extensions[".png"] = (module, file) => { module.exports = { uri: `/art/${file.split(/[\\/]/).at(-1)}` }; };
 Module._extensions[".mp3"] = (module, file) => { module.exports = { uri: `/speech/${file.split(/[\\/]/).at(-1)}` }; };
 Module._load = function(request, parent, isMain) {
-  if (request === "react-native") return { ...nativeWeb, useWindowDimensions: () => ({ width, height: 844, scale: 1, fontScale }) };
+  if (request === "react-native") return { ...nativeWeb, Image: (props) => React.createElement(nativeWeb.Image, { ...props, testID: props.source?.uri }), useWindowDimensions: () => ({ width, height: 844, scale: 1, fontScale }) };
   if (request === "expo-router") return { useGlobalSearchParams: () => params, useLocalSearchParams: () => params, usePathname: () => path, useFocusEffect() {}, router: { push() {}, replace() {}, back() {} } };
   if (request === "react-native-safe-area-context") return { SafeAreaView: nativeWeb.View, useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) };
   if (request === "@expo/vector-icons") return { MaterialIcons: (props) => React.createElement("span", { "aria-hidden": true }, props.name) };
@@ -78,9 +78,12 @@ test("every chapter plays as an immersive story scene across opening, discovery,
         if (step === 0 && !solved) {
           assert.match(html, /Begin adventure/);
           assert.ok(html.includes(`aria-label="${m.title}"`), `${m.id}: opening vignette`);
+          assert.ok(html.includes(`/art/${m.id}-mission.png`), `${m.id}: illustrated setting`);
+          assert.ok(!html.includes(`/art/${m.id}-background.png`), `${m.id}: no second scenery layer`);
         } else {
           assert.doesNotMatch(html, /Begin adventure/);
           assert.ok(html.includes(`aria-label="${m.pet}, ${solved ? "celebrate" : "thinking"}"`), `${m.id}: posed pet in the scene`);
+          assert.ok(html.includes(`/art/${m.id}-background.png`), `${m.id}: live scene background`);
         }
         if (solved) assert.match(html, /Continue/);
       }

@@ -385,6 +385,7 @@ test("finishing a lesson displays that chapter’s rescue scene", async () => {
   await act(async () => { renderer = create(tree(seed, React.createElement(Mission))); });
   await act(async () => renderer.root.findByType(Exercise).props.onNext());
   assert.ok(artFiles(renderer).includes("dock-rescue.png"));
+  assert.ok(!artFiles(renderer).includes("dock-background.png"), "homecoming shows a single scenic illustration");
   assert.match(text(renderer), /A new friend is home/);
   assert.equal(latest.players[0].runs.dock.completed, true);
   await act(async () => renderer.unmount());
@@ -462,13 +463,15 @@ test("a chapter plays as a story: opening, teaching, retry, success, pause and e
   const spoken = () => speechPlayers.map((player) => player.source.uri.replaceAll("\\", "/"));
   let renderer;
   await act(async () => { renderer = create(tree(seed, React.createElement(Mission))); await flush(); });
-  assert.ok(artFiles(renderer).includes("dock-background.png"), "chapter background");
+  assert.ok(!artFiles(renderer).includes("dock-background.png"), "the opening illustration already contains its scenery");
   assert.ok(artFiles(renderer).includes("dock-mission.png"), "opening vignette");
   assert.ok(spoken().at(-1).includes("/speech/pet-dock/welcome-"), "the pet opens the chapter in its recorded voice");
   assert.equal(renderer.root.findAllByType("Pressable").filter((n) => n.props.accessibilityRole === "tab").length, 0);
 
   await act(async () => { action(renderer, "Begin adventure").props.onPress(); await flush(); });
   assert.ok(text(renderer).includes("Hola"), "the pet teaches the phrase in its speech bubble");
+  assert.ok(artFiles(renderer).includes("dock-background.png"), "live gameplay uses the chapter background");
+  assert.ok(!artFiles(renderer).includes("dock-mission.png"));
   assert.ok(artFiles(renderer).includes("pet-dock-happy.png"));
   assert.ok(artFiles(renderer).includes("avatar-aubrey-neutral-full-body.png"), "the explorer joins the scene");
   assert.ok(spoken().at(-1).endsWith("curriculum/dock/hello.mp3"));
