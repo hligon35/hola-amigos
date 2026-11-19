@@ -12,7 +12,7 @@ import { ButtonRow } from "./SettingsRow";
 import { Sheet } from "./Sheet";
 import { ActivityCard } from "./CompactCards";
 import { colors, layout } from "./theme";
-import { activities, bedArt, outfitArt, shopArt } from "../game/artwork";
+import { activities, activityIcons, bedArt, outfitArt, shopArt } from "../game/artwork";
 import { careFor, dayKey, type Pet, type Player } from "../game/model";
 import { items, getMission } from "../game/content";
 export function PetCard({
@@ -122,8 +122,8 @@ export function PetCard({
             <Body>{answer}</Body>
           </FeedbackPanel>
         )}
-        <ActivityCard title="Learn together" subtitle="Spanish commands & your friendship bond" icon="favorite-border" onPress={() => setPanel("training")} />
-        <ActivityCard title="Name & wardrobe" subtitle={`${getMission(pet.mission)?.pet} · ${pet.bed}`} icon="checkroom" onPress={() => setPanel("wardrobe")} />
+        <ActivityCard title="Learn together" subtitle="Spanish commands & your friendship bond" source={activityIcons.learnTogether} onPress={() => setPanel("training")} />
+        <ActivityCard title="Name & wardrobe" subtitle={`${getMission(pet.mission)?.pet} · ${pet.bed}`} source={activityIcons.nameWardrobe} onPress={() => setPanel("wardrobe")} />
         <Sheet visible={panel === "training"} title={`Learn with ${pet.name}`} onClose={() => setPanel(null)}>
           {panel === "training" && <PetTraining player={p} mission={pet.mission} change={change} />}
         </Sheet>

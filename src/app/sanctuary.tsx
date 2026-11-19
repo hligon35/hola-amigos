@@ -10,7 +10,7 @@ import { Artwork } from "../components/Artwork";
 import { Sheet } from "../components/Sheet";
 import { Wallet } from "../components/Playful";
 import { colors, layout } from "../components/theme";
-import { artwork, characterArt, navigation } from "../game/artwork";
+import { activityIcons, artwork, characterArt, navigation } from "../game/artwork";
 import { useGame } from "../game/store";
 import type { Player } from "../game/model";
 
@@ -46,8 +46,8 @@ function SanctuaryContent({ p }: { p: Player }) {
       <Body>Your first puppy is waiting at the dock. Finish the rescue to welcome your friend home.</Body>
       <Action label="Meet your first friend" onPress={() => router.push({ pathname: "/explore", params: { id: p.id } })} />
     </Card>}
-    <ActivityCard title="A cozy little home" subtitle="Bed, outfits & decorations" source={artwork.house} onPress={() => setPanel("home")} />
-    <ActivityCard title="Shop & decorate" subtitle="Little treasures for your earned shells" source={artwork.shell} onPress={() => setPanel("shop")} />
+    <ActivityCard title="A cozy little home" subtitle="Bed, outfits & decorations" source={activityIcons.cozyHome} onPress={() => setPanel("home")} />
+    <ActivityCard title="Shop & decorate" subtitle="Little treasures for your earned shells" source={activityIcons.shopDecorate} onPress={() => setPanel("shop")} />
     <Sheet visible={panel === "home"} title="Home, sweet sanctuary" onClose={() => setPanel(null)}>
       <SanctuaryScene player={p} selected={active?.mission ?? ""} onSelect={(mission) => { setSelectedPet(mission); setPanel(null); }} onDecorate={() => setPanel("shop")} />
     </Sheet>

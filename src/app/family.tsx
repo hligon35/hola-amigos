@@ -10,7 +10,7 @@ import { LearningProgress } from "../components/LearningProgress";
 import { useExplorerId } from "../components/ExplorerProvider";
 import { colors, layout } from "../components/theme";
 import { badges, dueQuestions } from "../game/model";
-import { badgeArtwork, characterArt, companionIdentity, explorerArt, navigation } from "../game/artwork";
+import { activityIcons, badgeArtwork, characterArt, companionIdentity, explorerArt, navigation } from "../game/artwork";
 import { useGame } from "../game/store";
 
 export default function Family() {
@@ -50,7 +50,7 @@ export default function Family() {
           <Text style={styles.statValue}>{value}</Text><Text style={[layout.small, { textAlign: "center" }]}>{label}</Text>
         </View>)}
       </View>
-      <ActivityCard title="Team discoveries" subtitle="Shared quests & earned family rewards" source={badgeArtwork["Festival friend"]} onPress={() => setPanel({ type: "quests" })} />
+      <ActivityCard title="Team discoveries" subtitle="Shared quests & earned family rewards" source={activityIcons.teamDiscoveries} onPress={() => setPanel({ type: "quests" })} />
       <Card color={colors.cream}><View style={layout.row}>
         <Artwork source={badgeArtwork["Festival friend"]} size={53} />
         <View style={layout.grow}><Text style={layout.section}>Better, together</Text><Body>Say “Hola” and introduce yourselves. Let each explorer choose a phrase to teach the family.</Body></View>
