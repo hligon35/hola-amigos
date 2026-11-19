@@ -10,6 +10,9 @@ import {
 import { Mascot, Enter } from "./Playful";
 import { Action, Body, Card } from "./ui";
 import * as Speech from "expo-speech";
+import { useAudioPlayer } from "expo-audio";
+import { approvedLines } from "../game/dialogue";
+import { characterRecording } from "../game/recorded-speech";
 import { chooseSpeechVoice, speechProfiles, type SpeechRole } from "../game/voices";
 export function Character({
   event,
@@ -26,6 +29,7 @@ export function Character({
 }) {
   const { save } = useGame();
   const [speaking, setSpeaking] = useState(false);
+  const clipPlayer = useAudioPlayer(null);
   const speechGeneration = useRef(0);
   const [response, setResponse] = useState<{
     key: string;
@@ -97,14 +101,16 @@ export function Character({
   useEffect(() => () => {
     speechGeneration.current++;
     void Speech.stop();
-  }, []);
+    clipPlayer.pause();
+  }, [clipPlayer]);
   useEffect(() => {
     if (!save.settings.audio) {
       speechGeneration.current++;
       void Speech.stop();
+      clipPlayer.pause();
       setSpeaking(false);
     }
-  }, [save.settings.audio, line]);
+  }, [save.settings.audio, line, clipPlayer]);
   return (
     <Card color="#eee7fa">
       <View style={{ flexDirection: "row", gap: 16, alignItems: "center" }}>
@@ -148,6 +154,20 @@ export function Character({
               ? `companion-${companion.trim().split(/\s+/)[0].toLowerCase()}` as SpeechRole
               : character;
             const profile = speechProfiles[role] ?? speechProfiles[character];
+            const identity = character === "axolotl"
+              ? (companion?.trim().split(/\s+/)[0].toLowerCase() ?? "coral")
+              : character === "keeper" ? "keeper"
+              : pet && mission ? `pet-${mission}`
+              : character === "puppy" ? "pet-dock" : "pet-cafe";
+            const variant = approvedLines(event, character).indexOf(line) + 1;
+            const recording = variant > 0 ? characterRecording(identity, event, variant) : undefined;
+            clipPlayer.pause();
+            if (recording) {
+              clipPlayer.replace(recording);
+              clipPlayer.play();
+              setSpeaking(true);
+              return;
+            }
             const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
             if (generation !== speechGeneration.current) return;
             Speech.speak(line, {
