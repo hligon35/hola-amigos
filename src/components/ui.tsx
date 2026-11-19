@@ -8,7 +8,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text
 import { AppShell } from "./AppShell";
 import { colors } from "./theme";
 import { useGame } from "../game/store";
-export function Screen({ children, resetKey }: { children: ReactNode; resetKey?: string | number }) {
+export function Screen({ children, resetKey, fit = false }: { children: ReactNode; resetKey?: string | number; fit?: boolean }) {
   const { error, retry, ready } = useGame();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   useEffect(() => {
@@ -20,11 +20,11 @@ export function Screen({ children, resetKey }: { children: ReactNode; resetKey?:
         <ScrollView
           ref={scroll}
           style={{ flex: 1 }}
-          contentContainerStyle={s.page}
+          contentContainerStyle={[s.page, fit && s.pageFit]}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
         >
-          <View style={s.content}>
+          <View style={[s.content, fit && s.contentFit]}>
             {!!error && (
               <Card>
                 <Text accessibilityRole="alert">{error}</Text>
@@ -133,7 +133,10 @@ export function Action({
 }
 export const s = StyleSheet.create({
   page: { padding: 18, paddingBottom: 104 },
+  // Fit mode keeps a screen inside the viewport; the ScrollView still rescues very short displays.
+  pageFit: { flexGrow: 1, paddingBottom: 18 },
   content: { width: "100%", maxWidth: 740, alignSelf: "center", gap: 14 },
+  contentFit: { flex: 1, justifyContent: "space-evenly" },
   title: { color: colors.ink, fontSize: 21, lineHeight: 28, fontWeight: "800" },
   body: { color: colors.ink, fontSize: 15, lineHeight: 23 },
   card: {
