@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
 import { useGameSpeech } from "./useGameSpeech";
@@ -229,7 +229,7 @@ export function Exercise({
     <>
       <View style={styles.chip}><MaterialIcons name="auto-awesome" size={16} color={colors.purpleDark} /><Text style={styles.chipText}>Discover · {q.skill}</Text></View>
       {!scene && <Title>{text(q.spanish)}</Title>}
-      <Text style={styles.note}>{teachingNote(q)}</Text>
+      {scene ? <TeachingContext key={signature} note={teachingNote(q)} /> : <Text style={styles.note}>{teachingNote(q)}</Text>}
       {!scene && illustration && <View style={{ alignItems: "center" }}><Artwork source={illustration} size={128} /></View>}
       {spokenExample && <Text style={styles.note}>Spoken example: {spokenExample} Use your own name when you answer.</Text>}
       {!scene && guided && <Body>{text(q.meaning)}</Body>}
@@ -275,6 +275,36 @@ export function Exercise({
   const body = <>{phase === "learn" ? learn : tryIt}{actions}</>;
   if (scene) return <>{scene(beat)}<StoryPanel>{body}</StoryPanel></>;
   return <Card>{body}</Card>;
+}
+
+function TeachingContext({ note }: { note: string }) {
+  const { reduced } = useFeedback();
+  const [visible, setVisible] = useState(0);
+  const characters = [...note];
+  const length = characters.length;
+
+  useEffect(() => {
+    if (reduced || length === 0) return;
+    const duration = Math.min(length * 28, 2000);
+    const started = Date.now();
+    const timer = setInterval(() => {
+      const count = Math.min(length, Math.floor((Date.now() - started) * length / duration));
+      setVisible(count);
+      if (count === length) clearInterval(timer);
+    }, 24);
+    return () => clearInterval(timer);
+  }, [length, reduced]);
+
+  return (
+    <View style={styles.teachingContext}>
+      <Text accessibilityLabel={note} style={styles.teachingText}>
+        {reduced ? note : <>
+          {characters.slice(0, visible).join("")}
+          <Text style={styles.unrevealed}>{characters.slice(visible).join("")}</Text>
+        </>}
+      </Text>
+    </View>
+  );
 }
 
 // Width estimates for bold 16px labels, measured from the rendered tile font with a small safety margin.
@@ -332,6 +362,9 @@ const styles = StyleSheet.create({
   bar: { flexDirection: "row", alignItems: "center", gap: 12 },
   grow: { flex: 1, minWidth: 0 },
   note: { fontSize: 14, lineHeight: 21, color: colors.ink },
+  teachingContext: { backgroundColor: colors.white, borderColor: "#177b70", borderWidth: 2, borderRadius: 16, paddingVertical: 8, paddingHorizontal: 12 },
+  teachingText: { fontSize: 14, lineHeight: 21, color: colors.purpleDark },
+  unrevealed: { color: "transparent" },
   status: { flexShrink: 1, fontSize: 15, lineHeight: 21, fontWeight: "800", textAlign: "center" },
   hint: { flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 10, borderRadius: 14, backgroundColor: colors.lavender },
   actions: { marginTop: "auto", gap: 10 },

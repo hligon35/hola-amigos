@@ -368,7 +368,7 @@ export function FeedbackPanel({
     </View>
   );
 }
-export function Wallet({ coins }: { coins: number }) {
+export function Wallet({ coins, insideShell = false }: { coins: number; insideShell?: boolean }) {
   const { reduced } = useFeedback();
   const [v] = useState(() => new Animated.Value(1));
   useEffect(() => {
@@ -384,6 +384,22 @@ export function Wallet({ coins }: { coins: number }) {
     a.start();
     return () => a.stop();
   }, [coins, v, reduced]);
+  if (insideShell) {
+    const count = String(coins);
+    const size = Math.max(80, 44 + count.length * 7);
+    const fontSize = Math.min(20, Math.floor(size * 0.9 / count.length));
+    return (
+      <Animated.View style={[p.shellBalance, { transform: [{ scale: v }] }]}>
+        <Artwork source={artwork.shell} size={size} />
+        <View pointerEvents="none" style={[StyleSheet.absoluteFill, p.shellCountOverlay]}>
+          <Text accessible accessibilityLabel={`${coins} shells`} numberOfLines={1} maxFontSizeMultiplier={1}
+            style={[p.shellCount, { fontSize }]}>
+            {count}
+          </Text>
+        </View>
+      </Animated.View>
+    );
+  }
   return (
     <Animated.View
       style={{
@@ -405,6 +421,9 @@ export function Wallet({ coins }: { coins: number }) {
   );
 }
 const p = StyleSheet.create({
+  shellBalance: { flexShrink: 0 },
+  shellCountOverlay: { alignItems: "center", justifyContent: "center" },
+  shellCount: { color: "#35122b", fontWeight: "900", textAlign: "center" },
   small: { fontSize: 15, fontWeight: "700", color: "#4a426a" },
   track: {
     height: 12,

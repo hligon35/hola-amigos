@@ -13,6 +13,7 @@ const Store = React.createContext(null);
 let params = {};
 let route = "/characters";
 let latest;
+let reducedMotion = true;
 const navigation = [];
 const animation = () => ({ start() {}, stop() {} });
 class Value {
@@ -51,7 +52,7 @@ Module._load = function(request, parent, isMain) {
   if (request === "react-native-safe-area-context") return { SafeAreaView: "SafeAreaView", useSafeAreaInsets: () => ({ top: 0, bottom: 24, left: 0, right: 0 }) };
   if (request === "@expo/vector-icons") return { MaterialIcons: "Icon" };
   if (request.endsWith("/game/store")) return { useGame: () => React.useContext(Store) };
-  if (request.endsWith("/FeedbackProvider")) return { useFeedback: () => ({ reduced: true, signal() {} }) };
+  if (request.endsWith("/FeedbackProvider")) return { useFeedback: () => ({ reduced: reducedMotion, signal() {} }) };
   if (request === "expo-speech") return { stop: async () => {}, speak() {}, getAvailableVoicesAsync: async () => [] };
   if (request === "expo-audio") return {
     createAudioPlayer: (source) => {
@@ -278,6 +279,36 @@ test("recorded conversations wait for each turn and Stop audio prevents the next
   assert.equal(speechPlayers.length, 2);
   assert.equal(speechPlayers[1].removed, true);
   await act(async () => renderer.unmount());
+});
+
+test("story teaching context reveals text progressively and honors reduced motion", async (t) => {
+  t.mock.timers.enable({ apis: ["Date", "setInterval"] });
+  const note = "¿Cómo estás? Answer with Estoy bien, gracias.";
+  const q = { ...missions[0].challenges[0], explanation: note };
+  const exercise = tree(emptySave(), React.createElement(Exercise, {
+    q, name: "Aubrey", guided: true, mission: "dock", onAnswer() {}, onHelp() {}, onNext() {}, scene: () => null,
+  }));
+  let renderer;
+  const context = () => renderer.root.findAllByType("Text").find((node) => node.props.accessibilityLabel === note);
+  const revealed = () => context().children.filter((child) => typeof child === "string").join("");
+  try {
+    reducedMotion = false;
+    await act(async () => { renderer = create(exercise); });
+    assert.equal(revealed(), "");
+    await act(async () => { t.mock.timers.tick(250); });
+    assert.ok(revealed().length > 0 && revealed().length < note.length);
+    assert.ok(note.startsWith(revealed()));
+    await act(async () => { t.mock.timers.tick(2000); });
+    assert.equal(revealed(), note);
+    await act(async () => renderer.unmount());
+
+    reducedMotion = true;
+    await act(async () => { renderer = create(exercise); });
+    assert.equal(revealed(), note);
+  } finally {
+    reducedMotion = true;
+    if (renderer) await act(async () => renderer.unmount());
+  }
 });
 
 test("a chapter plays as a story: opening, teaching, retry, success, pause and exit", async () => {

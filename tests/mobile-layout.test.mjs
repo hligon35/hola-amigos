@@ -123,10 +123,15 @@ test("home reads real explorer data, resumes the next chapter and offers review 
   reset(); width = 390;
   let html = render("journey", "/journey");
   assert.match(html, /A friend at the dock/);
-  assert.match(html, /0 shells/);
+  assert.match(html, /aria-label="0 shells"[^>]*>0</);
+  assert.doesNotMatch(html, />0 shells</);
   assert.doesNotMatch(html, /85 shells|24 words|Sample progress/);
+  save.players[1].coins = 1_000_000_000;
+  width = 320;
   html = render("journey", "/journey", "b");
   assert.match(html, /Hola, Aubrey/);
+  assert.match(html, /aria-label="1000000000 shells"[^>]*>1000000000</);
+  assert.doesNotMatch(html, />1000000000 shells</);
   assert.doesNotMatch(html, /Hola, Lake/);
   for (const m of missions.filter((m) => m.difficulty === "beginner")) save.players[1].runs[m.id] = { ...emptyRun(), completed: true };
   assert.match(render("journey", "/journey", "b"), /Follow the memory trail/);

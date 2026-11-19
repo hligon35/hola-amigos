@@ -32,9 +32,11 @@ export default function Journey() {
   const nearby = next ? trail.slice(Math.max(0, trail.indexOf(next) - 1), Math.max(0, trail.indexOf(next) - 1) + 3) : trail.slice(-3);
   return (
     <Screen>
-      <View style={[layout.spread, { flexWrap: "wrap" }]}>
-        <PageHeading title={`¡Hola, ${p.name}!`} subtitle="Ready for a little adventure?" />
-        <Wallet coins={p.coins} />
+      <View style={layout.spread}>
+        <View style={layout.grow}>
+          <PageHeading title={`¡Hola, ${p.name}!`} subtitle="Ready for a little adventure?" />
+        </View>
+        <Wallet coins={p.coins} insideShell />
       </View>
       <Card color={colors.cream}>
         <Text style={layout.eyebrow}>{next ? "YOUR NEXT ADVENTURE" : "YOUR LEARNING VOYAGE"}</Text>
