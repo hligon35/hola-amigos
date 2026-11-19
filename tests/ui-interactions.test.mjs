@@ -449,6 +449,60 @@ test("chapter artwork keeps locks and map navigation functional", async () => {
   await act(async () => renderer.unmount());
 });
 
+test("the friendship map pages through destinations and recovers a page through the saved story", async () => {
+  const Adventure = require("../src/app/adventure.tsx").default;
+  const { storyChapters } = require("../src/game/adventure.ts");
+  const dock = storyChapters[0];
+  params = { id: "a" }; route = "/adventure";
+  const seed = emptySave();
+  const explorer = createPlayer("Aubrey", "a");
+  explorer.runs.dock = { ...emptyRun(), completed: true };
+  explorer.training = { dock: ["search"] };
+  seed.players = [explorer];
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(Adventure))); });
+  assert.ok(artFiles(renderer).includes("journey-map.png"));
+  assert.equal(press(renderer, "Previous destinations").props.disabled, true);
+  await act(async () => press(renderer, "Whisker Village, locked").props.onPress());
+  assert.equal(action(renderer, "Discovery locked").props.disabled, true);
+  assert.ok(artFiles(renderer).includes("cafe-background.png"));
+  for (let start = 6; start < storyChapters.length; start += 6) {
+    await act(async () => press(renderer, "Next destinations").props.onPress());
+    for (const item of storyChapters.slice(start, start + 6)) assert.ok(press(renderer, `${item.place}, locked`), item.id);
+  }
+  assert.equal(press(renderer, "Next destinations").props.disabled, true);
+  for (let index = 0; index < 3; index++) await act(async () => press(renderer, "Previous destinations").props.onPress());
+  assert.equal(action(renderer, "Hola"), undefined);
+  await act(async () => action(renderer, "Start discovery").props.onPress());
+  assert.match(text(renderer), /Welcome the shy puppy/);
+  const wrong = dock.steps[0].choices.find((choice) => choice !== dock.steps[0].answer);
+  await act(async () => action(renderer, wrong.replaceAll("{name}", "Aubrey")).props.onPress());
+  assert.match(text(renderer), /Try another phrase/);
+  assert.equal(latest.players[0].story?.dock, undefined);
+  await act(async () => action(renderer, "Ask your pet to scout · Busca la pelota").props.onPress());
+  assert.match(text(renderer), /Your pet found a clue/);
+  await act(async () => action(renderer, dock.steps[0].answer).props.onPress());
+  assert.equal(latest.players[0].story.dock, 1);
+  assert.doesNotMatch(text(renderer), /Your pet found a clue/);
+  const partial = latest;
+  await act(async () => renderer.unmount());
+  await act(async () => { renderer = create(tree(partial, React.createElement(Adventure))); });
+  assert.match(text(renderer), /Introduce yourself to earn his trust/);
+  for (const scene of dock.steps.slice(1)) {
+    await act(async () => action(renderer, scene.answer.replaceAll("{name}", "Aubrey")).props.onPress());
+  }
+  assert.ok(press(renderer, "Critter Cove, recovered"));
+  assert.ok(artFiles(renderer).includes("dock-rescue.png"));
+  assert.match(text(renderer), /Page recovered!/);
+  assert.equal(latest.players[0].coins, 15);
+  assert.equal(renderer.root.findByProps({ accessibilityLabel: "Pages recovered" }).props.accessibilityValue.now, 1);
+  await act(async () => renderer.unmount());
+  params = { id: "a", mission: storyChapters.at(-1).id };
+  await act(async () => { renderer = create(tree(latest, React.createElement(Adventure))); });
+  assert.equal(press(renderer, "Voyager Lookout, locked").props.accessibilityState.selected, true);
+  await act(async () => renderer.unmount());
+});
+
 test("finishing a lesson displays that chapter’s rescue scene", async () => {
   params = { id: "a", mission: "dock" }; route = "/mission";
   const seed = emptySave(); seed.players = [createPlayer("Aubrey", "a")];

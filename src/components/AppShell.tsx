@@ -125,7 +125,7 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
       )}
       <View style={{ flex: 1, minHeight: 0 }}>
         {children}
-        {showNav && path !== "/sanctuary" && <View pointerEvents="box-none" style={{ position: "absolute", bottom: 12, right: Math.max(12, (width - 740) / 2 + 12), zIndex: 20 }}>
+        {showNav && !["/sanctuary", "/adventure"].includes(path) && <View pointerEvents="box-none" style={{ position: "absolute", bottom: 12, right: Math.max(12, (width - 740) / 2 + 12), zIndex: 20 }}>
           <FloatingCompanion key={p.id} player={p} />
         </View>}
       </View>
