@@ -55,7 +55,8 @@
     "ota:standalone": "npm run eas:verify && npx eas-cli@27.10.0 update --platform ios --channel standalone --environment preview",
     "ota:development": "npm run eas:verify && npx eas-cli@27.10.0 update --platform ios --channel development --environment development",
     "artwork:prepare": "node scripts/prepare-artwork.mjs",
-    "postinstall": "node scripts/prepare-artwork.mjs"
+    "postinstall": "node scripts/prepare-artwork.mjs",
+    "speech:import": "node scripts/import-speech.mjs"
   },
   "private": true
 }
