@@ -192,6 +192,43 @@ const { JourneyMap } = require("../src/components/JourneyMap.tsx");
 const artFiles = (renderer) => renderer.root.findAllByType("Image").map((node) => node.props.source?.uri?.split(/[\\/]/).at(-1)).filter(Boolean);
 const action = (renderer, label) => renderer.root.findAllByType("Pressable").find((node) => node.findAllByType("Text").some((t) => t.children.filter((child) => typeof child === "string" || typeof child === "number").join("") === label));
 
+test("pet care badges lead from an active lesson to the right pet and Spanish question", async () => {
+  params = { id: "a" }; route = "/mission"; navigation.length = 0;
+  const seed = emptySave();
+  seed.players = [createPlayer("Aubrey", "a")];
+  seed.players[0].pets = [
+    { mission: "dock", name: "Puppy", bed: "Cozy bed", outfit: "", careRequest: { at: 1, need: "food" } },
+    { mission: "cafe", name: "Kitten", bed: "Cozy bed", outfit: "", careRequest: { at: 1, need: "rest" } },
+  ];
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(Mission))); });
+  await act(async () => press(renderer, "Pets, 2 pets need care").props.onPress());
+  assert.deepEqual(navigation.at(-1), { pathname: "/sanctuary", params: { id: "a", fromLesson: "1" } });
+  await act(async () => renderer.unmount());
+  route = "/sanctuary"; params = { id: "a", fromLesson: "1" };
+  await act(async () => { renderer = create(tree(seed, React.createElement(Sanctuary))); });
+  try {
+    assert.ok(action(renderer, "Back to lesson"));
+    assert.ok(press(renderer, "Pets, 2 pets need care"));
+    assert.ok(press(renderer, "Select Puppy, Snack requested"));
+    assert.ok(press(renderer, "Select Kitten, Rest requested"));
+    await act(async () => press(renderer, "Snack time, care requested").props.onPress());
+    assert.match(text(renderer), /Which Spanish word means “food”/);
+    assert.doesNotMatch(text(renderer), /Comida, por favor/, "The question does not print the answer in the prompt");
+    await act(async () => action(renderer, "Jugar").props.onPress());
+    assert.ok(press(renderer, "Snack time, care requested"));
+    await act(async () => action(renderer, "Comida").props.onPress());
+    assert.ok(press(renderer, "Snack time, done today"));
+    assert.ok(press(renderer, "Select Puppy"));
+    assert.ok(press(renderer, "Pets, 1 pet needs care"));
+    assert.ok(press(renderer, "Select Kitten, Rest requested"));
+    await act(async () => press(renderer, "Select Kitten, Rest requested").props.onPress());
+    assert.ok(press(renderer, "Cozy rest, care requested"));
+  } finally {
+    await act(async () => renderer.unmount());
+  }
+});
+
 test("pet training separates teaching, hints, recall and the saved reaction", async () => {
   params = { id: "a" }; route = "/sanctuary"; speechPlayers.length = 0;
   const seed = emptySave();

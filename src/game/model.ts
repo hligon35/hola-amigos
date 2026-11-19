@@ -1,4 +1,4 @@
-import { challenges, getMission, items, missions } from "./content.ts";
+import { challenges, getMission, items, missions, normalize } from "./content.ts";
 import { difficulties, type DifficultyId } from "./difficulties.ts";
 export type Evidence = "recognition" | "recall";
 export type Progress = {
@@ -20,7 +20,16 @@ export type Run = {
   misses: number;
   helped: boolean;
 };
+export const careNeeds = ["food", "play", "rest"] as const;
+export type CareNeed = (typeof careNeeds)[number];
+export const careQuestions = {
+  food: { label: "Snack", action: "Snack time", prompt: "Which Spanish word means “food”?", correct: "Comida", spanish: "Comida, por favor", recording: "care/1" },
+  play: { label: "Play", action: "Play together", prompt: "Which Spanish word means “to play”?", correct: "Jugar", spanish: "Vamos a jugar", recording: "care/2" },
+  rest: { label: "Rest", action: "Cozy rest", prompt: "Which Spanish word means “to rest”?", correct: "Descansar", spanish: "Quiero descansar", recording: "care/3" },
+} as const;
+
 export type Pet = {
+  careRequest?: { at: number; need?: CareNeed };
   mission: string;
   name: string;
   bed: string;
@@ -396,6 +405,47 @@ export function careFor(
   if (tasks.includes(activity)) return p;
   return { ...p, care: { ...p.care, [key]: [...tasks, activity] } };
 }
+const minute = 60_000;
+
+export function pendingPetCare(p: Player | undefined) {
+  return p?.pets.filter((pet) => pet.careRequest?.need).length ?? 0;
+}
+
+export function advancePetCare(save: Save, now: number, roll: (playerId: string, mission: string) => number): Save {
+  const today = dayKey(now);
+  const players = save.players.map((p) => {
+    let petsChanged = false;
+    const pets = p.pets.map((pet) => {
+      const request = pet.careRequest;
+      if (!request) {
+        petsChanged = true;
+        return { ...pet, careRequest: { at: now + Math.round((2 + roll(p.id, pet.mission) * 6) * minute) } };
+      }
+      if (request.need || request.at > now) return pet;
+      const done = p.care[`${today}/${pet.mission}`] ?? [];
+      const available = careNeeds.filter((need) => !done.includes(need));
+      if (!available.length) return pet;
+      petsChanged = true;
+      return { ...pet, careRequest: { ...request, need: available[Math.floor(roll(p.id, pet.mission) * available.length)] } };
+    });
+    return petsChanged ? { ...p, pets } : p;
+  });
+  const changed = players.some((player, index) => player !== save.players[index]);
+  return changed ? { ...save, players } : save;
+}
+
+export function isCorrectCareAnswer(need: CareNeed, answer: string) {
+  return normalize(answer) === normalize(careQuestions[need].correct);
+}
+
+export function answerPetCare(p: Player, mission: string, need: CareNeed, answer: string, now: number, roll: number): Player {
+  if (!isCorrectCareAnswer(need, answer)) return p;
+  const cared = careFor(p, mission, need, now);
+  if (cared.pets.find((pet) => pet.mission === mission)?.careRequest?.need !== need) return cared;
+  const at = now + Math.round((45 + roll * 75) * minute);
+  return { ...cared, pets: cared.pets.map((pet) => pet.mission === mission ? { ...pet, careRequest: { at } } : pet) };
+}
+
 export function badges(p: Player) {
   const count = Object.values(p.runs).filter((x) => x.completed).length;
   return [
@@ -629,6 +679,10 @@ export function decode(raw: string): Save {
         !text(pet.name, 20) ||
         !pet.name.trim() ||
         !["Cozy bed", "Ocean bed", "Sunny bed"].includes(pet.bed) ||
+        (pet.careRequest !== undefined &&
+          (!obj(pet.careRequest) ||
+            !integer(pet.careRequest.at, 8.64e15) ||
+            (pet.careRequest.need !== undefined && !careNeeds.includes(pet.careRequest.need)))) ||
         !text(pet.outfit) ||
         (pet.outfit &&
           !items.some(

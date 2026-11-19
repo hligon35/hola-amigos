@@ -3,6 +3,7 @@ import { router, usePathname } from "expo-router";
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useGame } from "../game/store";
+import { pendingPetCare } from "../game/model";
 import { activeTab, parentRoute, tabs } from "../game/navigation";
 import { characterArt, companionIdentity, explorerArt, navigation, storyIcons } from "../game/artwork";
 import { useExplorerId } from "./ExplorerProvider";
@@ -13,6 +14,7 @@ import { ButtonRow } from "./SettingsRow";
 import { useKeyboardVisible } from "./useKeyboardVisible";
 import { colors, layout } from "./theme";
 import { Glyph } from "./Glyph";
+import { CareBadge } from "./CareBadge";
 
 const logo = require("../../public/icon-192.png");
 
@@ -23,6 +25,8 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
   const { save, player } = useGame();
   const id = useExplorerId();
   const p = id ? player(id) : undefined;
+  const pendingCare = pendingPetCare(p);
+  const careLabel = pendingCare === 1 ? "1 pet needs care" : `${pendingCare} pets need care`;
   const [profiles, setProfiles] = useState(false);
   const keyboard = useKeyboardVisible();
   const insets = useSafeAreaInsets();
@@ -47,7 +51,16 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
     </Pressable>
   );
   if (immersive)
-    return <SafeAreaView edges={["top", "bottom", "left", "right"]} style={styles.shell}>{children}</SafeAreaView>;
+    return <SafeAreaView edges={["top", "bottom", "left", "right"]} style={styles.shell}>
+      {!!pendingCare && p && <Pressable accessibilityRole="button" accessibilityLabel={`Pets, ${careLabel}`}
+        onPress={() => router.push({ pathname: "/sanctuary", params: { id: p.id, fromLesson: "1" } })}
+        style={styles.lessonPets}>
+        <Artwork source={navigation.pets} size={26} />
+        <Text style={styles.lessonPetsText}>Pets</Text>
+        <CareBadge count={pendingCare} />
+      </Pressable>}
+      {children}
+    </SafeAreaView>;
   return (
     <SafeAreaView edges={showNav ? ["top", "left", "right"] : ["top", "bottom", "left", "right"]} style={styles.shell}>
       <View style={styles.header}>
@@ -85,18 +98,21 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
       )}
       <View style={{ flex: 1, minHeight: 0 }}>
         {children}
-        {showNav && <View pointerEvents="box-none" style={{ position: "absolute", bottom: 12, right: Math.max(12, (width - 740) / 2 + 12), zIndex: 20 }}>
+        {showNav && path !== "/sanctuary" && <View pointerEvents="box-none" style={{ position: "absolute", bottom: 12, right: Math.max(12, (width - 740) / 2 + 12), zIndex: 20 }}>
           <FloatingCompanion key={p.id} player={p} />
         </View>}
       </View>
       {showNav && (
         <View accessibilityRole="tablist" style={[styles.nav, { paddingBottom: Math.max(insets.bottom, 8) }]}>
           {tabs.map((tab) => (
-            <Pressable key={tab.key} accessibilityRole="tab" accessibilityLabel={tab.label}
+            <Pressable key={tab.key} accessibilityRole="tab" accessibilityLabel={tab.key === "pets" && pendingCare ? `Pets, ${careLabel}` : tab.label}
               accessibilityState={{ selected: current === tab.key }} aria-selected={current === tab.key}
               onPress={() => { if (current !== tab.key || path !== tab.path) router.replace({ pathname: tab.path, params: { id: p.id } }); }}
               style={({ pressed }) => [styles.tab, current === tab.key && styles.selected, pressed && { opacity: 0.7 }]}>
-              <Artwork source={tab.key === "home" ? logo : navigation[tab.icon]} size={34} />
+              <View>
+                <Artwork source={tab.key === "home" ? logo : navigation[tab.icon]} size={34} />
+                {tab.key === "pets" && !!pendingCare && <View style={styles.tabBadge}><CareBadge count={pendingCare} /></View>}
+              </View>
               <Text style={[styles.tabLabel, current === tab.key && { color: colors.purpleDark }]}>{tab.label}</Text>
               {current === tab.key && <View style={styles.indicator} />}
             </Pressable>
@@ -138,6 +154,10 @@ const styles = StyleSheet.create({
   tab: { flex: 1, minWidth: 0, minHeight: 64, borderRadius: 17, alignItems: "center", justifyContent: "center", gap: 2, paddingTop: 4, paddingBottom: 7 },
   selected: { backgroundColor: colors.lavender },
   tabLabel: { fontSize: 11, fontWeight: "800", color: colors.muted, maxWidth: "100%", textAlign: "center" },
+  tabBadge: { position: "absolute", top: -3, right: -8 },
+  lessonPets: { alignSelf: "flex-end", flexShrink: 0, flexDirection: "row", alignItems: "center", gap: 6,
+    minHeight: 44, marginHorizontal: 10, paddingHorizontal: 9, borderRadius: 13, backgroundColor: colors.lavender },
+  lessonPetsText: { fontWeight: "800", color: colors.purpleDark },
   indicator: { position: "absolute", bottom: 3, width: 14, height: 3, borderRadius: 2, backgroundColor: colors.purple },
   explorer: { minHeight: 82, padding: 12, gap: 12, flexDirection: "row", alignItems: "center", borderWidth: 1, borderColor: colors.line, borderRadius: 20, backgroundColor: colors.white },
 });

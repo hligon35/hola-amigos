@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { AppState } from "react-native";
 import {
   createContext,
   useContext,
@@ -7,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { decode, emptySave, type Player, type Save } from "./model";
+import { advancePetCare, decode, emptySave, type Player, type Save } from "./model";
 const KEY = "hola-amigos.save.v1";
 type Store = {
   save: Save;
@@ -60,6 +61,21 @@ export function GameProvider({ children }: { children: ReactNode }) {
         ),
       );
   }, [save, ready, revision]);
+  useEffect(() => {
+    if (!ready || !save.players.some((player) => player.pets.length)) return;
+    const tick = () => {
+      if (AppState.currentState === "background" || AppState.currentState === "inactive") return;
+      const now = Date.now();
+      const rolls = new Map(save.players.map((player) => [
+        player.id, new Map(player.pets.map((pet) => [pet.mission, Math.random()])),
+      ]));
+      setSave((current) => advancePetCare(current, now, (id, mission) => rolls.get(id)?.get(mission) ?? 0.5));
+    };
+    tick();
+    const timer = setInterval(tick, 15_000);
+    const subscription = AppState.addEventListener("change", (state) => { if (state === "active") tick(); });
+    return () => { clearInterval(timer); subscription.remove(); };
+  }, [ready, save.players]);
   return (
     <Context.Provider
       value={{
