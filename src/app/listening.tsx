@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { router, useLocalSearchParams, useFocusEffect } from "expo-router";
 import * as Speech from "expo-speech";
+import { useAudioPlayer } from "expo-audio";
+import { conversationRecording } from "../game/recorded-speech";
 import { Action, Body, Card, Screen, Title } from "../components/ui";
 import { useGame } from "../game/store";
 import { conversations } from "../game/listening";
@@ -14,18 +16,27 @@ export default function Listening() {
   const [line, setLine] = useState(-1);
   const [error, setError] = useState("");
   const generation = useRef(0);
+  const clipPlayer = useAudioPlayer(null);
+  const clipSubscription = useRef<{ remove: () => void } | null>(null);
   const stop = useCallback(() => {
     generation.current++;
     void Speech.stop();
+    clipSubscription.current?.remove();
+    clipSubscription.current = null;
+    clipPlayer.pause();
     setLine(-1);
-  }, [setLine]);
+  }, [setLine, clipPlayer]);
   useFocusEffect(useCallback(() => () => stop(), [stop]));
   useEffect(() => {
     if (!save.settings.audio) {
       generation.current++;
       void Speech.stop();
+      clipSubscription.current?.remove();
+      clipSubscription.current = null;
+      clipPlayer.pause();
+      setLine(-1);
     }
-  }, [save.settings.audio]);
+  }, [save.settings.audio, clipPlayer]);
   if (!p)
     return (
       <Screen resetKey={selected}>
@@ -67,6 +78,32 @@ export default function Listening() {
                   return;
                 }
                 setLine(index);
+                const recording = conversationRecording(conversations.indexOf(conversation), index);
+                if (recording) {
+                  clipPlayer.replace(recording);
+                  clipSubscription.current?.remove();
+                  clipSubscription.current = clipPlayer.addListener("playbackStatusUpdate", (status) => {
+                    if (generation.current !== turn) return;
+                    if (status.didJustFinish) {
+                      clipSubscription.current?.remove();
+                      clipSubscription.current = null;
+                      play(index + 1);
+                    } else if (status.error) {
+                      clipSubscription.current?.remove();
+                      clipSubscription.current = null;
+                      setError("Recorded audio could not play. Using your device's Spanish voice.");
+                      Speech.speak(conversation.turns[index][0], {
+                        language: "es-MX",
+                        voice: conversationVoice(voices, index % 2),
+                        rate: conversation.difficulty === "advanced" ? 1 : conversation.difficulty === "intermediate" ? 0.88 : 0.78,
+                        onDone: () => play(index + 1),
+                        onError: () => setLine(-1),
+                      });
+                    }
+                  });
+                  clipPlayer.play();
+                  return;
+                }
                 Speech.speak(conversation.turns[index][0], {
                   language: "es-MX",
                   voice: conversationVoice(voices, index % 2),
