@@ -263,3 +263,75 @@ test("recorded conversations wait for each turn and Stop audio prevents the next
   assert.equal(speechPlayers[1].removed, true);
   await act(async () => renderer.unmount());
 });
+
+test("a chapter plays as a story: opening, teaching, retry, success, pause and exit", async () => {
+  params = { id: "a", mission: "dock" }; route = "/mission"; speechPlayers.length = 0; navigation.length = 0;
+  const seed = emptySave(); seed.players = [createPlayer("Aubrey", "a")]; seed.players[0].avatar = "aubrey";
+  const spoken = () => speechPlayers.map((player) => player.source.uri.replaceAll("\\", "/"));
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(Mission))); await flush(); });
+  assert.ok(artFiles(renderer).includes("dock-background.png"), "chapter background");
+  assert.ok(artFiles(renderer).includes("dock-mission.png"), "opening vignette");
+  assert.ok(spoken().at(-1).includes("/speech/pet-dock/welcome-"), "the pet opens the chapter in its recorded voice");
+  assert.equal(renderer.root.findAllByType("Pressable").filter((n) => n.props.accessibilityRole === "tab").length, 0);
+
+  await act(async () => { action(renderer, "Begin adventure").props.onPress(); await flush(); });
+  assert.ok(text(renderer).includes("Hola"), "the pet teaches the phrase in its speech bubble");
+  assert.ok(artFiles(renderer).includes("pet-dock-happy.png"));
+  assert.ok(artFiles(renderer).includes("avatar-aubrey-neutral-full-body.png"), "the explorer joins the scene");
+  assert.ok(spoken().at(-1).endsWith("curriculum/dock/hello.mp3"));
+
+  await act(async () => { action(renderer, "Ready to try").props.onPress(); await flush(); });
+  assert.ok(artFiles(renderer).includes("pet-dock-thinking.png"));
+  const check = () => action(renderer, "Check answer");
+  assert.equal(check().props.disabled, true, "Check waits for a choice");
+  await act(async () => press(renderer, "Gracias").props.onPress());
+  await act(async () => { check().props.onPress(); await flush(); });
+  assert.equal(latest.players[0].runs.dock.misses, 1);
+  assert.ok(text(renderer).includes("Not quite"));
+  assert.ok(artFiles(renderer).includes("pet-dock-encouraging.png"));
+  assert.ok(spoken().at(-1).includes("/speech/coral/retry-"), "the companion encourages a retry");
+  assert.equal(check().props.disabled, true, "the same wrong answer is not re-checked");
+
+  await act(async () => press(renderer, "Hola").props.onPress());
+  await act(async () => { check().props.onPress(); await flush(); });
+  assert.equal(latest.players[0].runs.dock.solved, true);
+  assert.ok(artFiles(renderer).includes("pet-dock-celebrate.png"));
+  assert.ok(artFiles(renderer).includes("greet.png"), "a correct answer adds the lesson object to the scene");
+  assert.ok(spoken().at(-1).includes("/speech/coral/correct-"));
+  assert.ok(action(renderer, "Continue"));
+
+  await act(async () => press(renderer, "Turn spoken audio off").props.onPress());
+  assert.equal(latest.settings.audio, false);
+  assert.equal(press(renderer, "Replay dialogue").props.disabled, true);
+  await act(async () => press(renderer, "Pause adventure").props.onPress());
+  await act(async () => press(renderer, "Exit adventure").props.onPress());
+  assert.equal(navigation.at(-1).pathname, "/journey");
+  assert.equal(latest.players[0].runs.dock.solved, true, "exiting keeps progress");
+  await act(async () => renderer.unmount());
+});
+
+test("typed and sentence challenges keep their check controls inside the story panel", async () => {
+  params = { id: "a" }; route = "/mission";
+  const seed = emptySave(); seed.players = [createPlayer("Roldy", "a")];
+  const answers = [];
+  const dock = missions.find((m) => m.id === "dock");
+  const sentence = dock.challenges.find((q) => q.kind === "sentence");
+  let renderer;
+  const lesson = (q) => React.createElement(Exercise, { key: q.id, q, name: "Roldy", guided: false, review: true, mission: "dock",
+    scene: (beat) => React.createElement("Scene", { beat }), onAnswer: (ok) => answers.push(ok), onHelp() {}, onNext() {} });
+  await act(async () => { renderer = create(tree(seed, lesson(sentence))); });
+  assert.equal(renderer.root.findByType("Scene").props.beat.moment, "prompt");
+  assert.equal(action(renderer, "Check sentence").props.disabled, true);
+  for (const word of ["Me", "llamo", "Roldy"]) await act(async () => press(renderer, word).props.onPress());
+  await act(async () => action(renderer, "Check sentence").props.onPress());
+  assert.deepEqual(answers, [true]);
+  assert.equal(renderer.root.findByType("Scene").props.beat.moment, "success");
+  const recall = dock.challenges.find((q) => q.kind === "cloze");
+  await act(async () => renderer.update(tree(seed, lesson(recall))));
+  await act(async () => renderer.root.findByType("TextInput").props.onChangeText("adios"));
+  await act(async () => action(renderer, "Check answer").props.onPress());
+  assert.deepEqual(answers, [true, false]);
+  assert.equal(renderer.root.findByType("Scene").props.beat.moment, "retry");
+  await act(async () => renderer.unmount());
+});

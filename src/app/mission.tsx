@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { Text } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { Action, Body, Card, Screen, Title } from "../components/ui";
+import { Action, Body, Screen, Title } from "../components/ui";
 import { useGame } from "../game/store";
 import {
   answer,
@@ -11,10 +12,15 @@ import {
   type Player,
 } from "../game/model";
 import { getMission } from "../game/content";
+import { companionIdentity, explorerArt, lessonArt, petIdentity, worldArt } from "../game/artwork";
+import { characterVoice } from "../game/speech";
+import { chapterBeat, speciesFor, type StoryBeat } from "../game/story";
 import { Exercise } from "../components/Exercise";
-import { Burst, Progress, Wallet } from "../components/Playful";
-import { Character } from "../components/Character";
-import { ChapterArtwork } from "../components/ChapterArtwork";
+import { Wallet } from "../components/Playful";
+import { StoryPanel, StoryScene } from "../components/StoryScene";
+import { FloatingCompanion } from "../components/FloatingCompanion";
+import { layout } from "../components/theme";
+
 export default function Mission() {
   const { id, mission = "dock" } = useLocalSearchParams<{
     id: string;
@@ -26,6 +32,7 @@ export default function Mission() {
   const [finished, setFinished] = useState(false);
   const [earned, setEarned] = useState(0);
   const [round, setRound] = useState(0);
+  const [opened, setOpened] = useState(false);
   if (!ready)
     return (
       <Screen resetKey={`${mission}/${round}/${finished}`}>
@@ -50,36 +57,32 @@ export default function Mission() {
       ...v,
       players: v.players.map((x) => (x.id === id ? fn(x) : x)),
     }));
+  const pet = petIdentity(mission);
+  const species = speciesFor(pet);
+  const petVoice = characterVoice({ mission: pet, character: species, pet: true });
+  const exit = () => router.replace({ pathname: "/journey", params: { id } });
+  const scene = (beat: StoryBeat, extra: { stage?: "mission" | "rescue"; found?: ReturnType<typeof lessonArt> } = {}) => (
+    <StoryScene mission={mission} title={m.title} beat={beat} progress={finished ? m.challenges.length : r.step + Number(r.solved)}
+      total={m.challenges.length} pet={pet} petName={m.pet} explorer={explorerArt(p.name, p.avatar)}
+      companion={companionIdentity(p.companion)} stage={extra.stage && worldArt(mission, extra.stage)}
+      found={extra.found} onExit={exit} />
+  );
+  const companion = <FloatingCompanion inline player={p} />;
   if (finished)
     return (
-      <Screen resetKey={`${mission}/${round}/${finished}`}>
-        <Title>A new friend is home!</Title>
-        <ChapterArtwork mission={mission} kind="rescue" label={`${m.place}: ${m.pet} welcomed safely home`} />
-        <Burst />
-        <Wallet coins={p.coins} />
-        <Body>
-          {earned
-            ? `+${earned} rescue bonus shells!`
-            : "A lovely adventure together!"}
-        </Body>
-        <Character
-          event="rescue"
-          pet
-          mission={mission}
-          character={
-            m.pet.includes("kitten") || m.pet === "Kitten"
-              ? "kitten"
-              : m.pet.includes("axolotl") || m.pet === "Axolotl"
-                ? "axolotl"
-                : "puppy"
-          }
-        />
-        <Card>
+      <Screen immersive resetKey={`${mission}/${round}/${finished}`}>
+        {scene(chapterBeat("rescue", { mission, pet: species, petVoice }), { stage: "rescue" })}
+        <StoryPanel>
+          <Title>A new friend is home!</Title>
+          <Wallet coins={p.coins} />
           <Body>
-            {r.completed
-              ? `${m.pet} has a cozy home in your sanctuary. First-time rescues earn ${m.reward} bonus shells for the shop. Learning shells are earned separately through answers and scheduled reviews.`
-              : ""}
+            {earned
+              ? `+${earned} rescue bonus shells!`
+              : "A lovely adventure together!"}
           </Body>
+          {r.completed && <Text style={layout.small}>
+            {`${m.pet} has a cozy home in your sanctuary. First-time rescues earn ${m.reward} bonus shells for the shop. Learning shells are earned separately through answers and scheduled reviews.`}
+          </Text>}
           <Action
             label="Visit sanctuary"
             icon="pets"
@@ -91,35 +94,26 @@ export default function Mission() {
             label="Continue journey"
             icon="explore"
             secondary
-            onPress={() =>
-              router.replace({ pathname: "/journey", params: { id } })
-            }
+            onPress={exit}
           />
-        </Card>
+        </StoryPanel>
+      </Screen>
+    );
+  // The opening vignette introduces the chapter before its first challenge.
+  if (r.step === 0 && !r.solved && !opened)
+    return (
+      <Screen immersive resetKey={`${mission}/intro`}>
+        {scene(chapterBeat("intro", { mission, pet: species, petVoice }), { stage: "mission" })}
+        <StoryPanel>
+          <Text style={layout.eyebrow}>{m.place.toUpperCase()}</Text>
+          <Text accessibilityRole="header" style={layout.section}>{m.story}</Text>
+          {companion}
+          <Action label="Begin adventure" icon="arrow-forward" onPress={() => setOpened(true)} />
+        </StoryPanel>
       </Screen>
     );
   return (
-    <Screen resetKey={`${mission}/${round}/${finished}`}>
-      <Body>
-        {m.place} · {p.companion}
-      </Body>
-      <Title>{m.title}</Title>
-      <Progress
-        value={r.step + Number(r.solved)}
-        total={m.challenges.length}
-        label="Rescue progress"
-      />
-      {r.step === 0 && !r.solved && <ChapterArtwork mission={mission} kind="mission" compact label={`${m.place}: ${m.story}`} />}
-      {q.finale && (
-        <Card>
-          <Title>Chapter finale</Title>
-          <Body>
-            Use what you learned without the discovery card. Clues and retries
-            are always available. After using help, try the step again
-            independently to continue.
-          </Body>
-        </Card>
-      )}
+    <Screen immersive resetKey={`${mission}/${round}/${finished}`}>
       <Exercise
         key={`${mission}-${r.step}-${round}`}
         q={q}
@@ -133,6 +127,8 @@ export default function Mission() {
         guided={p.guided}
         solved={r.solved}
         mission={mission}
+        scene={(beat) => scene(beat, { found: lessonArt(mission, q.id) })}
+        companionSlot={companion}
         onHelp={() => change((x) => help(x, mission))}
         onAnswer={(ok) => change((x) => answer(x, ok, mission))}
         onNext={() => {
@@ -146,13 +142,6 @@ export default function Mission() {
           }
         }}
       />
-      <Action
-        label="Pause · keep my progress"
-        icon="pause"
-        secondary
-        onPress={() => router.replace({ pathname: "/journey", params: { id } })}
-      />
     </Screen>
   );
 }
-

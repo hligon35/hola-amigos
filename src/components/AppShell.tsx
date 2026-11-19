@@ -1,7 +1,7 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { MaterialIcons } from "@expo/vector-icons";
 import { router, usePathname } from "expo-router";
-import { Keyboard, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useGame } from "../game/store";
 import { activeTab, parentRoute, tabs } from "../game/navigation";
@@ -11,18 +11,20 @@ import { Artwork } from "./Artwork";
 import { Sheet } from "./Sheet";
 import { FloatingCompanion } from "./FloatingCompanion";
 import { ButtonRow } from "./SettingsRow";
+import { useKeyboardVisible } from "./useKeyboardVisible";
 import { colors, layout } from "./theme";
 
 const logo = require("../../public/icon-192.png");
 
-export function AppShell({ children }: { children: ReactNode }) {
+/** Immersive screens (chapter scenes) own their controls, so the shell adds only safe areas. */
+export function AppShell({ children, immersive = false }: { children: ReactNode; immersive?: boolean }) {
   const path = usePathname();
   const { width } = useWindowDimensions();
   const { save, player } = useGame();
   const id = useExplorerId();
   const p = id ? player(id) : undefined;
   const [profiles, setProfiles] = useState(false);
-  const [keyboard, setKeyboard] = useState(false);
+  const keyboard = useKeyboardVisible();
   const insets = useSafeAreaInsets();
   const current = activeTab(path);
   const parent = parentRoute(path);
@@ -30,11 +32,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   // Phones get a centered title with family settings on the left; tablet and desktop keep the original header.
   const mobile = width < 768;
   const showNav = !!p && !["/", "/explorers", "/characters"].includes(path) && !keyboard;
-  useEffect(() => {
-    const show = Keyboard.addListener("keyboardDidShow", () => setKeyboard(true));
-    const hide = Keyboard.addListener("keyboardDidHide", () => setKeyboard(false));
-    return () => { show.remove(); hide.remove(); };
-  }, []);
   const familyButton = (
     <Pressable accessibilityRole="button" accessibilityLabel="Family settings" style={styles.iconButton}
       onPress={() => router.push({ pathname: "/settings", params: id ? { id } : {} })}>
@@ -49,6 +46,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       {!mobile && <Text numberOfLines={1} style={styles.profileName}>{p?.name ?? "Explorers"}</Text>}
     </Pressable>
   );
+  if (immersive)
+    return <SafeAreaView edges={["top", "bottom", "left", "right"]} style={styles.shell}>{children}</SafeAreaView>;
   return (
     <SafeAreaView edges={showNav ? ["top", "left", "right"] : ["top", "bottom", "left", "right"]} style={styles.shell}>
       <View style={styles.header}>

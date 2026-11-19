@@ -12,7 +12,8 @@ import { useCompanion } from "./CompanionProvider";
 import { ButtonRow, ToggleRow } from "./SettingsRow";
 import { colors, layout } from "./theme";
 
-export function FloatingCompanion({ player }: { player: Player }) {
+/** Inline placement sits among a lesson's answer controls instead of floating over the page. */
+export function FloatingCompanion({ player, inline = false }: { player: Player; inline?: boolean }) {
   const [open, setOpen] = useState(false);
   const [choosing, setChoosing] = useState(false);
   const hint = useCompanion();
@@ -21,8 +22,8 @@ export function FloatingCompanion({ player }: { player: Player }) {
   return <>
     <Pressable accessibilityRole="button" accessibilityLabel={`Talk to ${player.companion}. Adventure help and hints`}
       accessibilityHint="Opens your companion’s help panel" accessibilityState={{ expanded: open }} onPress={() => { setChoosing(false); setOpen(true); }}
-      style={({ pressed }) => [styles.bubble, pressed && { opacity: 0.8 }]}>
-      <Artwork source={characterArt(companionIdentity(player.companion), hint?.event === "correct" ? "celebrate" : hint?.event === "retry" ? "encouraging" : "happy")!} size={64} />
+      style={({ pressed }) => [styles.bubble, inline && styles.inline, pressed && { opacity: 0.8 }]}>
+      <Artwork source={characterArt(companionIdentity(player.companion), hint?.event === "correct" ? "celebrate" : hint?.event === "retry" ? "encouraging" : "happy")!} size={inline ? 56 : 64} />
       <View style={styles.help}><MaterialIcons name="chat-bubble-outline" size={15} color={colors.purpleDark} /></View>
     </Pressable>
     <Sheet visible={open} title={choosing ? "Choose your companion" : `${player.companion.split(" ")[0]} is here to help`} onClose={() => setOpen(false)}>
@@ -48,6 +49,7 @@ export function FloatingCompanion({ player }: { player: Player }) {
 
 const styles = StyleSheet.create({
   bubble: { width: 76, height: 76, alignItems: "center", justifyContent: "center", borderRadius: 38, backgroundColor: colors.lavender, borderWidth: 2, borderColor: colors.white, boxShadow: "0 3px 12px #243d3930" },
+  inline: { width: 66, height: 66, borderRadius: 33, alignSelf: "center", boxShadow: "0 2px 8px #243d3926" },
   help: { position: "absolute", right: -1, bottom: -1, width: 25, height: 25, borderRadius: 14, backgroundColor: colors.white, alignItems: "center", justifyContent: "center" },
   hint: { fontSize: 17, lineHeight: 25, color: colors.purpleDark, backgroundColor: colors.lavender, borderRadius: 16, padding: 14 },
 });

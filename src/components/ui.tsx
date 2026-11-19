@@ -8,34 +8,38 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text
 import { AppShell } from "./AppShell";
 import { colors } from "./theme";
 import { useGame } from "../game/store";
-export function Screen({ children, resetKey, fit = false }: { children: ReactNode; resetKey?: string | number; fit?: boolean }) {
+export function Screen({ children, resetKey, fit = false, immersive = false }: {
+  children: ReactNode; resetKey?: string | number; fit?: boolean; immersive?: boolean;
+}) {
   const { error, retry, ready } = useGame();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   useEffect(() => {
     if (resetKey !== undefined) scroll.current?.scrollTo({ y: 0, animated: false });
   }, [resetKey]);
+  const errorCard = !!error && (
+    <Card>
+      <Text accessibilityRole="alert">{error}</Text>
+      <Action
+        label={ready ? "Retry save" : "Retry loading"}
+        onPress={retry}
+      />
+    </Card>
+  );
   return (
-    <AppShell>
+    <AppShell immersive={immersive}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView
           ref={scroll}
           style={{ flex: 1 }}
-          contentContainerStyle={[s.page, fit && s.pageFit]}
+          contentContainerStyle={immersive ? s.pageImmersive : [s.page, fit && s.pageFit]}
+          alwaysBounceVertical={!immersive}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
         >
-          <View style={[s.content, fit && s.contentFit]}>
-            {!!error && (
-              <Card>
-                <Text accessibilityRole="alert">{error}</Text>
-                <Action
-                  label={ready ? "Retry save" : "Retry loading"}
-                  onPress={retry}
-                />
-              </Card>
-            )}
+          {immersive ? <View style={s.contentImmersive}>{errorCard}{children}</View> : <View style={[s.content, fit && s.contentFit]}>
+            {errorCard}
             <Enter>{children}</Enter>
-          </View>
+          </View>}
         </ScrollView>
       </KeyboardAvoidingView>
     </AppShell>
@@ -137,6 +141,9 @@ export const s = StyleSheet.create({
   pageFit: { flexGrow: 1, paddingBottom: 18 },
   content: { width: "100%", maxWidth: 740, alignSelf: "center", gap: 14 },
   contentFit: { flex: 1, justifyContent: "space-evenly" },
+  // Immersive scenes are full-bleed; the ScrollView only engages when content outgrows the viewport.
+  pageImmersive: { flexGrow: 1 },
+  contentImmersive: { flex: 1, width: "100%", maxWidth: 740, alignSelf: "center" },
   title: { color: colors.ink, fontSize: 21, lineHeight: 28, fontWeight: "800" },
   body: { color: colors.ink, fontSize: 15, lineHeight: 23 },
   card: {

@@ -29,6 +29,7 @@ function CharacterSelection({ player }: { player?: Player }) {
   const [explorerId, setExplorerId] = useState(player?.id ?? "");
   const [companion, setCompanion] = useState(player?.companion ?? companions[0]);
   const { play, stop } = useGameSpeech(save.settings.audio);
+  const [speaking, setSpeaking] = useState("");
   if (step === "companion") return <Screen>
     <PageHeading eyebrow="ONE MORE FRIEND" title="Choose your companion." subtitle="Your companion cheers you on through every adventure." />
     <View accessibilityRole="radiogroup" accessibilityLabel="Adventure companion" style={s.wrap}>
@@ -40,12 +41,14 @@ function CharacterSelection({ player }: { player?: Player }) {
           if (save.settings.audio) {
             const recording = recordings[`${companionIdentity(choice)}/welcome-0${1 + Math.floor(Math.random() * 3)}`];
             if (recording) {
-              void play({ id: recording.id, text: recording.text, language: "en-US" });
+              const settle = () => setSpeaking((value) => value === choice ? "" : value);
+              void play({ id: recording.id, text: recording.text, language: "en-US",
+                onStart: () => setSpeaking(choice), onDone: settle, onStopped: settle, onError: settle });
             }
           }
         }}
         style={[styles.character, companion === choice && { backgroundColor: colors.lavender, borderColor: colors.purple }]}>
-        <Artwork source={characterArt(companionIdentity(choice), "happy")!} size={96} />
+        <Artwork source={characterArt(companionIdentity(choice), speaking === choice ? "speaking" : companion === choice ? "celebrate" : "happy")!} size={96} />
         <Text style={[layout.section, { textAlign: "center" }]}>{choice.split(" ")[0]}</Text>
         <MaterialIcons name={companion === choice ? "check-circle" : "radio-button-unchecked"} size={24} color={colors.purpleDark} />
       </Pressable>)}

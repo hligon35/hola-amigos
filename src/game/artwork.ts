@@ -272,6 +272,24 @@ export function outfitArt(mission: string, outfit?: string): ImageSourcePropType
   return species ? outfitOverlays[outfit]?.[species] : undefined;
 }
 
+/** Posed character identity for a chapter's pet; later chapters reuse their approved species master. */
+export function petIdentity(mission: string): string | undefined {
+  return characters[mission] ? mission : outfitSpecies[mission];
+}
+
+// Answer options that name a lesson object. A challenge shows object art only when every option has one,
+// so pictures never single out the correct answer.
+const optionObjects: Record<string, string> = {
+  "red ball": "ball-red", "blue ball": "ball-blue", "yellow ball": "ball-yellow", "green ball": "ball-green",
+  milk: "milk", "the milk": "milk", water: "water", "the water": "water", bread: "bread", "the bread": "bread",
+  apple: "apple", "the apple": "apple", food: "food", music: "music",
+  "small creature": "creature-small", "big creature": "creature-big",
+};
+export function optionArt(options: readonly string[]): (ImageSourcePropType | undefined)[] {
+  const art = options.map((option) => vocabulary[optionObjects[option.trim().toLowerCase()]]);
+  return art.every(Boolean) ? art : options.map(() => undefined);
+}
+
 export const badgeArtwork: Record<string, ImageSourcePropType> = {
   "First rescue": require("../../assets/runtime/Badges and Rewards/first-rescue.png"),
   "Cove explorer": require("../../assets/runtime/Badges and Rewards/cove-explorer.png"),

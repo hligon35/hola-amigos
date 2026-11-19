@@ -61,7 +61,7 @@ test("all five mobile destinations render at narrow phone, phone and tablet widt
   }
 });
 
-test("every chapter renders its discovery, answer and finale states across all three levels", () => {
+test("every chapter plays as an immersive story scene across opening, discovery, answer and finale states", () => {
   reset(); width = 320;
   const p = save.players[0];
   p.unlockedDifficulties = ["beginner", "intermediate", "advanced"];
@@ -73,8 +73,15 @@ test("every chapter renders its discovery, answer and finale states across all t
         const html = render("mission", "/mission", "a", { mission: m.id });
         assert.ok(html.includes(m.title), `${m.id}: title`);
         assert.match(html, /Rescue progress/);
-        assert.equal((html.match(/role="tab"/g) ?? []).length, 5);
-        assert.match(html, /Talk to Coral axolotl/);
+        assert.equal((html.match(/role="tab"/g) ?? []).length, 0, `${m.id}: the scene replaces app chrome`);
+        for (const label of ["Pause adventure", "Replay dialogue", "Turn spoken audio off", "Talk to Coral axolotl"]) assert.ok(html.includes(label), `${m.id}: ${label}`);
+        if (step === 0 && !solved) {
+          assert.match(html, /Begin adventure/);
+          assert.ok(html.includes(`aria-label="${m.title}"`), `${m.id}: opening vignette`);
+        } else {
+          assert.doesNotMatch(html, /Begin adventure/);
+          assert.ok(html.includes(`aria-label="${m.pet}, ${solved ? "celebrate" : "thinking"}"`), `${m.id}: posed pet in the scene`);
+        }
         if (solved) assert.match(html, /Continue/);
       }
     }
