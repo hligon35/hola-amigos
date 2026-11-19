@@ -299,7 +299,13 @@ test("a chapter plays as a story: opening, teaching, retry, success, pause and e
 
   await act(async () => { action(renderer, "Ready to try").props.onPress(); await flush(); });
   assert.ok(artFiles(renderer).includes("pet-dock-thinking.png"));
-  const check = () => action(renderer, "Check answer");
+  const check = () => press(renderer, "Check answer");
+  const sizes = renderer.root.findAllByType("Pressable").filter((n) => n.props.accessibilityRole === "radio")
+    .map((n) => n.props.style({ pressed: false }).find((s) => s && s.width)).map((s) => `${s.width}x${s.height}`);
+  assert.equal(sizes.length, 3);
+  assert.equal(new Set(sizes).size, 1, `answer tiles share one size: ${sizes}`);
+  assert.equal(Number(sizes[0].split("x")[0]) * 3 + 20 <= 390, true, "short answers fit on one row");
+  assert.equal(press(renderer, "Show words · use a clue"), undefined, "clues come from the companion");
   assert.equal(check().props.disabled, true, "Check waits for a choice");
   await act(async () => press(renderer, "Gracias").props.onPress());
   await act(async () => { check().props.onPress(); await flush(); });
@@ -338,15 +344,15 @@ test("typed and sentence challenges keep their check controls inside the story p
     scene: (beat) => React.createElement("Scene", { beat }), onAnswer: (ok) => answers.push(ok), onHelp() {}, onNext() {} });
   await act(async () => { renderer = create(tree(seed, lesson(sentence))); });
   assert.equal(renderer.root.findByType("Scene").props.beat.moment, "prompt");
-  assert.equal(action(renderer, "Check sentence").props.disabled, true);
+  assert.equal(press(renderer, "Check sentence").props.disabled, true);
   for (const word of ["Me", "llamo", "Roldy"]) await act(async () => press(renderer, word).props.onPress());
-  await act(async () => action(renderer, "Check sentence").props.onPress());
+  await act(async () => press(renderer, "Check sentence").props.onPress());
   assert.deepEqual(answers, [true]);
   assert.equal(renderer.root.findByType("Scene").props.beat.moment, "success");
   const recall = dock.challenges.find((q) => q.kind === "cloze");
   await act(async () => renderer.update(tree(seed, lesson(recall))));
   await act(async () => renderer.root.findByType("TextInput").props.onChangeText("adios"));
-  await act(async () => action(renderer, "Check answer").props.onPress());
+  await act(async () => press(renderer, "Check answer").props.onPress());
   assert.deepEqual(answers, [true, false]);
   assert.equal(renderer.root.findByType("Scene").props.beat.moment, "retry");
   await act(async () => renderer.unmount());

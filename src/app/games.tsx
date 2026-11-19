@@ -99,7 +99,7 @@ export default function Games() {
         <Card>
           <Title>Listening hunt</Title>
           <Body>
-            Hear a Spanish phrase and choose its meaning. Show words whenever
+            Hear a Spanish phrase and choose its meaning. Ask your companion for a clue whenever
             you need help.
           </Body>
           <Action

@@ -4,7 +4,7 @@ import { missions, personalize } from "../src/game/content.ts";
 import { lines } from "../src/game/dialogue.ts";
 import { chapterBeat, exerciseBeat, speciesFor } from "../src/game/story.ts";
 
-const base = { name: "Aubrey", correct: false, attempt: 0, transcript: false, guided: false, companionVoice: "moon" };
+const base = { name: "Aubrey", correct: false, attempt: 0, guided: false, companionVoice: "moon" };
 
 test("every challenge in all 20 chapters teaches with its own curriculum recording", () => {
   assert.equal(missions.length, 20);
@@ -19,15 +19,12 @@ test("every challenge in all 20 chapters teaches with its own curriculum recordi
   }
 });
 
-test("listening prompts hide the Spanish until the transcript clue is used", () => {
+test("listening prompts never print the Spanish they ask about", () => {
   for (const m of missions) for (const q of m.challenges.filter((q) => q.kind === "listen")) {
     const hidden = exerciseBeat({ ...base, q, mission: m.id, phase: "try" });
     assert.equal(hidden.detail, undefined, `${m.id}/${q.id}`);
     assert.notEqual(hidden.line, personalize(q.spanish, "Aubrey"));
     assert.equal(hidden.speech.id, `curriculum/${m.id}/${q.id}`, "the phrase is still playable");
-    const shown = exerciseBeat({ ...base, q, mission: m.id, phase: "try", transcript: true });
-    assert.equal(shown.detail, personalize(q.spanish, "Aubrey"));
-    assert.equal(shown.key, hidden.key, "revealing words never restarts audio");
   }
 });
 

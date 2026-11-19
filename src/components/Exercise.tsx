@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import { MaterialIcons } from "@expo/vector-icons";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
 import { useGameSpeech } from "./useGameSpeech";
 import { characterVoice, speechRecording } from "../game/speech";
 import {
@@ -68,7 +68,8 @@ export function Exercise({
   const [input, setInput] = useState("");
   const [hint, setHint] = useState(false);
   const [correct, setCorrect] = useState(solved);
-  const [transcript, setTranscript] = useState(false);
+  const [gridWidth, setGridWidth] = useState(0);
+  const { width: screenWidth } = useWindowDimensions();
   const [audioError, setAudioError] = useState("");
   const [spelling, setSpelling] = useState("");
   const submitted = useRef(solved);
@@ -93,7 +94,7 @@ export function Exercise({
   const recordingId = `curriculum/${mission}/${q.id}`;
   const spokenExample = q.spanish.includes("{name}") ? speechRecording({ id: recordingId, text: q.spanish })?.text : undefined;
   const beat = exerciseBeat({
-    q, mission, name, phase, correct, attempt, transcript, guided, difficulty,
+    q, mission, name, phase, correct, attempt, guided, difficulty,
     companionVoice: characterVoice({ companion }),
   });
   const speak = async () => {
@@ -112,7 +113,7 @@ export function Exercise({
     setAttempt((n) => n + 1);
     stop();
     signal(ok ? "success" : "retry");
-    onAnswer(ok, hint || transcript);
+    onAnswer(ok, hint);
     setCorrect(ok);
     if (ok && value.trim() !== text(q.answer)) setSpelling(text(q.answer));
   };
@@ -125,7 +126,20 @@ export function Exercise({
   };
 
   const art = optionArt(q.options.map(text));
-  const wide = q.options.some((o) => text(o).length > 24);
+  // Uniform tiles: the most columns where every word fits and labels wrap to at most two lines.
+  const gap = 10;
+  const gridSpace = gridWidth || Math.min(screenWidth, 740) - 32;
+  const labels = q.options.map(text);
+  const layoutFor = (columns: number) => {
+    const width = Math.floor((gridSpace - gap * (columns - 1)) / columns);
+    const room = width - 28;
+    const lines = Math.max(...labels.map((label) => wrappedLines(label, room)));
+    return { columns, width, lines };
+  };
+  const tiles = Array.from({ length: labels.length }, (_, i) => layoutFor(labels.length - i))
+    .find((option) => option.columns === 1 || option.lines <= 2) ?? layoutFor(1);
+  const tileWidth = tiles.width;
+  const tileHeight = Math.max(art.some(Boolean) ? 92 : 56, (art.some(Boolean) ? 54 : 0) + tiles.lines * 21 + 22);
   const sentence = words.map((i) => text(q.options[i])).join(" ");
   const answer =
     q.kind === "cloze" ? (
@@ -172,15 +186,10 @@ export function Exercise({
             </Pressable>
           ); })}
         </View>
-        {!!words.length && !correct && (
-          <Pressable accessibilityRole="button" onPress={() => setWords([])} style={styles.chip}>
-            <MaterialIcons name="restart-alt" size={18} color={colors.purpleDark} />
-            <Text style={styles.chipText}>Start sentence again</Text>
-          </Pressable>
-        )}
       </View>
     ) : (
-      <View accessibilityRole="radiogroup" accessibilityLabel="Answer choices" style={styles.grid}>
+      <View accessibilityRole="radiogroup" accessibilityLabel="Answer choices" style={styles.grid}
+        onLayout={(e) => setGridWidth(Math.floor(e.nativeEvent.layout.width))}>
         {order.map((i) => {
           const o = q.options[i];
           const value = text(o);
@@ -189,11 +198,13 @@ export function Exercise({
             <Pressable key={o} accessibilityRole="radio" accessibilityLabel={value}
               accessibilityState={{ checked: value === choice, disabled: correct }} disabled={correct}
               onPress={() => setChoice(value)}
-              style={({ pressed }) => [styles.tile, wide ? styles.full : styles.half,
+              style={({ pressed }) => [styles.tile, { width: tileWidth, height: tileHeight },
                 value === choice && styles.selected, checked && (correct ? styles.success : styles.retry), pressed && styles.pressed]}>
-              {art[i] && <Artwork source={art[i]!} size={56} />}
+              {art[i] && <Artwork source={art[i]!} size={48} />}
               <Text style={styles.tileText}>{value}</Text>
-              {checked && <MaterialIcons name={correct ? "check-circle" : "refresh"} size={20} color={correct ? "#16532e" : "#8a3924"} />}
+              {checked && <View style={styles.badge}>
+                <MaterialIcons name={correct ? "check-circle" : "cancel"} size={24} color={correct ? "#21804b" : "#bc5637"} />
+              </View>}
             </Pressable>
           );
         })}
@@ -206,15 +217,12 @@ export function Exercise({
         ? { label: "Check sentence", disabled: correct || words.length !== q.options.length, value: sentence }
         : { label: "Check answer", disabled: !choice || correct || choice === selectedAnswer, value: choice };
 
-  const listenAgain = q.kind === "listen" && save.settings.audio && (
-    <Action label="Listen again" icon="volume-up" secondary onPress={speak} />
-  );
-  const showWords = q.kind === "listen" && (
-    <Pressable accessibilityRole="button" accessibilityState={{ disabled: transcript || correct }} disabled={transcript || correct}
-      onPress={() => { setTranscript(true); onHelp(); }} style={[styles.chip, (transcript || correct) && { opacity: 0.6 }]}>
-      <MaterialIcons name="subtitles" size={18} color={colors.purpleDark} />
-      <Text style={styles.chipText}>{transcript ? "Words shown" : "Show words · use a clue"}</Text>
-    </Pressable>
+  // Contextual tools sit centred in the open space below the answers.
+  const tools = (
+    <View style={styles.space}>
+      {q.kind === "listen" && save.settings.audio && <IconButton label="Listen again" icon="volume-up" onPress={speak} />}
+      {q.kind === "sentence" && !!words.length && !correct && <IconButton label="Start sentence again" icon="restart-alt" onPress={() => setWords([])} />}
+    </View>
   );
   const learn = (
     <>
@@ -231,9 +239,8 @@ export function Exercise({
     <>
       {q.finale && <View style={styles.chip}><MaterialIcons name="flag" size={16} color={colors.purpleDark} /><Text style={styles.chipText}>Chapter finale · after a clue, try once more on your own</Text></View>}
       {!scene && <Title>{text(q.prompt)}</Title>}
-      {(listenAgain || showWords) && <View style={styles.tools}>{listenAgain}{showWords}</View>}
-      {!scene && transcript && <Body>{text(q.spanish)}</Body>}
       <Reaction result={attempt ? (correct ? "success" : "retry") : null} attempt={attempt}>{answer}</Reaction>
+      {tools}
 
       {!scene && correct && attempt > 0 && <Burst key={attempt} seed={attempt} />}
       {!!spelling && <Text style={styles.note}>Spanish spelling: {spelling}</Text>}
@@ -247,14 +254,20 @@ export function Exercise({
   );
   const actions = (
     <View style={styles.actions}>
-      {(companionSlot || status) && <View style={styles.reaction}>{companionSlot}{status}</View>}
-      {phase === "learn" ? (
-        <Action label="Ready to try" icon="arrow-forward" onPress={() => { stop(); setPhase("try"); }} />
-      ) : correct ? (
-        <Action label={nextLabel} icon="arrow-forward" onPress={next} />
-      ) : (
-        <Action label={check.label} icon="check" disabled={check.disabled} onPress={() => submit(check.value)} />
-      )}
+      {correct && !scene && status}
+      <View style={styles.bar}>
+        {phase === "learn" ? (
+          <View style={styles.grow}><Action label="Ready to try" icon="arrow-forward" onPress={() => { stop(); setPhase("try"); }} /></View>
+        ) : correct ? (
+          <View style={styles.grow}><Action label={nextLabel} icon="arrow-forward" onPress={next} /></View>
+        ) : (
+          <>
+            <IconButton primary label={check.label} icon="check" disabled={check.disabled} onPress={() => submit(check.value)} />
+            <View style={styles.grow}>{status}</View>
+          </>
+        )}
+        {companionSlot}
+      </View>
       {!!audioError && <Text style={styles.note}>{audioError}</Text>}
     </View>
   );
@@ -263,12 +276,37 @@ export function Exercise({
   return <Card>{body}</Card>;
 }
 
+// Width estimates for bold 16px labels, measured from the rendered tile font with a small safety margin.
+const space = 4.5;
+const glyph = (ch: string) => /[mwMW]/.test(ch) ? 15 : /[iljtfrI.,;:'!|]/.test(ch) ? 5.5 : /[A-Z]/.test(ch) ? 11 : 9.5;
+const wordWidth = (word: string) => [...word].reduce((sum, ch) => sum + glyph(ch), 0) * 1.06;
+/** Lines a label wraps to in `room` pixels; Infinity when a single word cannot fit. */
+function wrappedLines(label: string, room: number) {
+  let lines = 1;
+  let used = 0;
+  for (const word of label.split(/\s+/)) {
+    const width = wordWidth(word);
+    if (width > room) return Infinity;
+    if (used && used + space + width > room) { lines++; used = width; }
+    else used += (used ? space : 0) + width;
+  }
+  return lines;
+}
+
+function IconButton({ label, icon, onPress, disabled = false, primary = false }: {
+  label: string; icon: keyof typeof MaterialIcons.glyphMap; onPress: () => void; disabled?: boolean; primary?: boolean;
+}) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
+    style={({ pressed }) => [styles.icon, primary && styles.iconPrimary, disabled && { opacity: 0.45 }, pressed && styles.pressed]}>
+    <MaterialIcons name={icon} size={primary ? 30 : 26} color={primary ? colors.white : colors.purpleDark} />
+  </Pressable>;
+}
+
 const styles = StyleSheet.create({
-  grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  tile: { minHeight: 60, flexGrow: 1, alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 10, paddingHorizontal: 12,
+  grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 10, paddingTop: 6 },
+  tile: { alignItems: "center", justifyContent: "center", gap: 6, paddingVertical: 10, paddingHorizontal: 12,
     borderRadius: 18, borderWidth: 2, borderBottomWidth: 4, borderColor: "#ddd3ef", backgroundColor: colors.white },
-  half: { flexBasis: "46%" },
-  full: { flexBasis: "100%" },
+  badge: { position: "absolute", top: -13, right: -11, borderRadius: 14, backgroundColor: colors.white },
   tileText: { fontSize: 16, lineHeight: 21, fontWeight: "800", color: colors.ink, textAlign: "center" },
   selected: { borderColor: colors.purple, backgroundColor: colors.lavender },
   success: { borderColor: "#21804b", backgroundColor: "#e2f6e8" },
@@ -285,10 +323,13 @@ const styles = StyleSheet.create({
   placeholder: { fontSize: 14, color: colors.muted },
   chip: { alignSelf: "flex-start", minHeight: 36, flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 12, borderRadius: 18, backgroundColor: colors.lavender },
   chipText: { fontSize: 13, fontWeight: "800", color: colors.purpleDark, flexShrink: 1 },
-  tools: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
+  space: { flexGrow: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 14 },
+  icon: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center", backgroundColor: colors.lavender },
+  iconPrimary: { width: 60, height: 60, borderRadius: 30, backgroundColor: colors.purple, borderBottomWidth: 4, borderColor: colors.purpleDark },
+  bar: { flexDirection: "row", alignItems: "center", gap: 12 },
+  grow: { flex: 1, minWidth: 0 },
   note: { fontSize: 14, lineHeight: 21, color: colors.ink },
   status: { flexShrink: 1, fontSize: 15, lineHeight: 21, fontWeight: "800", textAlign: "center" },
-  reaction: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12 },
   hint: { flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 10, borderRadius: 14, backgroundColor: colors.lavender },
-  actions: { marginTop: "auto", gap: 10, paddingTop: 4 },
+  actions: { marginTop: "auto", gap: 10 },
 });

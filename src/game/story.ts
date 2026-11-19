@@ -14,7 +14,7 @@ export type StoryBeat = {
   moment: StoryMoment;
   speaker: "pet" | "companion";
   line: string;
-  /** Secondary bubble text: a translation, revealed transcript, or the question during a reaction. */
+  /** Secondary bubble text: a translation, or the question during a reaction. */
   detail?: string;
   petPose: Pose;
   speech?: StorySpeech;
@@ -47,11 +47,11 @@ export function chapterBeat(moment: "intro" | "rescue", { mission, pet, petVoice
 
 /**
  * One challenge as a story: the pet teaches or asks, the player answers, and the companion reacts.
- * Listening prompts never print the Spanish until the transcript clue is used.
+ * Listening prompts never print the Spanish; the companion offers clues instead.
  */
-export function exerciseBeat({ q, mission, name, phase, correct, attempt, transcript, guided, difficulty, companionVoice }: {
+export function exerciseBeat({ q, mission, name, phase, correct, attempt, guided, difficulty, companionVoice }: {
   q: Challenge; mission: string; name: string; phase: "learn" | "try"; correct: boolean; attempt: number;
-  transcript: boolean; guided: boolean; difficulty?: DifficultyId; companionVoice: string;
+  guided: boolean; difficulty?: DifficultyId; companionVoice: string;
 }): StoryBeat {
   const text = (value: string) => personalize(value, name);
   const phrase: StorySpeech = {
@@ -63,14 +63,13 @@ export function exerciseBeat({ q, mission, name, phase, correct, attempt, transc
       detail: guided ? text(q.meaning) : undefined, petPose: "happy", speech: phrase, autoplay: true,
     };
   const listening = q.kind === "listen";
-  const revealed = listening && transcript ? text(q.spanish) : undefined;
   if (correct || attempt) {
     const event = correct ? "correct" : "retry";
     const line = pick(approvedLines(event, "axolotl"), seedOf(q.id) + attempt);
     return {
       key: `${event}/${mission}/${q.id}/${attempt}`, moment: correct ? "success" : "retry", speaker: "companion", line,
       // A retry keeps the question in view so the player never loses what was asked.
-      detail: correct ? undefined : [text(q.prompt), revealed].filter(Boolean).join(" · "),
+      detail: correct ? undefined : text(q.prompt),
       petPose: correct ? "celebrate" : "encouraging",
       speech: { text: line, voice: companionVoice, language: "en-US", rate: 0.9 },
       autoplay: attempt > 0,
@@ -78,7 +77,7 @@ export function exerciseBeat({ q, mission, name, phase, correct, attempt, transc
   }
   return {
     key: `prompt/${mission}/${q.id}`, moment: "prompt", speaker: "pet", line: text(q.prompt),
-    detail: revealed, petPose: "thinking",
+    petPose: "thinking",
     speech: listening ? phrase : { text: text(q.prompt), language: "en-US", rate: 0.9 },
     autoplay: listening,
   };
