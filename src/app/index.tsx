@@ -1,12 +1,18 @@
 import { Text, View, useWindowDimensions } from "react-native";
-import { router } from "expo-router";
+import { Redirect, router } from "expo-router";
 import { Action, Body, Card, Screen } from "../components/ui";
 import { Artwork } from "../components/Artwork";
-import { artwork, navigation, storyIcons } from "../game/artwork";
+import { artwork, navigation } from "../game/artwork";
+import { explorerDestination, resumeExplorer } from "../game/navigation";
+import { useGame } from "../game/store";
 import { colors, layout } from "../components/theme";
 
 export default function Intro() {
   const { width, height } = useWindowDimensions();
+  const { save, ready } = useGame();
+  if (!ready) return <Screen><Body>Loading your adventure…</Body></Screen>;
+  const explorer = resumeExplorer(save);
+  if (explorer) return <Redirect href={explorerDestination(explorer)} />;
   const mobile = width < 768;
   // Phones scale the hero and feature rows by viewport height so the landing fits without scrolling.
   const compact = mobile ? Math.max(0.6, Math.min(1, (height - 320) / 540)) : 1;
@@ -14,12 +20,11 @@ export default function Intro() {
   return <Screen fit={mobile}>
     <View style={{ alignItems: "center", gap: mobile ? 8 : 12, paddingVertical: mobile ? 0 : 8 }}>
       <Artwork source={artwork.welcome} width={hero} height={Math.round(hero * 238 / 220)} />
-      <Text style={layout.eyebrow}>WELCOME TO HOLAVERSE</Text>
       <Artwork source={artwork.wordmark} width={Math.round(220 * compact)} height={Math.round(60 * compact)} />
       <Text accessibilityRole="header" style={[layout.heading, mobile ? { fontSize: 25, lineHeight: 30, textAlign: "center" } : { fontSize: 32, lineHeight: 38, textAlign: "center" }]}>Little words.{"\n"}Big adventures.</Text>
       <Text style={[layout.subtitle, { textAlign: "center", maxWidth: 380 }]}>Learn Spanish, rescue new friends and build a world of your own.</Text>
     </View>
-    <Action label="Choose your explorer" artwork={storyIcons.chooseExplorer} onPress={() => router.push("/explorers")} />
+    <Action label="Begin your learning journey" icon="arrow-forward" onPress={() => router.push("/characters")} />
     <Card color={colors.mint}>
       {[
         { source: navigation.explore, title: "Explore together", text: "Follow three worlds of Spanish adventures." },

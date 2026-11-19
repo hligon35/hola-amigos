@@ -1,5 +1,5 @@
 import { missions } from "./content.ts";
-import { runFor, unlocked, type Player } from "./model.ts";
+import { runFor, unlocked, type Player, type Save } from "./model.ts";
 
 export const tabs = [
   { key: "home", label: "Home", path: "/journey", icon: "home" },
@@ -9,6 +9,16 @@ export const tabs = [
   { key: "family", label: "Family", path: "/family", icon: "family-restroom" },
 ] as const;
 export type Tab = (typeof tabs)[number]["key"];
+
+export function resumeExplorer(save: Save) {
+  return save.players.find((p) => p.id === save.activeExplorerId)
+    ?? save.players.find((p) => p.avatar)
+    ?? save.players[0];
+}
+
+export function explorerDestination(player: Player) {
+  return { pathname: player.avatar ? "/journey" as const : "/characters" as const, params: { id: player.id } };
+}
 
 export function activeTab(path: string): Tab | undefined {
   if (["/explore", "/mission", "/adventure"].includes(path)) return "explore";
@@ -28,8 +38,7 @@ export function parentRoute(path: string) {
   if (["/mission", "/adventure"].includes(path)) return "/explore" as const;
   if (["/games", "/practice", "/speaking", "/listening"].includes(path)) return "/play" as const;
   if (path === "/settings") return "/family" as const;
-  if (path === "/characters") return "/explorers" as const;
-  if (path === "/explorers") return "/" as const;
+  if (path === "/characters") return "/" as const;
   return undefined;
 }
 

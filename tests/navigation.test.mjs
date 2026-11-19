@@ -18,8 +18,8 @@ test("every activity belongs to a tab and deep links have a predictable parent",
   assert.equal(parentRoute("/settings"), "/family");
   assert.equal(activeTab("/"), undefined);
   assert.equal(parentRoute("/journey"), undefined);
-  assert.equal(parentRoute("/explorers"), "/");
-  assert.equal(parentRoute("/characters"), "/explorers");
+  assert.equal(parentRoute("/explorers"), undefined);
+  assert.equal(parentRoute("/characters"), "/");
 });
 
 test("Continue resumes an unfinished unlocked chapter without changing saved progress", () => {

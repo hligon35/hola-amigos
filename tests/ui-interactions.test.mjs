@@ -47,6 +47,7 @@ Module._load = function(request, parent, isMain) {
     useWindowDimensions: () => ({ width: 390, height: 844, fontScale: 1 }),
   };
   if (request === "expo-router") return {
+    Redirect: ({ href }) => React.createElement("Redirect", { href }),
     useLocalSearchParams: () => params, useGlobalSearchParams: () => params, usePathname: () => route,
     useFocusEffect: (callback) => React.useEffect(callback, [callback]),
     router: { push: (v) => navigation.push(v), replace: (v) => navigation.push(v) },
@@ -85,6 +86,7 @@ const { CompanionProvider } = require("../src/components/CompanionProvider.tsx")
 const { Screen } = require("../src/components/ui.tsx");
 const { Exercise } = require("../src/components/Exercise.tsx");
 const Characters = require("../src/app/characters.tsx").default;
+const Intro = require("../src/app/index.tsx").default;
 const Settings = require("../src/app/settings.tsx").default;
 function Harness({ seed, children, flush }) {
   const [save, update] = React.useState(seed);
@@ -98,25 +100,32 @@ const text = (renderer) => renderer.root.findAllByType("Text").flatMap((n) => n.
 const flush = () => new Promise((resolve) => setTimeout(resolve, 5));
 
 test("character selection creates and edits a named explorer without erasing progress", async () => {
-  params = {}; route = "/characters"; navigation.length = 0;
+  params = {}; route = "/"; navigation.length = 0;
   let renderer;
+  await act(async () => { renderer = create(tree(emptySave(), React.createElement(Intro))); });
+  await act(async () => action(renderer, "Begin your learning journey").props.onPress());
+  assert.equal(navigation.at(-1), "/characters");
+  await act(async () => renderer.unmount());
+  route = "/characters";
   await act(async () => { renderer = create(tree(emptySave(), React.createElement(Characters))); });
   await act(async () => {
     press(renderer, "Lake’lynn character").props.onPress();
     renderer.root.findByType("TextInput").props.onChangeText("Roldy");
   });
-  await act(async () => {
-    const action = renderer.root.findAllByType("Pressable").find((n) => n.props.onPress && n.children.some((c) => typeof c === "object" && c.findAllByType?.("Text").some((t) => t.children.includes("Let’s explore!"))));
-    assert.ok(action); action.props.onPress();
-  });
-  assert.equal(latest.players[0].avatar, "lakelynn");
-  assert.equal(latest.players[0].name, "Roldy");
+  await act(async () => action(renderer, "Choose companion").props.onPress());
+  assert.equal(latest.players.length, 0);
+  await act(async () => action(renderer, "Back to character").props.onPress());
+  assert.equal(renderer.root.findByType("TextInput").props.value, "Roldy");
+  await act(async () => action(renderer, "Choose companion").props.onPress());
   await act(async () => press(renderer, "Moon axolotl companion").props.onPress());
   await act(async () => {
     const start = renderer.root.findAllByType("Pressable").find((n) => n.findAllByType("Text").some((t) => t.children.includes("Start exploring")));
     assert.ok(start, "companion selection follows the explorer step"); start.props.onPress();
   });
+  assert.equal(latest.players[0].avatar, "lakelynn");
+  assert.equal(latest.players[0].name, "Roldy");
   assert.equal(latest.players[0].companion, "Moon axolotl");
+  assert.equal(latest.activeExplorerId, latest.players[0].id);
   assert.equal(navigation.at(-1).pathname, "/journey");
   const saved = latest;
   await act(async () => renderer.unmount());
@@ -129,6 +138,28 @@ test("character selection creates and edits a named explorer without erasing pro
   assert.equal(latest.players[0].avatar, "aubrey");
   assert.equal(latest.players[0].coins, 35);
   assert.equal(latest.players.length, 1);
+  await act(async () => renderer.unmount());
+});
+
+test("the header menu switches explorers during a lesson and is the entry point for adding another", async () => {
+  const { AppShell } = require("../src/components/AppShell.tsx");
+  const seed = emptySave();
+  seed.players = [
+    { ...createPlayer("Aubrey", "a"), avatar: "aubrey", coins: 35 },
+    { ...createPlayer("Lake", "b"), avatar: "lakelynn", coins: 10 },
+  ];
+  params = { id: "a" }; route = "/mission"; navigation.length = 0;
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(AppShell, { immersive: true }, "Lesson"))); });
+  await act(async () => press(renderer, "Switch explorer, currently Aubrey").props.onPress());
+  await act(async () => press(renderer, "Switch to Lake").props.onPress());
+  assert.deepEqual(navigation.at(-1), { pathname: "/journey", params: { id: "b" } });
+  assert.equal(latest.activeExplorerId, "b");
+  assert.deepEqual(latest.players.map(({ coins }) => coins), [35, 10]);
+  await act(async () => press(renderer, "Switch explorer, currently Aubrey").props.onPress());
+  await act(async () => press(renderer, "Add another explorer").props.onPress());
+  assert.deepEqual(navigation.at(-1), { pathname: "/characters", params: { add: "1" } });
+  assert.equal(latest.players.length, 2);
   await act(async () => renderer.unmount());
 });
 

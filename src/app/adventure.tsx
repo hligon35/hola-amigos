@@ -20,7 +20,7 @@ export default function Adventure() {
         <Body>
           {ready ? "Choose an explorer first." : "Loading your story…"}
         </Body>
-        <Action label="Choose explorer" onPress={() => router.replace("/explorers")} />
+        <Action label="Return to HolaVerse" onPress={() => router.replace("/")} />
       </Screen>
     );
   const chapter = storyChapters.find((s) => s.id === mission);

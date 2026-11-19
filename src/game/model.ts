@@ -55,6 +55,7 @@ export type Player = {
   care: Record<string, string[]>;
 };
 export type Save = {
+  activeExplorerId?: string;
   familyQuests?: DifficultyId[];
   version: 3;
   players: Player[];
@@ -722,6 +723,7 @@ export function decode(raw: string): Save {
         fail();
     }
   }
+  if (v.activeExplorerId !== undefined && !ids.has(v.activeExplorerId)) fail();
   return v as Save;
 }
 

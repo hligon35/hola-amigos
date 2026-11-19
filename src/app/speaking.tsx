@@ -14,7 +14,7 @@ export default function Speaking() {
     return (
       <Screen resetKey={index}>
         <Body>Choose an explorer to practise speaking.</Body>
-        <Action label="Choose explorer" onPress={() => router.replace("/explorers")} />
+        <Action label="Return to HolaVerse" onPress={() => router.replace("/")} />
       </Screen>
     );
   const phrases = missions.flatMap((m) =>

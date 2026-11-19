@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-na
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useGame } from "../game/store";
 import { pendingPetCare } from "../game/model";
-import { activeTab, parentRoute, tabs } from "../game/navigation";
+import { activeTab, explorerDestination, parentRoute, tabs } from "../game/navigation";
 import { characterArt, companionIdentity, explorerArt, navigation, storyIcons } from "../game/artwork";
 import { useExplorerId } from "./ExplorerProvider";
 import { Artwork } from "./Artwork";
@@ -18,11 +18,11 @@ import { CareBadge } from "./CareBadge";
 
 const logo = require("../../public/icon-192.png");
 
-/** Immersive screens (chapter scenes) own their controls, so the shell adds only safe areas. */
+/** Chapter scenes own their lesson controls. The shell keeps profile switching and pet alerts available. */
 export function AppShell({ children, immersive = false }: { children: ReactNode; immersive?: boolean }) {
   const path = usePathname();
   const { width } = useWindowDimensions();
-  const { save, player } = useGame();
+  const { save, player, update } = useGame();
   const id = useExplorerId();
   const p = id ? player(id) : undefined;
   const pendingCare = pendingPetCare(p);
@@ -35,7 +35,7 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
   const focusedLesson = path === "/mission";
   // Phones get a centered title with family settings on the left; tablet and desktop keep the original header.
   const mobile = width < 768;
-  const showNav = !!p && !["/", "/explorers", "/characters"].includes(path) && !keyboard;
+  const showNav = !!p && !["/", "/characters"].includes(path) && !keyboard;
   const familyButton = (
     <Pressable accessibilityRole="button" accessibilityLabel="Family settings" style={styles.iconButton}
       onPress={() => router.push({ pathname: "/settings", params: id ? { id } : {} })}>
@@ -43,23 +43,47 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
     </Pressable>
   );
   const explorerButton = !!save.players.length && (
-    <Pressable accessibilityRole="button" accessibilityLabel={p ? `Switch explorer, currently ${p.name}` : "Choose explorer"}
+    <Pressable accessibilityRole="button" accessibilityLabel={p ? `Switch explorer, currently ${p.name}` : "Explorers"}
       onPress={() => setProfiles(true)} style={styles.profile}>
       {p && <Artwork source={explorerArt(p.name, p.avatar) ?? characterArt(companionIdentity(p.companion), "happy")!} size={28} />}
       {!p && <Artwork source={storyIcons.chooseExplorer} size={28} />}
       {!mobile && <Text numberOfLines={1} style={styles.profileName}>{p?.name ?? "Explorers"}</Text>}
     </Pressable>
   );
+  const explorerPicker = (
+    <Sheet visible={profiles} title="Explorers" headingArt={storyIcons.chooseExplorer} onClose={() => setProfiles(false)}>
+      {save.players.map((explorer) => (
+        <Pressable key={explorer.id} accessibilityRole="button" accessibilityLabel={`Switch to ${explorer.name}`} accessibilityState={{ selected: explorer.id === p?.id }} aria-pressed={explorer.id === p?.id}
+          onPress={() => {
+            setProfiles(false);
+            update((value) => value.activeExplorerId === explorer.id ? value : { ...value, activeExplorerId: explorer.id });
+            if (explorer.id !== p?.id || !explorer.avatar) router.replace(explorerDestination(explorer));
+          }}
+          style={[styles.explorer, explorer.id === p?.id && styles.selected]}>
+          <Artwork source={explorerArt(explorer.name, explorer.avatar) ?? characterArt(companionIdentity(explorer.companion), "happy")!} size={60} />
+          <View style={layout.grow}><Text style={layout.section}>{explorer.name}</Text><Text style={layout.small}>{explorer.pets.length} friends · {explorer.coins} shells</Text></View>
+          <Glyph name={explorer.id === p?.id ? "check-circle" : "arrow-forward"} size={22} color={colors.purpleDark} />
+        </Pressable>
+      ))}
+      {p && <ButtonRow label="Change my character" icon="face" onPress={() => { setProfiles(false); router.push({ pathname: "/characters", params: { id: p.id } }); }} />}
+      {save.players.length < 12 && <ButtonRow label="Add another explorer" artwork={storyIcons.chooseExplorer}
+        onPress={() => { setProfiles(false); router.push({ pathname: "/characters", params: { add: "1" } }); }} />}
+    </Sheet>
+  );
   if (immersive)
     return <SafeAreaView edges={["top", "bottom", "left", "right"]} style={styles.shell}>
-      {!!pendingCare && p && <Pressable accessibilityRole="button" accessibilityLabel={`Pets, ${careLabel}`}
-        onPress={() => router.push({ pathname: "/sanctuary", params: { id: p.id, fromLesson: "1" } })}
-        style={styles.lessonPets}>
-        <Artwork source={navigation.pets} size={26} />
-        <Text style={styles.lessonPetsText}>Pets</Text>
-        <CareBadge count={pendingCare} />
-      </Pressable>}
+      {p && <View style={styles.lessonHeader}>
+        {!!pendingCare && <Pressable accessibilityRole="button" accessibilityLabel={`Pets, ${careLabel}`}
+          onPress={() => router.push({ pathname: "/sanctuary", params: { id: p.id, fromLesson: "1" } })}
+          style={styles.lessonPets}>
+          <Artwork source={navigation.pets} size={26} />
+          <Text style={styles.lessonPetsText}>Pets</Text>
+          <CareBadge count={pendingCare} />
+        </Pressable>}
+        {explorerButton}
+      </View>}
       {children}
+      {explorerPicker}
     </SafeAreaView>;
   return (
     <SafeAreaView edges={showNav ? ["top", "left", "right"] : ["top", "bottom", "left", "right"]} style={styles.shell}>
@@ -81,8 +105,8 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
               <Text style={styles.brand}>HolaVerse</Text>
             </Pressable>
             <View style={[layout.row, { gap: 5 }]}>
-              {explorerButton}
               {familyButton}
+              {explorerButton}
             </View>
           </>
         )}
@@ -90,9 +114,12 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
       {parent && (
         <View style={styles.backRow}>
           <Pressable accessibilityRole="button" accessibilityLabel={focusedLesson ? "Pause adventure and keep progress" : "Back"}
-            style={styles.back} onPress={() => router.replace(p ? { pathname: parent, params: { id: p.id } } : parent)}>
+            style={styles.back} onPress={() => {
+              if (path === "/characters" && router.canGoBack()) router.back();
+              else router.replace(parent === "/" || !p ? parent : { pathname: parent, params: { id: p.id } });
+            }}>
             <Glyph name="arrow-back" size={18} color={colors.purpleDark} />
-            <Text style={styles.backText}>{focusedLesson ? "Pause adventure" : parent === "/play" ? "Practice" : parent === "/explore" ? "Explore" : parent === "/explorers" ? "Explorers" : parent === "/" ? "Welcome" : "Family"}</Text>
+            <Text style={styles.backText}>{focusedLesson ? "Pause adventure" : parent === "/play" ? "Practice" : parent === "/explore" ? "Explore" : parent === "/" ? (save.players.length ? "Back" : "Welcome") : "Family"}</Text>
           </Pressable>
         </View>
       )}
@@ -119,21 +146,7 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
           ))}
         </View>
       )}
-      <Sheet visible={profiles} title="Choose your explorer" onClose={() => setProfiles(false)}>
-        {save.players.map((explorer) => (
-          <Pressable key={explorer.id} accessibilityRole="button" accessibilityState={{ selected: explorer.id === p?.id }} aria-pressed={explorer.id === p?.id}
-            onPress={() => { setProfiles(false); router.replace({ pathname: explorer.avatar ? "/journey" : "/characters", params: { id: explorer.id } }); }}
-            style={[styles.explorer, explorer.id === p?.id && styles.selected]}>
-            <Artwork source={explorerArt(explorer.name, explorer.avatar) ?? characterArt(companionIdentity(explorer.companion), "happy")!} size={60} />
-            <View style={layout.grow}><Text style={layout.section}>{explorer.name}</Text><Text style={layout.small}>{explorer.pets.length} friends · {explorer.coins} shells</Text></View>
-            <Glyph name={explorer.id === p?.id ? "check-circle" : "arrow-forward"} size={22} color={colors.purpleDark} />
-          </Pressable>
-        ))}
-        {p && <ButtonRow label="Change my character" icon="face" onPress={() => { setProfiles(false); router.push({ pathname: "/characters", params: { id: p.id } }); }} />}
-        <Pressable accessibilityRole="button" onPress={() => { setProfiles(false); router.push("/explorers"); }} style={styles.back}>
-          <Artwork source={storyIcons.chooseExplorer} size={28} /><Text style={styles.backText}>Add or choose an explorer</Text>
-        </Pressable>
-      </Sheet>
+      {explorerPicker}
     </SafeAreaView>
   );
 }
@@ -155,8 +168,9 @@ const styles = StyleSheet.create({
   selected: { backgroundColor: colors.lavender },
   tabLabel: { fontSize: 11, fontWeight: "800", color: colors.muted, maxWidth: "100%", textAlign: "center" },
   tabBadge: { position: "absolute", top: -3, right: -8 },
-  lessonPets: { alignSelf: "flex-end", flexShrink: 0, flexDirection: "row", alignItems: "center", gap: 6,
-    minHeight: 44, marginHorizontal: 10, paddingHorizontal: 9, borderRadius: 13, backgroundColor: colors.lavender },
+  lessonHeader: { flexDirection: "row", justifyContent: "flex-end", alignItems: "center", gap: 5, paddingHorizontal: 10 },
+  lessonPets: { flexShrink: 0, flexDirection: "row", alignItems: "center", gap: 6,
+    minHeight: 44, paddingHorizontal: 9, borderRadius: 13, backgroundColor: colors.lavender },
   lessonPetsText: { fontWeight: "800", color: colors.purpleDark },
   indicator: { position: "absolute", bottom: 3, width: 14, height: 3, borderRadius: 2, backgroundColor: colors.purple },
   explorer: { minHeight: 82, padding: 12, gap: 12, flexDirection: "row", alignItems: "center", borderWidth: 1, borderColor: colors.line, borderRadius: 20, backgroundColor: colors.white },

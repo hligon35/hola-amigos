@@ -26,7 +26,11 @@ Module._extensions[".png"] = (module, file) => { module.exports = { uri: `/art/$
 Module._extensions[".mp3"] = (module, file) => { module.exports = { uri: `/speech/${file.split(/[\\/]/).at(-1)}` }; };
 Module._load = function(request, parent, isMain) {
   if (request === "react-native") return { ...nativeWeb, Image: (props) => React.createElement(nativeWeb.Image, { ...props, testID: props.source?.uri }), useWindowDimensions: () => ({ width, height: 844, scale: 1, fontScale }) };
-  if (request === "expo-router") return { useGlobalSearchParams: () => params, useLocalSearchParams: () => params, usePathname: () => path, useFocusEffect() {}, router: { push() {}, replace() {}, back() {} } };
+  if (request === "expo-router") return {
+    useGlobalSearchParams: () => params, useLocalSearchParams: () => params, usePathname: () => path, useFocusEffect() {},
+    Redirect: ({ href }) => React.createElement("span", { "data-redirect": typeof href === "string" ? href : href.pathname, "data-explorer": href.params?.id }),
+    router: { push() {}, replace() {}, back() {} },
+  };
   if (request === "react-native-safe-area-context") return { SafeAreaView: nativeWeb.View, useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) };
   if (request === "@expo/vector-icons") return { MaterialIcons: (props) => React.createElement("span", { "aria-hidden": true }, props.name) };
   if (request.endsWith("/game/store")) return { useGame: () => ({ save, ready: true, error: "", retry() {}, update() {}, player: (id) => save.players.find((p) => p.id === id) }) };
@@ -74,7 +78,7 @@ test("every chapter plays as an immersive story scene across opening, discovery,
         assert.ok(html.includes(m.title), `${m.id}: title`);
         assert.match(html, /Rescue progress/);
         assert.equal((html.match(/role="tab"/g) ?? []).length, 0, `${m.id}: the scene replaces app chrome`);
-        for (const label of ["Pause adventure", "Replay dialogue", "Turn spoken audio off", "Talk to Coral axolotl"]) assert.ok(html.includes(label), `${m.id}: ${label}`);
+        for (const label of ["Pause adventure", "Replay dialogue", "Turn spoken audio off", "Talk to Coral axolotl", "Switch explorer, currently Lake’lynn"]) assert.ok(html.includes(label), `${m.id}: ${label}`);
         if (step === 0 && !solved) {
           assert.match(html, /Begin adventure/);
           assert.ok(html.includes(`aria-label="${m.title}"`), `${m.id}: opening vignette`);
@@ -142,11 +146,11 @@ test("home reads real explorer data, resumes the next chapter and offers review 
 
 test("empty and invalid explorers have a recovery path instead of another child’s tabs", () => {
   reset();
-  assert.match(render("journey", "/journey", "unknown"), /Choose an explorer/);
+  assert.match(render("journey", "/journey", "unknown"), /Return to HolaVerse/);
   assert.doesNotMatch(render("journey", "/journey", "unknown"), /role="tab"/);
   save.players = [];
-  assert.match(render("index", "/", undefined), /Choose your explorer/);
-  assert.match(render("explorers", "/explorers", undefined), /Create your explorer/);
+  assert.match(render("index", "/", undefined), /Begin your learning journey/);
+  assert.match(render("explorers", "/explorers", undefined), /data-redirect="\/"/);
   assert.match(render("family", "/family", undefined), /Create an explorer/);
   assert.doesNotMatch(render("index", "/", undefined), /role="tab"/);
 });
@@ -166,14 +170,21 @@ test("rescued pets render care controls and lessons retain navigation and floati
 });
 
 
-test("intro, explorer selection and character selection are separate screens", () => {
+test("onboarding skips the old explorer picker and returning players resume their profile", () => {
   reset(); width = 320;
+  save.players[0].avatar = "lakelynn";
+  save.players[1].avatar = "aubrey";
+  assert.match(render("index", "/", null), /data-redirect="\/journey" data-explorer="a"/);
+  save.activeExplorerId = "b";
+  assert.match(render("index", "/", null), /data-redirect="\/journey" data-explorer="b"/);
+  assert.match(render("characters", "/characters", null), /data-redirect="\/"/);
+  save = emptySave();
   const intro = render("index", "/", undefined);
-  assert.match(intro, /WELCOME TO HOLAVERSE/);
-  assert.match(intro, /Choose your explorer/);
+  assert.match(intro, /Little words/);
+  assert.match(intro, /Begin your learning journey/);
+  assert.doesNotMatch(intro, /Add another explorer/);
   assert.doesNotMatch(intro, /role="tab"/);
-  assert.match(render("explorers", "/explorers", undefined), /Who’s going on an adventure/);
-  const characters = render("characters", "/characters", undefined);
+  const characters = render("characters", "/characters", null);
   assert.equal((characters.match(/role="radio"/g) ?? []).length, 2);
   assert.match(characters, /Explorer name/);
   assert.match(characters, /Aubrey character/);

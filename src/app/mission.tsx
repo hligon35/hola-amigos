@@ -44,9 +44,9 @@ export default function Mission() {
       <Screen resetKey={`${mission}/${round}/${finished}`}>
         <Body>This mission isn’t available yet.</Body>
         <Action
-          label="Choose explorer"
+          label="Return to HolaVerse"
           artwork={storyIcons.chooseExplorer}
-          onPress={() => router.replace("/explorers")}
+          onPress={() => router.replace("/")}
         />
       </Screen>
     );

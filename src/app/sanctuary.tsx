@@ -21,7 +21,7 @@ export default function Sanctuary() {
   const { player, ready } = useGame();
   const p = player(id);
   if (!ready || !p) return <Screen><Body>{ready ? "Choose an explorer first." : "Loading your sanctuary…"}</Body>
-    {ready && <Action label="Choose explorer" onPress={() => router.replace("/explorers")} />}</Screen>;
+    {ready && <Action label="Return to HolaVerse" onPress={() => router.replace("/")} />}</Screen>;
   return <SanctuaryContent key={p.id} p={p} fromLesson={fromLesson === "1"} />;
 }
 

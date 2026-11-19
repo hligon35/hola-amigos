@@ -25,7 +25,7 @@ export default function Family() {
   return <Screen>
     <PageHeading eyebrow="FAMILY CORNER" title="Every explorer shines." subtitle="Their own journeys. Lots of little discoveries." />
     {!ready ? <Body>Loading your family’s adventures…</Body> : <>
-      {!save.players.length && <Card><Body>Create an explorer to begin your family’s adventure.</Body><Action label="Choose an explorer" onPress={() => router.push("/explorers")} /></Card>}
+      {!save.players.length && <Card><Body>Create an explorer to begin your family’s adventure.</Body><Action label="Begin your learning journey" onPress={() => router.push("/")} /></Card>}
       {save.players.map((p) => <Card key={p.id}>
         <View style={layout.row}>
           <Artwork source={explorerArt(p.name, p.avatar) ?? characterArt(companionIdentity(p.companion), "happy")!} size={74} />
@@ -36,9 +36,6 @@ export default function Family() {
           </View>
         </View>
         <View style={[layout.row, { flexWrap: "wrap" }]}>
-          <Pressable accessibilityRole="button" style={styles.link} onPress={() => router.replace({ pathname: "/journey", params: { id: p.id } })}>
-            <Text style={styles.linkText}>Play as {p.name} →</Text>
-          </Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel={`Learning details for ${p.name}`} style={styles.link} onPress={() => setPanel({ type: "player", id: p.id })}>
             <Text style={styles.linkText}>Learning details</Text>
           </Pressable>

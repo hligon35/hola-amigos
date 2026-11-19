@@ -21,7 +21,7 @@ export default function Journey() {
   const [panel, setPanel] = useState<"badges" | "progress" | null>(null);
   const p = player(id);
   if (!ready || !p) return <Screen><Body>{ready ? "Choose an explorer to begin." : "Loading your adventure…"}</Body>
-    {ready && <Action label="Choose explorer" onPress={() => router.replace("/explorers")} />}</Screen>;
+    {ready && <Action label="Return to HolaVerse" onPress={() => router.replace("/")} />}</Screen>;
   const next = nextAdventure(p);
   const run = next ? runFor(p, next.id) : undefined;
   const today = p.activity[dayKey()]?.length ?? 0;

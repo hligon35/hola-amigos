@@ -10,7 +10,7 @@ export default function Explore() {
   const { player, ready } = useGame();
   const p = player(id);
   if (!ready || !p) return <Screen><Body>{ready ? "Choose an explorer first." : "Loading your world…"}</Body>
-    {ready && <Action label="Choose explorer" onPress={() => router.replace("/explorers")} />}</Screen>;
+    {ready && <Action label="Return to HolaVerse" onPress={() => router.replace("/")} />}</Screen>;
   return <Screen>
     <PageHeading eyebrow="ADVENTURE TRAIL" title="One friend at a time." subtitle="Every little step leads to a new discovery." />
     <ActivityCard title="The friendship map" subtitle="Story discoveries with the market keeper" source={navigation.explore}
