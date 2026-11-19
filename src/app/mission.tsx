@@ -12,7 +12,7 @@ import {
   type Player,
 } from "../game/model";
 import { getMission } from "../game/content";
-import { companionIdentity, explorerArt, lessonArt, petIdentity, worldArt } from "../game/artwork";
+import { companionIdentity, explorerArt, lessonArt, petIdentity, storyIcons, worldArt } from "../game/artwork";
 import { characterVoice } from "../game/speech";
 import { chapterBeat, speciesFor, type StoryBeat } from "../game/story";
 import { Exercise } from "../components/Exercise";
@@ -45,7 +45,7 @@ export default function Mission() {
         <Body>This mission isn’t available yet.</Body>
         <Action
           label="Choose explorer"
-          icon="switch-account"
+          artwork={storyIcons.chooseExplorer}
           onPress={() => router.replace("/explorers")}
         />
       </Screen>
@@ -108,7 +108,7 @@ export default function Mission() {
           <Text style={layout.eyebrow}>{m.place.toUpperCase()}</Text>
           <Text accessibilityRole="header" style={layout.section}>{m.story}</Text>
           {companion}
-          <Action label="Begin adventure" icon="arrow-forward" onPress={() => setOpened(true)} />
+          <Action label="Begin adventure" artwork={storyIcons.continueStory} onPress={() => setOpened(true)} />
         </StoryPanel>
       </Screen>
     );

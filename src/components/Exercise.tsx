@@ -10,7 +10,7 @@ import {
   type Challenge,
 } from "../game/content";
 import { teachingNote } from "../game/teaching";
-import { lessonArt, optionArt } from "../game/artwork";
+import { lessonArt, optionArt, storyIcons } from "../game/artwork";
 import { exerciseBeat, lessonRate, type StoryBeat } from "../game/story";
 import { shuffle } from "../game/shuffle";
 import { Artwork } from "./Artwork";
@@ -244,7 +244,7 @@ export function Exercise({
 
       {!scene && correct && attempt > 0 && <Burst key={attempt} seed={attempt} />}
       {!!spelling && <Text style={styles.note}>Spanish spelling: {spelling}</Text>}
-      {hint && <View style={styles.hint}><MaterialIcons name="lightbulb-outline" size={18} color={colors.purpleDark} /><Text style={[styles.note, { flex: 1 }]}>{q.hint}</Text></View>}
+      {hint && <View style={styles.hint}><Artwork source={storyIcons.hintClue} size={24} /><Text style={[styles.note, { flex: 1 }]}>{q.hint}</Text></View>}
     </>
   );
   const status = phase === "try" && attempt > 0 && (
@@ -257,9 +257,9 @@ export function Exercise({
       {correct && !scene && status}
       <View style={styles.bar}>
         {phase === "learn" ? (
-          <View style={styles.grow}><Action label="Ready to try" icon="arrow-forward" onPress={() => { stop(); setPhase("try"); }} /></View>
+          <View style={styles.grow}><Action label="Ready to try" icon="arrow-forward" artwork={scene ? storyIcons.continueStory : undefined} onPress={() => { stop(); setPhase("try"); }} /></View>
         ) : correct ? (
-          <View style={styles.grow}><Action label={nextLabel} icon="arrow-forward" onPress={next} /></View>
+          <View style={styles.grow}><Action label={nextLabel} icon="arrow-forward" artwork={scene ? storyIcons.continueStory : undefined} onPress={next} /></View>
         ) : (
           <>
             <IconButton primary label={check.label} icon="check" disabled={check.disabled} onPress={() => submit(check.value)} />

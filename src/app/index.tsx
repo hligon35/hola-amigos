@@ -2,7 +2,7 @@ import { Text, View, useWindowDimensions } from "react-native";
 import { router } from "expo-router";
 import { Action, Body, Card, Screen } from "../components/ui";
 import { Artwork } from "../components/Artwork";
-import { artwork, navigation } from "../game/artwork";
+import { artwork, navigation, storyIcons } from "../game/artwork";
 import { colors, layout } from "../components/theme";
 
 export default function Intro() {
@@ -19,7 +19,7 @@ export default function Intro() {
       <Text accessibilityRole="header" style={[layout.heading, mobile ? { fontSize: 25, lineHeight: 30, textAlign: "center" } : { fontSize: 32, lineHeight: 38, textAlign: "center" }]}>Little words.{"\n"}Big adventures.</Text>
       <Text style={[layout.subtitle, { textAlign: "center", maxWidth: 380 }]}>Learn Spanish, rescue new friends and build a world of your own.</Text>
     </View>
-    <Action label="Choose your explorer" icon="arrow-forward" onPress={() => router.push("/explorers")} />
+    <Action label="Choose your explorer" artwork={storyIcons.chooseExplorer} onPress={() => router.push("/explorers")} />
     <Card color={colors.mint}>
       {[
         { source: navigation.explore, title: "Explore together", text: "Follow three worlds of Spanish adventures." },

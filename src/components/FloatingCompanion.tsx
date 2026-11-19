@@ -2,7 +2,7 @@ import { useState } from "react";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
-import { characterArt, companionIdentity } from "../game/artwork";
+import { characterArt, companionIdentity, storyIcons } from "../game/artwork";
 import { companions, type Player } from "../game/model";
 import { useGame } from "../game/store";
 import { Artwork } from "./Artwork";
@@ -34,7 +34,7 @@ export function FloatingCompanion({ player, inline = false }: { player: Player; 
       </View>) : <>
         <Character event={hint?.event ?? "welcome"} mission={hint?.mission} companion={player.companion} />
         {hint ? <>
-          <ButtonRow label={hint.used ? "Hint shown" : "Give me a hint"} icon="lightbulb-outline" disabled={hint.used || hint.disabled}
+          <ButtonRow label={hint.used ? "Hint shown" : "Give me a hint"} artwork={storyIcons.hintClue} disabled={hint.used || hint.disabled}
             description={hint.disabled ? "Clues are available while answering a question." : "A clue helps you learn; this answer will count as assisted."}
             onPress={() => hint.onHint()} />
           {hint.used && <Text accessibilityLiveRegion="polite" style={styles.hint}>{hint.text}</Text>}
