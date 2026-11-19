@@ -65,7 +65,7 @@ export function JourneyMap({ player, onOpen, initialMission }: {
           onPress={() => { setSelected(undefined); onOpen(mission.id); }} />
       </>}
     </Sheet>
-    <Sheet visible={goals} title="Your learning goals" onClose={() => setGoals(false)}><LearningProgress player={player} /></Sheet>
+    <Sheet visible={goals} title="Your learning goals" headingArt={navigation.explore} onClose={() => setGoals(false)}><LearningProgress player={player} /></Sheet>
     <Sheet visible={mapOpen} title="Your whole learning journey" onClose={() => setMapOpen(false)}>
       <Body>Twenty destinations to discover. Choose a chapter in Explore to continue your adventure.</Body>
       <Image source={artwork.journeyMap} resizeMode="contain" accessible accessibilityLabel="Ocean journey map connecting the twenty chapter islands"

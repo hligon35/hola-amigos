@@ -1,128 +1,111 @@
 import { useRef, useState } from "react";
-import { Platform } from "react-native";
+import { Platform, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import * as Updates from "expo-updates";
-import { Body, Card, Title } from "./ui";
-import { ButtonRow } from "./SettingsRow";
+import { navigation } from "../game/artwork";
 import { useGame } from "../game/store";
+import { Artwork } from "./Artwork";
+import { DisclosureRow } from "./SettingsRow";
+import { colors, layout } from "./theme";
+import { Action } from "./ui";
+
 export function UpdatePanel() {
-  if (Platform.OS === "web")
-    return (
-      <Card>
-        <Title>App updates</Title>
-        <Body>
-          This browser version updates when reopened after a web deployment.
-          Native OTA controls appear in an installed iOS build.
-        </Body>
-      </Card>
-    );
-  return <NativeUpdatePanel />;
+  if (Platform.OS !== "web") return <NativeUpdatePanel />;
+  return <View style={styles.card}>
+    <UpdateHeading status="This browser version updates when reopened after a web deployment." />
+  </View>;
 }
+
+function UpdateHeading({ status }: { status: string }) {
+  return <View style={layout.row}>
+    <Artwork source={navigation.settings} size={34} />
+    <View style={layout.grow}>
+      <Text accessibilityRole="header" style={layout.section}>App updates</Text>
+      <Text accessibilityLiveRegion="polite" style={layout.small}>{status}</Text>
+    </View>
+  </View>;
+}
+
 function NativeUpdatePanel() {
   const { flush, ready } = useGame();
   const updates = Updates.useUpdates();
+  const { width, fontScale } = useWindowDimensions();
   const [status, setStatus] = useState("");
-  const [confirm, setConfirm] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
+  const [deferred, setDeferred] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const lock = useRef(false);
   const enabled = !__DEV__ && Updates.isEnabled;
+  const pending = downloaded || updates.isUpdatePending;
+  const working = busy || updates.isChecking || updates.isDownloading;
   const check = async () => {
-    if (lock.current || !enabled) return;
+    if (lock.current || working || !enabled) return;
     lock.current = true;
     setBusy(true);
     setStatus("Checking for an update…");
     try {
       const result = await Updates.checkForUpdateAsync();
-      if (result.isAvailable) {
+      if (result.isAvailable || result.isRollBackToEmbedded) {
         setStatus("Downloading the update…");
-        await Updates.fetchUpdateAsync();
-        setStatus("Update downloaded. Restart when you are ready.");
-      } else setStatus("You are up to date.");
+        const fetched = await Updates.fetchUpdateAsync();
+        if (fetched.isNew || fetched.isRollBackToEmbedded) {
+          setDownloaded(true);
+          setDeferred(false);
+          setStatus("");
+        } else {
+          setStatus("No new update was downloaded.");
+        }
+      } else setStatus("You’re up to date.");
     } catch {
-      setStatus(
-        "Could not check right now. Your current app and saved progress are still available. Try again with a connection.",
-      );
+      setStatus("Could not check for an update. Try again with a connection.");
     } finally {
       lock.current = false;
       setBusy(false);
     }
   };
   const restart = async () => {
-    if (lock.current || !ready) return;
+    if (lock.current || working || !enabled || !pending || !ready) return;
     lock.current = true;
     setBusy(true);
+    setStatus("Saving your progress…");
     try {
       await flush();
       await Updates.reloadAsync();
     } catch {
-      setStatus(
-        "The app could not save or restart. Keep this session open and try again.",
-      );
+      setStatus("The app could not save or restart. Keep this session open and try again.");
+    } finally {
       setBusy(false);
       lock.current = false;
-      setConfirm(false);
     }
   };
-  return (
-    <Card color="#eee7fa">
-      <Title>App updates</Title>
-      <Body>
-        Channel: {Updates.channel ?? "development"} · Runtime:{" "}
-        {Updates.runtimeVersion ?? "not configured"}
-      </Body>
-      {enabled ? (
-        <>
-          <Body>
-            Updates download without interrupting play. Apply one here when you
-            are ready to restart.
-          </Body>
-          <ButtonRow
-            label={
-              busy || updates.isChecking || updates.isDownloading
-                ? "Working…"
-                : "Check for an update"
-            }
-            disabled={busy || updates.isChecking || updates.isDownloading}
-            onPress={() => {
-              void check();
-            }}
-          />
-          {updates.isUpdatePending && !confirm && (
-            <ButtonRow
-              label="Update ready · restart options"
-              onPress={() => setConfirm(true)}
-            />
-          )}
-          {confirm && (
-            <>
-              <Body>Save current progress and restart the app now?</Body>
-              <ButtonRow
-                label="Save & restart now"
+  const message = status || (pending
+    ? deferred ? "Update downloaded. Apply it when you’re ready." : "Update downloaded"
+    : enabled ? "Check for an update when you’re ready."
+    : __DEV__ ? "Use the Expo launcher to preview updates in a development build."
+      : "Over-the-air updates are unavailable in this build.");
 
-                icon="save"
-                disabled={busy || !ready}
-                onPress={() => {
-                  void restart();
-                }}
-              />
-              <ButtonRow
-                label="Later"
-
-                icon="close"
-                disabled={busy}
-                onPress={() => setConfirm(false)}
-              />
-            </>
-          )}
-        </>
-      ) : (
-        <Body>
-          {__DEV__
-            ? "This is a development session. OTA installation is available in the standalone internal build; development builds can use the Expo launcher."
-            : "OTA is not active in this binary. Link the Expo project, configure updates, and install a new build."}
-        </Body>
-      )}
-      {!!status && <Body>{status}</Body>}
-    </Card>
-  );
+  return <View style={styles.card}>
+    <UpdateHeading status={message} />
+    {enabled && (pending ? deferred ? (
+      <Action label="Review downloaded update" secondary disabled={working} onPress={() => { setDeferred(false); setStatus(""); }} />
+    ) : <>
+      <Text style={layout.small}>Save your progress and restart to apply the update.</Text>
+      <View style={width < 350 || fontScale > 1.3 ? styles.stackedActions : styles.actions}>
+        <Action label="Save & restart" disabled={working || !ready} onPress={() => { void restart(); }} />
+        <Action label="Later" secondary disabled={working} onPress={() => { setDeferred(true); setStatus(""); }} />
+      </View>
+    </> : <Action label={working ? "Working…" : "Check for an update"} disabled={working} onPress={() => { void check(); }} />)}
+    <DisclosureRow label="Build details" expanded={detailsOpen} onPress={() => setDetailsOpen(!detailsOpen)} />
+    {detailsOpen && <View style={styles.details}>
+      <Text style={layout.small}>Channel: {Updates.channel ?? "development"}</Text>
+      <Text style={layout.small}>Runtime: {Updates.runtimeVersion ?? "not configured"}</Text>
+    </View>}
+  </View>;
 }
 
+const styles = StyleSheet.create({
+  card: { gap: 7, padding: 12, borderRadius: 17, borderWidth: 1, borderColor: "#e2d8ed", backgroundColor: colors.lavender },
+  actions: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  stackedActions: { gap: 6 },
+  details: { gap: 3, paddingHorizontal: 10 },
+});

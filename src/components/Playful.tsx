@@ -165,11 +165,13 @@ export function Progress({
   total,
   label,
   color = "#7353c1",
+  compact = false,
 }: {
   value: number;
   total: number;
   label: string;
   color?: string;
+  compact?: boolean;
 }) {
   const { reduced } = useFeedback();
   const fraction = Math.min(1, Math.max(0, value / Math.max(1, total)));
@@ -185,7 +187,7 @@ export function Progress({
   }, [v, fraction, reduced]);
   return (
     <View
-      style={{ gap: 8 }}
+      style={{ gap: compact ? 4 : 8 }}
       accessibilityRole="progressbar"
       accessibilityLabel={label}
       accessibilityValue={{
@@ -195,13 +197,14 @@ export function Progress({
         text: `${value} of ${total}`,
       }}
     >
-      <Text style={p.small}>
-        {label} · {value}/{total}
-      </Text>
-      <View style={p.track}>
+      {compact ? <View style={p.progressHeading}>
+        <Text style={[p.small, p.progressLabel]}>{label}</Text>
+        <Text style={p.small}>{value} / {total}</Text>
+      </View> : <Text style={p.small}>{label} · {value}/{total}</Text>}
+      <View style={[p.track, compact && p.compactTrack]}>
         <Animated.View
           style={{
-            height: 12,
+            height: compact ? 7 : 12,
             borderRadius: 10,
             backgroundColor: color,
             width: v.interpolate({
@@ -425,6 +428,9 @@ const p = StyleSheet.create({
   shellCountOverlay: { alignItems: "center", justifyContent: "center" },
   shellCount: { color: "#35122b", fontWeight: "900", textAlign: "center" },
   small: { fontSize: 15, fontWeight: "700", color: "#4a426a" },
+  progressHeading: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 8 },
+  progressLabel: { flexShrink: 1 },
+  compactTrack: { height: 7 },
   track: {
     height: 12,
     borderRadius: 10,

@@ -83,7 +83,7 @@ export default function Journey() {
         <Pressable accessibilityRole="button" style={styles.detailLink} onPress={() => setPanel("badges")}><Text style={styles.companionText}>Your badges · {badges(p).length}</Text></Pressable>
         <Pressable accessibilityRole="button" style={styles.detailLink} onPress={() => setPanel("progress")}><Text style={styles.companionText}>Learning progress →</Text></Pressable>
       </View>
-      <Sheet visible={panel !== null} title={panel === "badges" ? "Your little discoveries" : "Your learning voyage"} onClose={() => setPanel(null)}>
+      <Sheet visible={panel !== null} title={panel === "badges" ? "Your little discoveries" : "Your learning voyage"} headingArt={panel === "progress" ? navigation.explore : undefined} onClose={() => setPanel(null)}>
         {panel === "badges" && <>
           {!earnedBadges.length && <Body>Your first badge is waiting at the dock.</Body>}
           {Object.keys(badgeArtwork).map((badge) => {

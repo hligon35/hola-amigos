@@ -59,7 +59,7 @@ export default function Family() {
         onPress={() => router.push({ pathname: "/settings", params: id || activeId ? { id: id ?? activeId } : {} })} />
       <Text style={[layout.small, { textAlign: "center" }]}>A shared family view, without a parent PIN. Each explorer grows at their own pace.</Text>
     </>}
-    <Sheet visible={panel !== null} title={panel?.type === "quests" ? "Team discoveries" : `${explorer?.name ?? "Explorer"}’s learning`} onClose={() => setPanel(null)}>
+    <Sheet visible={panel !== null} title={panel?.type === "quests" ? "Team discoveries" : `${explorer?.name ?? "Explorer"}’s learning`} headingArt={panel?.type === "quests" ? activityIcons.teamDiscoveries : undefined} onClose={() => setPanel(null)}>
       {panel?.type === "quests" && <FamilyQuests />}
       {explorer && <>
         <Body>{explorer.pets.length} rescues · {explorer.coins} shells · {dueQuestions(explorer).length} reviews ready</Body>

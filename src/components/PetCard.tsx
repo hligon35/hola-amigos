@@ -124,8 +124,8 @@ export function PetCard({
         )}
         <ActivityCard title="Learn together" subtitle="Spanish commands & your friendship bond" source={activityIcons.learnTogether} onPress={() => setPanel("training")} />
         <ActivityCard title="Name & wardrobe" subtitle={`${getMission(pet.mission)?.pet} · ${pet.bed}`} source={activityIcons.nameWardrobe} onPress={() => setPanel("wardrobe")} />
-        <Sheet visible={panel === "training"} title={`Learn with ${pet.name}`} onClose={() => setPanel(null)}>
-          {panel === "training" && <PetTraining player={p} mission={pet.mission} change={change} />}
+        <Sheet visible={panel === "training"} title={`Learn with ${pet.name}`} headingArt={activityIcons.learnTogether} onClose={() => setPanel(null)}>
+          {panel === "training" && <PetTraining player={p} mission={pet.mission} name={pet.name} change={change} />}
         </Sheet>
         <Sheet visible={panel === "wardrobe"} title={`${pet.name}’s cozy corner`} onClose={() => setPanel(null)}>
           <View style={{ flexDirection: "row", justifyContent: "center", gap: 16 }}>

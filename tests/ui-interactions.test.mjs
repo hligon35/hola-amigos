@@ -14,6 +14,8 @@ let params = {};
 let route = "/characters";
 let latest;
 let reducedMotion = true;
+let platform = "web";
+const updateServices = { __esModule: true };
 const navigation = [];
 const animation = () => ({ start() {}, stop() {} });
 class Value {
@@ -38,7 +40,7 @@ Module._load = function(request, parent, isMain) {
   if (request === "react-native") return {
     View: "View", Text: "Text", Pressable: "Pressable", Image: "Image", TextInput: "TextInput", Switch: "Switch", ScrollView,
     KeyboardAvoidingView: "KeyboardAvoidingView", Modal: ({ visible, children }) => visible ? children : null,
-    Platform: { OS: "web" }, Keyboard: { addListener: () => ({ remove() {} }) }, AppState: { addEventListener: () => ({ remove() {} }) },
+    Platform: { get OS() { return platform; } }, Keyboard: { addListener: () => ({ remove() {} }) }, AppState: { addEventListener: () => ({ remove() {} }) },
     StyleSheet: { create: (v) => v, absoluteFill: {} },
     Animated: { Value, View: "AnimatedView", Text: "AnimatedText", timing: animation, spring: animation, loop: animation, sequence: animation },
     Easing: { out: () => {}, quad: () => {} },
@@ -73,7 +75,7 @@ Module._load = function(request, parent, isMain) {
     useAudioPlayer: () => React.useState(() => (clipPlayer = { sources: [], plays: 0, replace(source) { this.sources.push(source); }, play() { this.plays++; }, pause() {} }))[0],
   };
   if (request === "expo-file-system") return { File: class { exists = false; delete() {} } };
-  if (request === "expo-updates") return {};
+  if (request === "expo-updates") return updateServices;
   return originalLoad.call(this, request, parent, isMain);
 };
 const { createPlayer, emptySave, emptyRun, emptyProgress, dayKey, help, skillKey } = require("../src/game/model.ts");
@@ -84,13 +86,13 @@ const { Screen } = require("../src/components/ui.tsx");
 const { Exercise } = require("../src/components/Exercise.tsx");
 const Characters = require("../src/app/characters.tsx").default;
 const Settings = require("../src/app/settings.tsx").default;
-function Harness({ seed, children }) {
+function Harness({ seed, children, flush }) {
   const [save, update] = React.useState(seed);
   React.useEffect(() => { latest = save; }, [save]);
-  return React.createElement(Store.Provider, { value: { save, update, ready: true, error: "", retry() {}, player: (id) => save.players.find((p) => p.id === id) } },
+  return React.createElement(Store.Provider, { value: { save, update, flush, ready: true, error: "", retry() {}, player: (id) => save.players.find((p) => p.id === id) } },
     React.createElement(ExplorerProvider, null, React.createElement(CompanionProvider, null, children)));
 }
-const tree = (seed, child) => React.createElement(Harness, { seed }, child);
+const tree = (seed, child, flush) => React.createElement(Harness, { seed, flush }, child);
 const press = (renderer, label) => renderer.root.findAllByType("Pressable").find((n) => n.props.accessibilityLabel === label);
 const text = (renderer) => renderer.root.findAllByType("Text").flatMap((n) => n.children.filter((x) => typeof x === "string")).join(" ");
 const flush = () => new Promise((resolve) => setTimeout(resolve, 5));
@@ -184,9 +186,118 @@ test("floating companion exposes the current clue only after a tap and records h
 
 const Journey = require("../src/app/journey.tsx").default;
 const Mission = require("../src/app/mission.tsx").default;
+const Sanctuary = require("../src/app/sanctuary.tsx").default;
+const Family = require("../src/app/family.tsx").default;
 const { JourneyMap } = require("../src/components/JourneyMap.tsx");
 const artFiles = (renderer) => renderer.root.findAllByType("Image").map((node) => node.props.source?.uri?.split(/[\\/]/).at(-1)).filter(Boolean);
 const action = (renderer, label) => renderer.root.findAllByType("Pressable").find((node) => node.findAllByType("Text").some((t) => t.children.filter((child) => typeof child === "string" || typeof child === "number").join("") === label));
+
+test("pet training separates teaching, hints, recall and the saved reaction", async () => {
+  params = { id: "a" }; route = "/sanctuary"; speechPlayers.length = 0;
+  const seed = emptySave();
+  seed.players = [createPlayer("Aubrey", "a")];
+  seed.players[0].pets = [{ mission: "dock", name: "Puppy", bed: "Cozy bed", outfit: "" }];
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(Sanctuary))); });
+  await act(async () => action(renderer, "Learn together").props.onPress());
+  assert.match(text(renderer), /Ven aquí/);
+  assert.equal(renderer.root.findAllByType("TextInput").length, 0);
+  await act(async () => action(renderer, "Ready to try").props.onPress());
+  assert.match(text(renderer), /Ask\s+Puppy\s+to\s+come here/);
+  assert.doesNotMatch(text(renderer), /Ven aquí/);
+  await act(async () => press(renderer, "Hear a hint").props.onPress());
+  assert.match(speechPlayers.at(-1).source.uri, /pet-training[\\/]come\.mp3$/);
+  assert.doesNotMatch(text(renderer), /Ven aquí/);
+  await act(async () => press(renderer, "Show me").props.onPress());
+  assert.match(text(renderer), /Ven aquí/);
+  assert.equal(renderer.root.findAllByType("TextInput").length, 0);
+  await act(async () => action(renderer, "Try again").props.onPress());
+  assert.doesNotMatch(text(renderer), /Ven aquí/);
+  const answer = () => renderer.root.findByType("TextInput");
+  await act(async () => answer().props.onChangeText("hola"));
+  await act(async () => action(renderer, "Give command").props.onPress());
+  assert.match(text(renderer), /Try again/);
+  assert.equal(latest.players[0].training?.dock, undefined);
+  await act(async () => answer().props.onChangeText("ven aqui"));
+  await act(async () => answer().props.onSubmitEditing());
+  assert.match(text(renderer), /finds a trail marker/);
+  assert.ok(artFiles(renderer).includes("pet-dock-celebrate.png"));
+  assert.deepEqual(latest.players[0].training.dock, ["come"]);
+  assert.equal(latest.players[0].coins, 0);
+  await act(async () => action(renderer, "Practice again").props.onPress());
+  await act(async () => answer().props.onChangeText("Ven aquí"));
+  await act(async () => action(renderer, "Give command").props.onPress());
+  assert.deepEqual(latest.players[0].training.dock, ["come"], "Repeating the same command does not add bond credit");
+  await act(async () => press(renderer, "Rest").props.onPress());
+  assert.match(text(renderer), /Descansa/);
+  await act(async () => press(renderer, "Close panel").props.onPress());
+  await act(async () => renderer.unmount());
+});
+
+test("compact learning and team panels keep details and eligible rewards available", async () => {
+  params = { id: "a" }; route = "/journey";
+  const seed = emptySave();
+  seed.players = [createPlayer("Aubrey", "a"), createPlayer("Roldy", "b")];
+  seed.players.forEach((player) => { player.runs.dock = { ...emptyRun(), completed: true }; });
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(Journey))); });
+  await act(async () => action(renderer, "Learning progress →").props.onPress());
+  assert.match(text(renderer), /Chapters complete/);
+  assert.doesNotMatch(text(renderer), /Still needed:/);
+  await act(async () => press(renderer, "Difficulty details").props.onPress());
+  assert.match(text(renderer), /Still needed:/);
+  await act(async () => press(renderer, "Skill mastery").props.onPress());
+  assert.match(text(renderer), /Cove Explorer\s+skill groups/);
+  await act(async () => renderer.unmount());
+
+  route = "/family";
+  await act(async () => { renderer = create(tree(seed, React.createElement(Family))); });
+  await act(async () => action(renderer, "Team discoveries").props.onPress());
+  assert.doesNotMatch(text(renderer), /recover a story map page/);
+  await act(async () => press(renderer, "Cove Explorer, 0 / 2 explorers ready").props.onPress());
+  assert.match(text(renderer), /recover a story map page/);
+  assert.equal(action(renderer, "Collect discovery reward"), undefined);
+  await act(async () => action(renderer, "Collect team reward").props.onPress());
+  assert.deepEqual(latest.players.map((player) => player.coins), [20, 20]);
+  assert.match(text(renderer), /Team reward collected/);
+  await act(async () => renderer.unmount());
+});
+
+test("compact native updates allow deferring and save before restarting", async () => {
+  params = { id: "a" }; route = "/settings";
+  const calls = [];
+  const seed = emptySave();
+  seed.players = [createPlayer("Aubrey", "a")];
+  const previousDev = globalThis.__DEV__;
+  let renderer;
+  try {
+    platform = "ios";
+    globalThis.__DEV__ = false;
+    Object.assign(updateServices, {
+      isEnabled: true, channel: "standalone", runtimeVersion: "test-runtime",
+      useUpdates: () => ({ isUpdatePending: false, isChecking: false, isDownloading: false }),
+      checkForUpdateAsync: async () => { calls.push("check"); return { isAvailable: true }; },
+      fetchUpdateAsync: async () => { calls.push("fetch"); return { isNew: true }; },
+      reloadAsync: async () => { calls.push("reload"); },
+    });
+    const saveProgress = async () => { calls.push("save"); };
+    await act(async () => { renderer = create(tree(seed, React.createElement(Settings), saveProgress)); });
+    assert.doesNotMatch(text(renderer), /test-runtime/);
+    await act(async () => press(renderer, "Build details").props.onPress());
+    assert.match(text(renderer), /test-runtime/);
+    await act(async () => { action(renderer, "Check for an update").props.onPress(); await flush(); });
+    assert.deepEqual(calls, ["check", "fetch"]);
+    await act(async () => action(renderer, "Later").props.onPress());
+    assert.equal(action(renderer, "Save & restart"), undefined);
+    await act(async () => action(renderer, "Review downloaded update").props.onPress());
+    await act(async () => { action(renderer, "Save & restart").props.onPress(); await flush(); });
+    assert.deepEqual(calls, ["check", "fetch", "save", "reload"]);
+  } finally {
+    if (renderer) await act(async () => renderer.unmount());
+    platform = "web";
+    globalThis.__DEV__ = previousDev;
+  }
+});
 
 test("home shows chapter art, derives locked badges from masters and opens a claimed daily chest", async () => {
   params = { id: "a" }; route = "/journey";

@@ -30,7 +30,7 @@ export default function Settings() {
           ["haptics", "Gentle haptics", "Small vibrations on supported devices."],
           ["audio", "Spoken audio", "Hear Spanish words and character voices."],
           ["reducedMotion", "Reduce motion", "Keep animations still and transitions simple."],
-        ] as const).map(([key, label, description]) => <ToggleRow key={key} label={label} description={description}
+        ] as const).map(([key, label, description]) => <ToggleRow key={key} label={label} description={description} compact
           value={save.settings[key]} onValueChange={(value) => update((v) => ({ ...v, settings: { ...v.settings, [key]: value } }))} />)}
         <SettingRow label="Daily practice" description="Different challenges per day">
           <View style={{ flexDirection: "row", gap: 3 }}>
