@@ -9,13 +9,15 @@ import { ButtonRow } from "./SettingsRow";
 import { useFeedback } from "./FeedbackProvider";
 import { useGameSpeech } from "./useGameSpeech";
 import { useKeyboardVisible } from "./useKeyboardVisible";
-import { characterArt, glyphArt, ui, worldArt } from "../game/artwork";
+import { characterArt, glyphArt, storyIcons, ui, worldArt } from "../game/artwork";
 import type { StoryBeat } from "../game/story";
 import { useGame } from "../game/store";
 import { colors } from "./theme";
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-type Control = { label: string; icon: keyof typeof MaterialIcons.glyphMap; onPress: () => void; disabled?: boolean; muted?: boolean };
+type Control = { label: string; onPress: () => void; disabled?: boolean; muted?: boolean } & (
+  { icon: keyof typeof MaterialIcons.glyphMap; source?: never } | { source: ImageSourcePropType; icon?: never }
+);
 
 /**
  * The cinematic half of a chapter: the chapter background, characters, the current speech bubble
@@ -151,7 +153,7 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
       </Animated.View>
 
       <View style={styles.topBar}>
-        <SceneControl label="Pause adventure" icon="menu" onPress={() => { stop(); setPaused(true); }} />
+        <SceneControl label="Pause adventure" source={storyIcons.pauseAdventure} onPress={() => { stop(); setPaused(true); }} />
         <View style={styles.titlePill}>
           <Text numberOfLines={1} style={styles.title}>{title}</Text>
           <View accessible accessibilityRole="progressbar" accessibilityLabel="Rescue progress"
@@ -160,7 +162,7 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
           </View>
         </View>
         <View style={styles.controls}>
-          <SceneControl label="Replay dialogue" icon="replay" onPress={say} disabled={!audio || !beat.speech} />
+          <SceneControl label="Replay dialogue" source={storyIcons.storyReplay} onPress={say} disabled={!audio || !beat.speech} />
           <SceneControl label={audio ? "Turn spoken audio off" : "Turn spoken audio on"} icon="volume-up" muted={!audio}
             onPress={() => update((v) => ({ ...v, settings: { ...v.settings, audio: !v.settings.audio } }))} />
         </View>
@@ -176,12 +178,15 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
   );
 }
 
-function SceneControl({ label, icon, onPress, disabled = false, muted = false }: Control) {
-  const art = glyphArt(icon);
+// Bespoke story illustrations sit on the white control; sheet stickers carry their own outline.
+function SceneControl({ label, icon, source, onPress, disabled = false, muted = false }: Control) {
+  const sticker = source === undefined ? glyphArt(icon) : undefined;
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }}
     disabled={disabled} onPress={onPress}
-    style={({ pressed }) => [styles.control, !!art && styles.sticker, disabled && { opacity: 0.45 }, pressed && { transform: [{ scale: 0.94 }] }]}>
-    {art ? <View style={muted && styles.muted}><Artwork source={art} size={44} /></View> : <MaterialIcons name={icon} size={24} color={colors.purpleDark} />}
+    style={({ pressed }) => [styles.control, !!sticker && styles.sticker, disabled && { opacity: 0.45 }, pressed && { transform: [{ scale: 0.94 }] }]}>
+    {source !== undefined ? <Artwork source={source} size={32} />
+      : sticker ? <View style={muted && styles.muted}><Artwork source={sticker} size={44} /></View>
+      : <MaterialIcons name={icon} size={24} color={colors.purpleDark} />}
     {muted && <View style={styles.mutedBadge}><Artwork source={ui.cancel} size={20} /></View>}
   </Pressable>;
 }

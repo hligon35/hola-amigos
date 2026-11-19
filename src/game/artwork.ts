@@ -105,6 +105,26 @@ export function companionIdentity(name = "Coral axolotl"): string {
   return name.trim().split(/\s+/)[0].toLowerCase();
 }
 
+export const activityIcons = {
+  learnTogether: require("../../assets/runtime/activity-icons/icon-learn-together.png") as ImageSourcePropType,
+  nameWardrobe: require("../../assets/runtime/activity-icons/icon-name-wardrobe.png") as ImageSourcePropType,
+  wordMatch: require("../../assets/runtime/activity-icons/icon-word-match.png") as ImageSourcePropType,
+  listenDiscover: require("../../assets/runtime/activity-icons/icon-listen-discover.png") as ImageSourcePropType,
+  speakingStudio: require("../../assets/runtime/activity-icons/icon-speaking-studio.png") as ImageSourcePropType,
+  cozyHome: require("../../assets/runtime/activity-icons/icon-cozy-home.png") as ImageSourcePropType,
+  shopDecorate: require("../../assets/runtime/activity-icons/icon-shop-decorate.png") as ImageSourcePropType,
+  teamDiscoveries: require("../../assets/runtime/activity-icons/icon-team-discoveries.png") as ImageSourcePropType,
+};
+
+export const storyIcons = {
+  storyReplay: require("../../assets/runtime/activity-icons/icon-story-replay.png") as ImageSourcePropType,
+  hintClue: require("../../assets/runtime/activity-icons/icon-hint-clue.png") as ImageSourcePropType,
+  pauseAdventure: require("../../assets/runtime/activity-icons/icon-pause-adventure.png") as ImageSourcePropType,
+  continueStory: require("../../assets/runtime/activity-icons/icon-continue-story.png") as ImageSourcePropType,
+  chooseExplorer: require("../../assets/runtime/activity-icons/icon-choose-explorer.png") as ImageSourcePropType,
+  companionFriendship: require("../../assets/runtime/activity-icons/icon-companion-friendship.png") as ImageSourcePropType,
+};
+
 export const navigation: Record<string, ImageSourcePropType> = {
   "auto-stories": require("../../assets/runtime/Navigation/navigation-adventure.png"),
   "explore": require("../../assets/runtime/Navigation/navigation-adventure.png"),

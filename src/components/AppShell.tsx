@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-na
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useGame } from "../game/store";
 import { activeTab, parentRoute, tabs } from "../game/navigation";
-import { characterArt, companionIdentity, explorerArt, navigation } from "../game/artwork";
+import { characterArt, companionIdentity, explorerArt, navigation, storyIcons } from "../game/artwork";
 import { useExplorerId } from "./ExplorerProvider";
 import { Artwork } from "./Artwork";
 import { Sheet } from "./Sheet";
@@ -42,7 +42,7 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
     <Pressable accessibilityRole="button" accessibilityLabel={p ? `Switch explorer, currently ${p.name}` : "Choose explorer"}
       onPress={() => setProfiles(true)} style={styles.profile}>
       {p && <Artwork source={explorerArt(p.name, p.avatar) ?? characterArt(companionIdentity(p.companion), "happy")!} size={28} />}
-      {!p && <Glyph name="person-outline" size={24} color={colors.purpleDark} />}
+      {!p && <Artwork source={storyIcons.chooseExplorer} size={28} />}
       {!mobile && <Text numberOfLines={1} style={styles.profileName}>{p?.name ?? "Explorers"}</Text>}
     </Pressable>
   );
@@ -115,7 +115,7 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
         ))}
         {p && <ButtonRow label="Change my character" icon="face" onPress={() => { setProfiles(false); router.push({ pathname: "/characters", params: { id: p.id } }); }} />}
         <Pressable accessibilityRole="button" onPress={() => { setProfiles(false); router.push("/explorers"); }} style={styles.back}>
-          <Glyph name="person-add" size={20} color={colors.purpleDark} /><Text style={styles.backText}>Add or choose an explorer</Text>
+          <Artwork source={storyIcons.chooseExplorer} size={28} /><Text style={styles.backText}>Add or choose an explorer</Text>
         </Pressable>
       </Sheet>
     </SafeAreaView>

@@ -1,6 +1,9 @@
 import { normalize } from "../game/content";
 import { useState } from "react";
-import { TextInput } from "react-native";
+import { TextInput, View } from "react-native";
+import { Artwork } from "./Artwork";
+import { layout } from "./theme";
+import { storyIcons } from "../game/artwork";
 import { Action, Body, Card, Title, s } from "./ui";
 import { bond, commands, trainPet } from "../game/adventure";
 import type { Player } from "../game/model";
@@ -24,10 +27,15 @@ export function PetTraining({
   return (
     <Card>
       <Title>Learn together</Title>
-      <Body>
-        Bond: {bond(player, mission).label} · {bond(player, mission).points}/4
-        discoveries. There is no penalty for time away.
-      </Body>
+      <View style={layout.row}>
+        <Artwork source={storyIcons.companionFriendship} size={40} />
+        <View style={layout.grow}>
+          <Body>
+            Bond: {bond(player, mission).label} · {bond(player, mission).points}/4
+            discoveries. There is no penalty for time away.
+          </Body>
+        </View>
+      </View>
       {commands.map((c) => (
         <Action
           key={c.id}
