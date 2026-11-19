@@ -1,6 +1,6 @@
 # HolaVerse — complete artwork brief
 
-This is the production artwork checklist for the current 20-chapter app. All 255 static export entries are delivered. assets/Artwork/catalog.json maps the current files and checksums; the CSV uses those same paths. See artwork-production/COMPLETION.md for scope and validation. Character, world, navigation, sanctuary and reward artwork is connected; newly delivered lesson and equipment assets are ready for their screen integration.
+This is the production artwork checklist for the current 20-chapter app. All 255 static export entries are delivered. assets/Artwork/catalog.json maps the current files and checksums; the CSV uses those same paths. See artwork-production/COMPLETION.md for scope and validation. All artwork groups are connected in the app: characters, worlds, navigation, sanctuary scenery and equipment, lesson objects, activity spots, rewards and brand.
 
 The manifest contains **255 export deliverables**. Export variants and platform derivatives are not all separate original drawings. Reuse character rigs, scene layers, crops, and palettes.
 

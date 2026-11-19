@@ -1,0 +1,11 @@
+{
+  "imported": 399,
+  "expectedCharacterAndConversation": 204,
+  "missingCharacterAndConversation": [],
+  "skipped": [],
+  "curriculumCount": 189,
+  "notes": [
+    "All recordings remain on your local machine until you commit and push them.",
+    "This does not certify voice quality, audio/text alignment, or complete curriculum coverage."
+  ]
+}

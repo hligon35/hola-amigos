@@ -92,6 +92,12 @@ test("character selection creates and edits a named explorer without erasing pro
   });
   assert.equal(latest.players[0].avatar, "lakelynn");
   assert.equal(latest.players[0].name, "Roldy");
+  await act(async () => press(renderer, "Moon axolotl companion").props.onPress());
+  await act(async () => {
+    const start = renderer.root.findAllByType("Pressable").find((n) => n.findAllByType("Text").some((t) => t.children.includes("Start exploring")));
+    assert.ok(start, "companion selection follows the explorer step"); start.props.onPress();
+  });
+  assert.equal(latest.players[0].companion, "Moon axolotl");
   assert.equal(navigation.at(-1).pathname, "/journey");
   const saved = latest;
   await act(async () => renderer.unmount());

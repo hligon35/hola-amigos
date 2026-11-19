@@ -55,12 +55,13 @@ test("runtime art stays within display budgets and preserves portrait and landsc
     bytes += data.length;
     const image = await sharp(data).metadata();
     const edge = file.includes("/worlds/") ? (file.endsWith("journey-map.png") ? 1536 : file.endsWith("-background.png") ? 768 : file.endsWith("-island.png") ? 256 : 480)
-      : file.includes("/brand/") ? 576 : file.includes("/Scenery/") ? 960 : file.includes("Illustrations/") ? 576
+      : file.includes("/brand/") ? 576 : file.endsWith("empty-pet.png") ? 384 : file.includes("/Scenery/") ? 960 : file.includes("Illustrations/") ? 576
       : file.includes("sanctuary-pet-house") ? 450 : file.includes("/Navigation/") ? 144
-      : file.includes("Badges and Rewards") ? 192 : file.includes("/Players/") ? 288 : 432;
+      : file.includes("Badges and Rewards") ? 192 : file.includes("/vocabulary/") ? 288 : file.includes("/activities/") ? 320
+      : file.includes("/equipment/") ? 384 : file.includes("/Players/") ? 288 : 432;
     assert.ok(image.width <= edge && image.height <= edge, file);
     assert.ok(file.includes("/runtime/"), "Screens bundle derivatives, never source masters");
-    if (file.includes("/Scenery/")) assert.ok(Math.abs(image.width / image.height - 4 / 3) < 0.01, file);
+    if (file.includes("/Scenery/") && !file.endsWith("empty-pet.png")) assert.ok(Math.abs(image.width / image.height - 4 / 3) < 0.01, file);
     if (file.includes("full-body")) assert.ok(image.height > image.width, file);
   }
   assert.ok(bytes < 24_000_000, `Runtime artwork budget: ${bytes} bytes`);

@@ -27,34 +27,53 @@ export function AppShell({ children }: { children: ReactNode }) {
   const current = activeTab(path);
   const parent = parentRoute(path);
   const focusedLesson = path === "/mission";
+  // Phones get a centered title with family settings on the left; tablet and desktop keep the original header.
+  const mobile = width < 768;
   const showNav = !!p && !["/", "/explorers", "/characters"].includes(path) && !keyboard;
   useEffect(() => {
     const show = Keyboard.addListener("keyboardDidShow", () => setKeyboard(true));
     const hide = Keyboard.addListener("keyboardDidHide", () => setKeyboard(false));
     return () => { show.remove(); hide.remove(); };
   }, []);
+  const familyButton = (
+    <Pressable accessibilityRole="button" accessibilityLabel="Family settings" style={styles.iconButton}
+      onPress={() => router.push({ pathname: "/settings", params: id ? { id } : {} })}>
+      <Artwork source={navigation.settings} size={34} />
+    </Pressable>
+  );
+  const explorerButton = !!save.players.length && (
+    <Pressable accessibilityRole="button" accessibilityLabel={p ? `Switch explorer, currently ${p.name}` : "Choose explorer"}
+      onPress={() => setProfiles(true)} style={styles.profile}>
+      {p && <Artwork source={explorerArt(p.name, p.avatar) ?? characterArt(companionIdentity(p.companion), "happy")!} size={28} />}
+      {!p && <MaterialIcons name="person-outline" size={24} color={colors.purpleDark} />}
+      {!mobile && <Text numberOfLines={1} style={styles.profileName}>{p?.name ?? "Explorers"}</Text>}
+    </Pressable>
+  );
   return (
     <SafeAreaView edges={showNav ? ["top", "left", "right"] : ["top", "bottom", "left", "right"]} style={styles.shell}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel="HolaVerse home" style={[layout.row, { minHeight: 44 }]}
-          onPress={() => router.replace(p ? { pathname: "/journey", params: { id: p.id } } : "/")}>
-          <Artwork source={logo} size={31} />
-          <Text style={styles.brand}>HolaVerse</Text>
-        </Pressable>
-        <View style={[layout.row, { gap: 5 }]}>
-          {!!save.players.length && (
-            <Pressable accessibilityRole="button" accessibilityLabel={p ? `Switch explorer, currently ${p.name}` : "Choose explorer"}
-              onPress={() => setProfiles(true)} style={styles.profile}>
-              {p && <Artwork source={explorerArt(p.name, p.avatar) ?? characterArt(companionIdentity(p.companion), "happy")!} size={28} />}
-              {!p && <MaterialIcons name="person-outline" size={24} color={colors.purpleDark} />}
-              {width >= 380 && <Text numberOfLines={1} style={styles.profileName}>{p?.name ?? "Explorers"}</Text>}
+        {mobile ? (
+          <>
+            <View style={styles.headerSide}>{familyButton}</View>
+            <Pressable accessibilityRole="button" accessibilityLabel="HolaVerse home" style={styles.brandCenter}
+              onPress={() => router.replace(p ? { pathname: "/journey", params: { id: p.id } } : "/")}>
+              <Text style={styles.brand}>HolaVerse</Text>
             </Pressable>
-          )}
-          <Pressable accessibilityRole="button" accessibilityLabel="Family settings" style={styles.iconButton}
-            onPress={() => router.push({ pathname: "/settings", params: id ? { id } : {} })}>
-            <Artwork source={navigation.settings} size={34} />
-          </Pressable>
-        </View>
+            <View style={[styles.headerSide, { alignItems: "flex-end" }]}>{explorerButton}</View>
+          </>
+        ) : (
+          <>
+            <Pressable accessibilityRole="button" accessibilityLabel="HolaVerse home" style={[layout.row, { minHeight: 44 }]}
+              onPress={() => router.replace(p ? { pathname: "/journey", params: { id: p.id } } : "/")}>
+              <Artwork source={logo} size={31} />
+              <Text style={styles.brand}>HolaVerse</Text>
+            </Pressable>
+            <View style={[layout.row, { gap: 5 }]}>
+              {explorerButton}
+              {familyButton}
+            </View>
+          </>
+        )}
       </View>
       {parent && (
         <View style={styles.backRow}>
@@ -108,6 +127,8 @@ const styles = StyleSheet.create({
   shell: { flex: 1, minHeight: 0, backgroundColor: colors.paper },
   header: { width: "100%", maxWidth: 740, alignSelf: "center", paddingHorizontal: 16, paddingVertical: 9, minHeight: 65, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
   brand: { fontSize: 20, fontWeight: "900", letterSpacing: -0.7, color: colors.ink },
+  brandCenter: { flex: 1, minHeight: 44, alignItems: "center", justifyContent: "center" },
+  headerSide: { width: 52, alignItems: "flex-start", justifyContent: "center" },
   iconButton: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   profile: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 4, paddingHorizontal: 7, minWidth: 44, minHeight: 44, borderRadius: 24, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.white },
   profileName: { maxWidth: 83, fontSize: 12, fontWeight: "800", color: colors.ink },

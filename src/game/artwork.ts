@@ -124,8 +124,153 @@ export const artwork = {
   sky: require("../../assets/runtime/Scenery/sky.png"),
   ground: require("../../assets/runtime/Scenery/ground.png"),
   foreground: require("../../assets/runtime/Scenery/foreground.png"),
+  emptyPet: require("../../assets/runtime/Scenery/empty-pet.png"),
   welcome: require("../../assets/runtime/Players/Illustrations/scene-lake-aubrey-high-five.png"),
 };
+
+// Lesson objects: isolated vocabulary illustrations for beginner challenges.
+export const vocabulary: Record<string, ImageSourcePropType> = {
+  "ball-red": require("../../assets/runtime/vocabulary/ball-red.png"),
+  "ball-blue": require("../../assets/runtime/vocabulary/ball-blue.png"),
+  "ball-yellow": require("../../assets/runtime/vocabulary/ball-yellow.png"),
+  "ball-green": require("../../assets/runtime/vocabulary/ball-green.png"),
+  apple: require("../../assets/runtime/vocabulary/apple.png"),
+  bread: require("../../assets/runtime/vocabulary/bread.png"),
+  water: require("../../assets/runtime/vocabulary/water.png"),
+  milk: require("../../assets/runtime/vocabulary/milk.png"),
+  bowl: require("../../assets/runtime/vocabulary/bowl.png"),
+  food: require("../../assets/runtime/vocabulary/food.png"),
+  bubble: require("../../assets/runtime/vocabulary/bubble.png"),
+  family: require("../../assets/runtime/vocabulary/family.png"),
+  "creature-small": require("../../assets/runtime/vocabulary/creature-small.png"),
+  "creature-big": require("../../assets/runtime/vocabulary/creature-big.png"),
+  music: require("../../assets/runtime/vocabulary/music.png"),
+  "apple-basket": require("../../assets/runtime/vocabulary/apple-basket.png"),
+  shell: require("../../assets/runtime/vocabulary/shell.png"),
+};
+
+// Activity spots: scene illustrations for conversational challenges and pet care.
+export const activities: Record<string, ImageSourcePropType> = {
+  greet: require("../../assets/runtime/activities/greet.png"),
+  introduce: require("../../assets/runtime/activities/introduce.png"),
+  thanks: require("../../assets/runtime/activities/thanks.png"),
+  please: require("../../assets/runtime/activities/please.png"),
+  hungry: require("../../assets/runtime/activities/hungry.png"),
+  drink: require("../../assets/runtime/activities/drink.png"),
+  eat: require("../../assets/runtime/activities/eat.png"),
+  play: require("../../assets/runtime/activities/play.png"),
+  rest: require("../../assets/runtime/activities/rest.png"),
+  happy: require("../../assets/runtime/activities/happy.png"),
+  friends: require("../../assets/runtime/activities/friends.png"),
+  directions: require("../../assets/runtime/activities/directions.png"),
+};
+
+// Each entry pairs a mission challenge with the object or activity it teaches.
+// Screens show these in the learn phase and after a correct answer, never as a leak.
+const lessonIllustrations: Record<string, ImageSourcePropType> = {
+  "dock/hello": activities.greet,
+  "dock/intro": activities.introduce,
+  "dock/red": vocabulary["ball-red"],
+  "dock/thanks": activities.thanks,
+  "dock/recall": activities.greet,
+  "cafe/agua": vocabulary.water,
+  "cafe/dos": vocabulary.bowl,
+  "cafe/please": activities.please,
+  "cafe/leche": vocabulary.milk,
+  "cafe/hungry": activities.hungry,
+  "lagoon/azul": vocabulary["ball-blue"],
+  "lagoon/tres": vocabulary.bubble,
+  "lagoon/pequeno": vocabulary["creature-small"],
+  "lagoon/familia": vocabulary.family,
+  "lagoon/verde": vocabulary["ball-green"],
+  "lagoon/cuatro": vocabulary.bubble,
+  "market/manzana": vocabulary.apple,
+  "market/quiero": vocabulary.apple,
+  "market/cinco": vocabulary["apple-basket"],
+  "market/pan": vocabulary.bread,
+  "market/cuanto": vocabulary.shell,
+  "market/buenos": activities.greet,
+  "park/izquierda": activities.directions,
+  "park/derecha": activities.directions,
+  "park/donde": activities.directions,
+  "park/amigo": activities.friends,
+  "park/jugar": activities.play,
+  "park/vamos": activities.play,
+  "festival/como": activities.greet,
+  "festival/bien": activities.happy,
+  "festival/gusta": vocabulary.music,
+  "festival/feliz": activities.happy,
+  "festival/hasta": activities.greet,
+  "festival/final": activities.friends,
+  "routine/goal2": activities.eat,
+  "routine/goal3": activities.drink,
+  "health/goal3": activities.rest,
+  "health/goal4": activities.drink,
+  "cooking/goal5": activities.eat,
+  "nature/goal4": vocabulary["creature-big"],
+};
+
+export function lessonArt(mission: string, challenge: string): ImageSourcePropType | undefined {
+  return lessonIllustrations[`${mission}/${challenge}`];
+}
+
+// Sanctuary equipment: beds keyed by stored bed name, decorations and shop thumbnails by item id.
+const beds: Record<string, ImageSourcePropType> = {
+  "Cozy bed": require("../../assets/runtime/equipment/cozy-bed.png"),
+  "Ocean bed": require("../../assets/runtime/equipment/ocean-bed.png"),
+  "Sunny bed": require("../../assets/runtime/equipment/sunny-bed.png"),
+};
+export const decorations: Record<string, ImageSourcePropType> = {
+  garden: require("../../assets/runtime/equipment/garden.png"),
+  castle: require("../../assets/runtime/equipment/castle.png"),
+};
+const shopThumbnails: Record<string, ImageSourcePropType> = {
+  cozy: beds["Cozy bed"],
+  ocean: beds["Ocean bed"],
+  sunny: beds["Sunny bed"],
+  garden: decorations.garden,
+  castle: decorations.castle,
+  bandana: require("../../assets/runtime/equipment/bandana-thumbnail.png"),
+  stars: require("../../assets/runtime/equipment/stars-thumbnail.png"),
+};
+export function shopArt(itemId: string): ImageSourcePropType | undefined {
+  return shopThumbnails[itemId];
+}
+export function bedArt(bedName: string): ImageSourcePropType | undefined {
+  return beds[bedName];
+}
+
+// Fitted outfit overlays share the pet's neutral-pose canvas; later chapters reuse their species master.
+const outfitSpecies: Record<string, string> = {
+  dock: "dock", cafe: "cafe", lagoon: "lagoon", market: "market", park: "park", festival: "festival",
+  routine: "dock", travel: "dock", health: "dock", opinions: "dock", solutions: "dock",
+  home: "cafe", cooking: "cafe", community: "cafe", future: "cafe", reflection: "cafe",
+  school: "lagoon", nature: "lagoon", stories: "lagoon", culture: "lagoon",
+};
+const outfitOverlays: Record<string, Record<string, ImageSourcePropType>> = {
+  bandana: {
+    dock: require("../../assets/runtime/equipment/bandana-dock.png"),
+    cafe: require("../../assets/runtime/equipment/bandana-cafe.png"),
+    lagoon: require("../../assets/runtime/equipment/bandana-lagoon.png"),
+    market: require("../../assets/runtime/equipment/bandana-market.png"),
+    park: require("../../assets/runtime/equipment/bandana-park.png"),
+    festival: require("../../assets/runtime/equipment/bandana-festival.png"),
+  },
+  stars: {
+    dock: require("../../assets/runtime/equipment/stars-dock.png"),
+    cafe: require("../../assets/runtime/equipment/stars-cafe.png"),
+    lagoon: require("../../assets/runtime/equipment/stars-lagoon.png"),
+    market: require("../../assets/runtime/equipment/stars-market.png"),
+    park: require("../../assets/runtime/equipment/stars-park.png"),
+    festival: require("../../assets/runtime/equipment/stars-festival.png"),
+  },
+};
+/** Outfit overlay fitted to the mission pet's neutral-pose canvas; shown beside the pet, never composited over poses. */
+export function outfitArt(mission: string, outfit?: string): ImageSourcePropType | undefined {
+  if (!outfit) return undefined;
+  const species = outfitSpecies[mission];
+  return species ? outfitOverlays[outfit]?.[species] : undefined;
+}
 
 export const badgeArtwork: Record<string, ImageSourcePropType> = {
   "First rescue": require("../../assets/runtime/Badges and Rewards/first-rescue.png"),

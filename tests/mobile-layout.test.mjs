@@ -34,7 +34,7 @@ Module._load = function(request, parent, isMain) {
   if (request === "expo-speech") return { stop: async () => {}, speak() {}, getAvailableVoicesAsync: async () => [] };
   if (request === "expo-updates") return {};
   if (request === "expo-file-system") return { File: class {} };
-  if (request === "expo-audio") return { RecordingPresets: { HIGH_QUALITY: {} }, useAudioRecorder: () => ({}), useAudioRecorderState: () => ({ isRecording: false, durationMillis: 0 }), useAudioPlayer: () => ({}) };
+  if (request === "expo-audio") return { RecordingPresets: { HIGH_QUALITY: {} }, useAudioRecorder: () => ({}), useAudioRecorderState: () => ({ isRecording: false, durationMillis: 0 }), useAudioPlayer: () => ({ play() {}, pause() {}, replace() {}, addListener: () => ({ remove() {} }) }) };
   return originalLoad.call(this, request, parent, isMain);
 };
 const { createPlayer, emptySave, emptyRun } = require("../src/game/model.ts");

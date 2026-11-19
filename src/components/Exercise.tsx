@@ -9,6 +9,8 @@ import {
   type Challenge,
 } from "../game/content";
 import { teachingNote } from "../game/teaching";
+import { lessonArt } from "../game/artwork";
+import { Artwork } from "./Artwork";
 import { Action, Body, Card, Title, s } from "./ui";
 import { useGame } from "../game/store";
 import { useFeedback } from "./FeedbackProvider";
@@ -61,6 +63,7 @@ export function Exercise({
     onHint: () => { if (!hint && !correct && phase === "try") { setHint(true); onHelp(); } },
   });
   const text = (v: string) => personalize(v, name);
+  const illustration = lessonArt(mission, q.id);
   const recordingId = `curriculum/${mission}/${q.id}`;
   const spokenExample = q.spanish.includes("{name}") ? speechRecording({ id: recordingId, text: q.spanish })?.text : undefined;
   const speak = async () => {
@@ -104,6 +107,7 @@ export function Exercise({
             <>
               <Title>Discover: {q.skill}</Title>
               <Body>{teachingNote(q)}</Body>
+              {illustration && <View style={{ alignItems: "center" }}><Artwork source={illustration} size={128} /></View>}
               <Body>{text(q.spanish)}</Body>
               {spokenExample && <Body>Spoken example: {spokenExample} Use your own name when you answer.</Body>}
               {guided && <Body>{text(q.meaning)}</Body>}
@@ -233,6 +237,7 @@ export function Exercise({
               )}
               {!!feedback && (
                 <FeedbackPanel success={correct}>
+                  {correct && illustration && <View style={{ alignItems: "center" }}><Artwork source={illustration} size={104} /></View>}
                   <Text style={s.body}>
                     {correct
                       ? "You helped your friend!"

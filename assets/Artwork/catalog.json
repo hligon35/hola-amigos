@@ -2499,7 +2499,7 @@
   {
     "id": "bandana-home",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-home.png",
+    "path": "assets/Artwork/equipment/bandana-cafe.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2511,7 +2511,7 @@
   {
     "id": "bandana-routine",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-routine.png",
+    "path": "assets/Artwork/equipment/bandana-dock.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2523,7 +2523,7 @@
   {
     "id": "bandana-travel",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-travel.png",
+    "path": "assets/Artwork/equipment/bandana-dock.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2535,7 +2535,7 @@
   {
     "id": "bandana-cooking",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-cooking.png",
+    "path": "assets/Artwork/equipment/bandana-cafe.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2547,7 +2547,7 @@
   {
     "id": "bandana-school",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-school.png",
+    "path": "assets/Artwork/equipment/bandana-lagoon.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2559,7 +2559,7 @@
   {
     "id": "bandana-health",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-health.png",
+    "path": "assets/Artwork/equipment/bandana-dock.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2571,7 +2571,7 @@
   {
     "id": "bandana-nature",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-nature.png",
+    "path": "assets/Artwork/equipment/bandana-lagoon.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2583,7 +2583,7 @@
   {
     "id": "bandana-community",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-community.png",
+    "path": "assets/Artwork/equipment/bandana-cafe.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2595,7 +2595,7 @@
   {
     "id": "bandana-stories",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-stories.png",
+    "path": "assets/Artwork/equipment/bandana-lagoon.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2607,7 +2607,7 @@
   {
     "id": "bandana-opinions",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-opinions.png",
+    "path": "assets/Artwork/equipment/bandana-dock.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2619,7 +2619,7 @@
   {
     "id": "bandana-future",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-future.png",
+    "path": "assets/Artwork/equipment/bandana-cafe.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2631,7 +2631,7 @@
   {
     "id": "bandana-culture",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-culture.png",
+    "path": "assets/Artwork/equipment/bandana-lagoon.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2643,7 +2643,7 @@
   {
     "id": "bandana-solutions",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-solutions.png",
+    "path": "assets/Artwork/equipment/bandana-dock.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2655,7 +2655,7 @@
   {
     "id": "bandana-reflection",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/bandana-reflection.png",
+    "path": "assets/Artwork/equipment/bandana-cafe.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2667,7 +2667,7 @@
   {
     "id": "stars-home",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-home.png",
+    "path": "assets/Artwork/equipment/stars-cafe.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2679,7 +2679,7 @@
   {
     "id": "stars-routine",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-routine.png",
+    "path": "assets/Artwork/equipment/stars-dock.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2691,7 +2691,7 @@
   {
     "id": "stars-travel",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-travel.png",
+    "path": "assets/Artwork/equipment/stars-dock.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2703,7 +2703,7 @@
   {
     "id": "stars-cooking",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-cooking.png",
+    "path": "assets/Artwork/equipment/stars-cafe.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2715,7 +2715,7 @@
   {
     "id": "stars-school",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-school.png",
+    "path": "assets/Artwork/equipment/stars-lagoon.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2727,7 +2727,7 @@
   {
     "id": "stars-health",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-health.png",
+    "path": "assets/Artwork/equipment/stars-dock.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2739,7 +2739,7 @@
   {
     "id": "stars-nature",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-nature.png",
+    "path": "assets/Artwork/equipment/stars-lagoon.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2751,7 +2751,7 @@
   {
     "id": "stars-community",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-community.png",
+    "path": "assets/Artwork/equipment/stars-cafe.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2763,7 +2763,7 @@
   {
     "id": "stars-stories",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-stories.png",
+    "path": "assets/Artwork/equipment/stars-lagoon.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2775,7 +2775,7 @@
   {
     "id": "stars-opinions",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-opinions.png",
+    "path": "assets/Artwork/equipment/stars-dock.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2787,7 +2787,7 @@
   {
     "id": "stars-future",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-future.png",
+    "path": "assets/Artwork/equipment/stars-cafe.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2799,7 +2799,7 @@
   {
     "id": "stars-culture",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-culture.png",
+    "path": "assets/Artwork/equipment/stars-lagoon.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2811,7 +2811,7 @@
   {
     "id": "stars-solutions",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-solutions.png",
+    "path": "assets/Artwork/equipment/stars-dock.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",
@@ -2823,7 +2823,7 @@
   {
     "id": "stars-reflection",
     "group": "equipment",
-    "path": "assets/Artwork/equipment/stars-reflection.png",
+    "path": "assets/Artwork/equipment/stars-cafe.png",
     "width": 1024,
     "height": 1024,
     "format": "PNG",

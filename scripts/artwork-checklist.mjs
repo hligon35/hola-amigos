@@ -237,7 +237,7 @@ const vocabulary = missions
   .join("\n\n");
 await writeFile(
   "docs/ARTWORK.md",
-  `# HolaVerse — complete artwork brief\n\nThis is the production artwork checklist for the current ${missions.length}-chapter app. All ${assets.length} static export entries are delivered. assets/Artwork/catalog.json maps the current files and checksums; the CSV uses those same paths. See artwork-production/COMPLETION.md for scope and validation. Character, world, navigation, sanctuary and reward artwork is connected; newly delivered lesson and equipment assets are ready for their screen integration.\n\nThe manifest contains **${assets.length} export deliverables**. Export variants and platform derivatives are not all separate original drawings. Reuse character rigs, scene layers, crops, and palettes.\n\n| Group | Export entries |\n|---|---:|\n${Object.entries(
+  `# HolaVerse — complete artwork brief\n\nThis is the production artwork checklist for the current ${missions.length}-chapter app. All ${assets.length} static export entries are delivered. assets/Artwork/catalog.json maps the current files and checksums; the CSV uses those same paths. See artwork-production/COMPLETION.md for scope and validation. All artwork groups are connected in the app: characters, worlds, navigation, sanctuary scenery and equipment, lesson objects, activity spots, rewards and brand.\n\nThe manifest contains **${assets.length} export deliverables**. Export variants and platform derivatives are not all separate original drawings. Reuse character rigs, scene layers, crops, and palettes.\n\n| Group | Export entries |\n|---|---:|\n${Object.entries(
     counts,
   )
     .map(([k, v]) => `| ${k} | ${v} |`)

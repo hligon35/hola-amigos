@@ -1,5 +1,6 @@
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import { artwork } from "../game/artwork";
+import { artwork, bedArt, decorations, outfitArt } from "../game/artwork";
+import { Artwork } from "./Artwork";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Mascot } from "./Playful";
 import type { Player } from "../game/model";
@@ -51,6 +52,10 @@ export function SanctuaryScene({
           <Image source={artwork.ground} resizeMode="cover" style={StyleSheet.absoluteFill} />
           <Image source={artwork.house} resizeMode="contain"
             style={{ position: "absolute", width: "48%", height: "72%", left: "26%", bottom: "10%" }} />
+          {decoration && decorations[decoration.id] && (
+            <Image source={decorations[decoration.id]} resizeMode="contain"
+              style={{ position: "absolute", width: "24%", height: "44%", left: "2%", bottom: "8%" }} />
+          )}
           <Image source={artwork.foreground} resizeMode="cover" style={StyleSheet.absoluteFill} />
         </View>
         <Text style={{ fontSize: 20, fontWeight: "800", color: "#22546a" }}>
@@ -102,19 +107,23 @@ export function SanctuaryScene({
           ))}
         </View>
         {!player.pets.length && (
-          <Text style={{ fontSize: 18, color: "#33596a" }}>
-            Your first friend is waiting at the dock.
-          </Text>
+          <View style={{ alignItems: "center", gap: 6 }}>
+            <Artwork source={artwork.emptyPet} size={96} />
+            <Text style={{ fontSize: 18, color: "#33596a" }}>
+              Your first friend is waiting at the dock.
+            </Text>
+          </View>
         )}
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
         {[
-          { label: "Bed slot", value: pet?.bed ?? "Rescue a pet first" },
+          { label: "Bed slot", value: pet?.bed ?? "Rescue a pet first", art: pet && bedArt(pet.bed) },
           {
             label: "Outfit slot",
             value:
               items.find((i) => i.id === pet?.outfit)?.name ??
               "Ready for an outfit",
+            art: pet && outfitArt(pet.mission, pet.outfit),
           },
         ].map((x) => (
           <View
@@ -131,6 +140,7 @@ export function SanctuaryScene({
             <Text style={{ fontWeight: "800", color: "#7b5a17" }}>
               {x.label}
             </Text>
+            {x.art && <Artwork source={x.art} size={56} />}
             <Text style={{ color: "#5e533b" }}>{x.value}</Text>
           </View>
         ))}

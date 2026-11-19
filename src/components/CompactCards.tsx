@@ -1,5 +1,5 @@
 import { MaterialIcons } from "@expo/vector-icons";
-import { Pressable, StyleSheet, Text, View, type ImageSourcePropType } from "react-native";
+import { Pressable, StyleSheet, Text, View, useWindowDimensions, type ImageSourcePropType } from "react-native";
 import { Artwork } from "./Artwork";
 import { colors, layout } from "./theme";
 
@@ -28,9 +28,11 @@ export function ActivityCard({ title, subtitle, onPress, source, icon = "arrow-f
   title: string; subtitle: string; onPress: () => void; source?: ImageSourcePropType;
   icon?: keyof typeof MaterialIcons.glyphMap; disabled?: boolean;
 }) {
+  // Phones show the bare artwork 10% larger; tablet and desktop keep the tinted icon container.
+  const mobile = useWindowDimensions().width < 768;
   return <Pressable accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
     style={({ pressed }) => [styles.activity, disabled && { opacity: 0.55 }, pressed && { backgroundColor: colors.lavender }]}>
-    <View style={styles.activityArt}>{source ? <Artwork source={source} size={43} /> : <MaterialIcons name={icon} size={26} color={colors.purpleDark} />}</View>
+    <View style={[styles.activityArt, mobile && styles.activityArtPlain]}>{source ? <Artwork source={source} size={mobile ? 47 : 43} /> : <MaterialIcons name={icon} size={mobile ? 29 : 26} color={colors.purpleDark} />}</View>
     <View style={layout.grow}><Text style={styles.activityTitle}>{title}</Text><Text style={layout.small}>{subtitle}</Text></View>
     <MaterialIcons name={disabled ? "lock-outline" : "arrow-forward"} size={20} color={colors.purpleDark} />
   </Pressable>;
@@ -44,6 +46,7 @@ const styles = StyleSheet.create({
   featureArt: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: "auto", paddingTop: 4 },
   activity: { flexDirection: "row", alignItems: "center", minHeight: 83, gap: 12, padding: 13, backgroundColor: colors.white, borderRadius: 20, borderWidth: 1, borderColor: colors.line },
   activityArt: { width: 48, height: 48, borderRadius: 15, backgroundColor: colors.lavender, alignItems: "center", justifyContent: "center" },
+  activityArtPlain: { backgroundColor: "transparent", borderRadius: 0 },
   activityTitle: { color: colors.ink, fontSize: 16, lineHeight: 22, fontWeight: "800", marginBottom: 3 },
 });
 
