@@ -12,6 +12,7 @@ import {
 import { teachingNote } from "../game/teaching";
 import { lessonArt, optionArt } from "../game/artwork";
 import { exerciseBeat, lessonRate, type StoryBeat } from "../game/story";
+import { shuffle } from "../game/shuffle";
 import { Artwork } from "./Artwork";
 import { StoryPanel } from "./StoryScene";
 import { Action, Body, Card, Title, s } from "./ui";
@@ -77,6 +78,16 @@ export function Exercise({
     onHint: () => { if (!hint && !correct && phase === "try") { setHint(true); onHelp(); } },
   });
   const text = (v: string) => personalize(v, name);
+  // Choices and word tiles are shuffled once per challenge, and never in the answer's own order.
+  const signature = `${q.id}/${q.kind}/${q.options.join("|")}`;
+  const arrange = () => shuffle(q.options.map((_, i) => i), {
+    avoid: (order) => q.kind === "sentence"
+      ? normalize(order.map((i) => text(q.options[i])).join(" ")) === normalize(text(q.answer))
+      : order.every((value, i) => value === i),
+  });
+  const [arrangement, setArrangement] = useState(() => ({ signature, order: arrange() }));
+  if (arrangement.signature !== signature) setArrangement({ signature, order: arrange() });
+  const order = arrangement.signature === signature ? arrangement.order : q.options.map((_, i) => i);
   const difficulty = getMission(mission)?.difficulty;
   const illustration = lessonArt(mission, q.id);
   const recordingId = `curriculum/${mission}/${q.id}`;
@@ -153,13 +164,13 @@ export function Exercise({
           )) : <Text style={styles.placeholder}>Tap the words in order</Text>}
         </View>
         <View style={styles.bank}>
-          {q.options.map((o, i) => (
+          {order.map((i) => { const o = q.options[i]; return (
             <Pressable key={i} accessibilityRole="button" accessibilityLabel={text(o)} accessibilityState={{ disabled: correct || words.includes(i) }}
               disabled={correct || words.includes(i)} onPress={() => setWords((w) => [...w, i])}
               style={({ pressed }) => [styles.word, words.includes(i) && styles.used, pressed && styles.pressed]}>
               <Text style={styles.wordText}>{text(o)}</Text>
             </Pressable>
-          ))}
+          ); })}
         </View>
         {!!words.length && !correct && (
           <Pressable accessibilityRole="button" onPress={() => setWords([])} style={styles.chip}>
@@ -170,7 +181,8 @@ export function Exercise({
       </View>
     ) : (
       <View accessibilityRole="radiogroup" accessibilityLabel="Answer choices" style={styles.grid}>
-        {q.options.map((o, i) => {
+        {order.map((i) => {
+          const o = q.options[i];
           const value = text(o);
           const checked = value === selectedAnswer;
           return (

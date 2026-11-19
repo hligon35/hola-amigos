@@ -5,6 +5,7 @@ import { createAudioPlayer } from "expo-audio";
 import * as Speech from "expo-speech";
 import { createSpeechController, type SpeechRequest } from "../game/speech-controller";
 import { speechRecording } from "../game/speech";
+import { playbackSession } from "./audioSession";
 
 const playback = createSpeechController({
   createPlayer: (source) => createAudioPlayer(source, { updateInterval: 100 }),
@@ -32,6 +33,7 @@ export function useGameSpeech(enabled = true) {
   useFocusEffect(useCallback(() => () => stop(), [stop]));
   const play = useCallback((request: Omit<SpeechRequest, "source"> & { id?: string; voice?: string }) => {
     if (!allowed.current) return Promise.resolve("stopped" as const);
+    void playbackSession();
     const recording = speechRecording(request);
     return playback.play(owner.current, { ...request, text: recording?.text ?? request.text, source: recording?.source });
   }, []);

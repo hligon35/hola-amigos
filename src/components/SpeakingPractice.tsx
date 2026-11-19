@@ -4,7 +4,6 @@ import { useFocusEffect } from "expo-router";
 import {
   AudioModule,
   RecordingPresets,
-  setAudioModeAsync,
   useAudioPlayer,
   useAudioRecorder,
   useAudioRecorderState,
@@ -12,6 +11,7 @@ import {
 import { File } from "expo-file-system";
 import * as Speech from "expo-speech";
 import { useGameSpeech, stopGameSpeech } from "./useGameSpeech";
+import { playbackSession, recordingSession } from "./audioSession";
 import { speechRecording } from "../game/speech";
 import { Action, Body, Card, Title } from "./ui";
 export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: string; speechId?: string; audio?: boolean }) {
@@ -22,6 +22,7 @@ export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: s
   const playback = useAudioPlayer();
   const [uri, setUri] = useState("");
   const [fileCount, setFileCount] = useState(0);
+  const [clipMs, setClipMs] = useState(0);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [consent, setConsent] = useState(false);
@@ -55,7 +56,8 @@ export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: s
       }
     }
     setFileCount(files.current.size);
-    await setAudioModeAsync({ allowsRecording: false }).catch(() => {});
+    setClipMs(0);
+    await playbackSession();
   }, [recorder, playback]);
   useEffect(() => {
     if (
@@ -66,10 +68,14 @@ export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: s
     ) {
       files.current.add(status.url);
       const path = status.url;
+      const length = status.durationMillis;
       const timer = setTimeout(() => {
         if (active.current) {
+          // Also covers the automatic stop at 30 seconds.
           setUri(path);
-          void setAudioModeAsync({ allowsRecording: false }).catch(() => {});
+          setClipMs(length);
+          setMessage("Ready to play back. Delete this clip or leave the screen to discard it.");
+          void playbackSession();
         } else void erase();
       }, 0);
       return () => clearTimeout(timer);
@@ -148,6 +154,7 @@ export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: s
           onPress={() =>
             void act(async () => {
               if (recorder.isRecording) {
+                setClipMs(status.durationMillis);
                 await recorder.stop();
                 const path = recorder.uri;
                 if (path) {
@@ -155,7 +162,7 @@ export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: s
                   setUri(path);
                   playback.replace(path);
                 }
-                await setAudioModeAsync({ allowsRecording: false });
+                await playbackSession();
                 setMessage(
                   "Ready to play back. Delete this clip or leave the screen to discard it.",
                 );
@@ -173,10 +180,7 @@ export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: s
               }
               stopGameSpeech();
               await Speech.stop();
-              await setAudioModeAsync({
-                allowsRecording: true,
-                playsInSilentMode: true,
-              });
+              await recordingSession();
               await recorder.prepareToRecordAsync();
               if (recorder.uri) files.current.add(recorder.uri);
               if (!active.current) {
@@ -189,9 +193,9 @@ export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: s
           }
         />
       )}
-      {status.durationMillis > 0 && (
+      {(status.isRecording ? status.durationMillis : clipMs) > 0 && (
         <Body>
-          Clip: {Math.min(30, Math.round(status.durationMillis / 1000))} seconds
+          Clip: {Math.max(1, Math.min(30, Math.round((status.isRecording ? status.durationMillis : clipMs) / 1000)))} seconds
         </Body>
       )}
       {!status.isRecording && (uri || fileCount > 0) && (

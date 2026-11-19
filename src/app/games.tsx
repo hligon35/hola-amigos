@@ -7,15 +7,8 @@ import { Exercise } from "../components/Exercise";
 import { useGame } from "../game/store";
 import { missions, type Challenge } from "../game/content";
 import { reviewAnswer, skillKey } from "../game/model";
+import { shuffle } from "../game/shuffle";
 type Pair = { key: string; mission: string; q: Challenge };
-function shuffle<T>(items: T[]): T[] {
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 export default function Games() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { player, update, ready } = useGame();
@@ -60,7 +53,8 @@ export default function Games() {
   const start = (kind: "match" | "listen") => {
     const pool = shuffle(learned).slice(0, 6);
     setPairs(pool);
-    setRight(shuffle(pool));
+    // Meanings never line up row-for-row with their Spanish phrases.
+    setRight(shuffle(pool, { avoid: (order) => order.some((pair, i) => pair === pool[i]) }));
     setMatched([]);
     setSelected("");
     setIndex(0);

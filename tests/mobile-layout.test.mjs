@@ -34,7 +34,7 @@ Module._load = function(request, parent, isMain) {
   if (request === "expo-speech") return { stop: async () => {}, speak() {}, getAvailableVoicesAsync: async () => [] };
   if (request === "expo-updates") return {};
   if (request === "expo-file-system") return { File: class {} };
-  if (request === "expo-audio") return { RecordingPresets: { HIGH_QUALITY: {} }, useAudioRecorder: () => ({}), useAudioRecorderState: () => ({ isRecording: false, durationMillis: 0 }), useAudioPlayer: () => ({ play() {}, pause() {}, replace() {}, addListener: () => ({ remove() {} }) }) };
+  if (request === "expo-audio") return { setAudioModeAsync: async () => {}, RecordingPresets: { HIGH_QUALITY: {} }, useAudioRecorder: () => ({}), useAudioRecorderState: () => ({ isRecording: false, durationMillis: 0 }), useAudioPlayer: () => ({ play() {}, pause() {}, replace() {}, addListener: () => ({ remove() {} }) }) };
   return originalLoad.call(this, request, parent, isMain);
 };
 const { createPlayer, emptySave, emptyRun } = require("../src/game/model.ts");
@@ -181,4 +181,36 @@ test("settings use named switches and preserve current values", () => {
   }
   assert.equal((html.match(/role="switch"/g) ?? []).length, 5);
   assert.match(html, /5 challenges per day/);
+});
+
+test("every chapter shuffles answer tiles and never deals a sentence in answer order", () => {
+  reset(); width = 390;
+  const { Exercise } = require("../src/components/Exercise.tsx");
+  const { normalize } = require("../src/game/content.ts");
+  const decode = (s) => s.replaceAll("&#x27;", "'").replaceAll("&quot;", "\"").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
+  const dealt = (m, q) => {
+    const words = q.options.map((o) => o.replaceAll("{name}", "Aubrey"));
+    const html = renderToStaticMarkup(React.createElement(Exercise, {
+      q, name: "Aubrey", mission: m.id, guided: false, review: true, onHelp() {}, onAnswer() {}, onNext() {},
+    }));
+    return [...html.matchAll(/aria-label="([^"]*)"/g)].map((match) => decode(match[1])).filter((label) => words.includes(label));
+  };
+  for (const m of missions) for (const q of m.challenges) {
+    if (q.kind === "sentence") {
+      for (let deal = 0; deal < 5; deal++) {
+        const tiles = dealt(m, q);
+        assert.equal(tiles.length, q.options.length, `${m.id}/${q.id}`);
+        assert.notEqual(normalize(tiles.join(" ")), normalize(q.answer.replaceAll("{name}", "Aubrey")), `${m.id}/${q.id} dealt in order`);
+      }
+    } else if (q.options.length > 1) {
+      const answer = q.answer.replaceAll("{name}", "Aubrey");
+      const positions = new Set();
+      for (let deal = 0; deal < 20; deal++) {
+        const tiles = dealt(m, q);
+        assert.equal(tiles.length, q.options.length, `${m.id}/${q.id}`);
+        positions.add(tiles.indexOf(answer));
+      }
+      assert.ok(positions.size > 1, `${m.id}/${q.id}: the answer always sits in the same place`);
+    }
+  }
 });

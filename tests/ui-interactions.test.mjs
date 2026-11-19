@@ -26,6 +26,8 @@ Module._extensions[".ts"] = Module._extensions[".tsx"] = (module, file) => {
 Module._extensions[".png"] = (module, file) => { module.exports = { uri: file }; };
 Module._extensions[".mp3"] = (module, file) => { module.exports = { uri: file }; };
 const speechPlayers = [];
+const audioModes = [];
+let clipPlayer;
 const ScrollView = React.forwardRef((props, ref) => {
   React.useImperativeHandle(ref, () => ({ scrollTo() {} }), []);
   return React.createElement("ScrollView", props, props.children);
@@ -35,7 +37,7 @@ Module._load = function(request, parent, isMain) {
   if (request === "react-native") return {
     View: "View", Text: "Text", Pressable: "Pressable", Image: "Image", TextInput: "TextInput", Switch: "Switch", ScrollView,
     KeyboardAvoidingView: "KeyboardAvoidingView", Modal: ({ visible, children }) => visible ? children : null,
-    Platform: { OS: "web" }, Keyboard: { addListener: () => ({ remove() {} }) },
+    Platform: { OS: "web" }, Keyboard: { addListener: () => ({ remove() {} }) }, AppState: { addEventListener: () => ({ remove() {} }) },
     StyleSheet: { create: (v) => v, absoluteFill: {} },
     Animated: { Value, View: "AnimatedView", Text: "AnimatedText", timing: animation, spring: animation, loop: animation, sequence: animation },
     Easing: { out: () => {}, quad: () => {} },
@@ -51,15 +53,29 @@ Module._load = function(request, parent, isMain) {
   if (request.endsWith("/game/store")) return { useGame: () => React.useContext(Store) };
   if (request.endsWith("/FeedbackProvider")) return { useFeedback: () => ({ reduced: true, signal() {} }) };
   if (request === "expo-speech") return { stop: async () => {}, speak() {}, getAvailableVoicesAsync: async () => [] };
-  if (request === "expo-audio") return { createAudioPlayer: (source) => {
-    const player = { source, removed: false, play() {}, pause() {}, remove() { this.removed = true; },
-      addListener(event, callback) { this.status = callback; return { remove() {} }; } };
-    speechPlayers.push(player); return player;
-  } };
+  if (request === "expo-audio") return {
+    createAudioPlayer: (source) => {
+      const player = { source, removed: false, play() {}, pause() {}, remove() { this.removed = true; },
+        addListener(event, callback) { this.status = callback; return { remove() {} }; } };
+      speechPlayers.push(player); return player;
+    },
+    setAudioModeAsync: async (mode) => { audioModes.push(mode); },
+    RecordingPresets: { HIGH_QUALITY: {} },
+    AudioModule: { requestRecordingPermissionsAsync: async () => ({ granted: true }) },
+    useAudioRecorder: () => React.useState(() => ({
+      isRecording: false, uri: null, takes: 0,
+      async prepareToRecordAsync() { this.uri = `file:///take-${++this.takes}.m4a`; },
+      record() { this.isRecording = true; },
+      async stop() { this.isRecording = false; },
+    }))[0],
+    useAudioRecorderState: (recorder) => ({ isRecording: recorder.isRecording, durationMillis: recorder.isRecording ? 2400 : 0, url: null }),
+    useAudioPlayer: () => React.useState(() => (clipPlayer = { sources: [], plays: 0, replace(source) { this.sources.push(source); }, play() { this.plays++; }, pause() {} }))[0],
+  };
+  if (request === "expo-file-system") return { File: class { exists = false; delete() {} } };
   if (request === "expo-updates") return {};
   return originalLoad.call(this, request, parent, isMain);
 };
-const { createPlayer, emptySave, emptyRun, dayKey, help } = require("../src/game/model.ts");
+const { createPlayer, emptySave, emptyRun, emptyProgress, dayKey, help, skillKey } = require("../src/game/model.ts");
 const { missions } = require("../src/game/content.ts");
 const { ExplorerProvider } = require("../src/components/ExplorerProvider.tsx");
 const { CompanionProvider } = require("../src/components/CompanionProvider.tsx");
@@ -333,5 +349,34 @@ test("typed and sentence challenges keep their check controls inside the story p
   await act(async () => action(renderer, "Check answer").props.onPress());
   assert.deepEqual(answers, [true, false]);
   assert.equal(renderer.root.findByType("Scene").props.beat.moment, "retry");
+  await act(async () => renderer.unmount());
+});
+
+test("speaking studio records, plays back with the ringer switch on silent, and handles repeat takes", async () => {
+  const Speaking = require("../src/app/speaking.tsx").default;
+  params = { id: "a" }; route = "/speaking"; audioModes.length = 0;
+  const clip = (renderer) => renderer.root.findAllByType("Text").map((n) => n.children.filter((c) => typeof c !== "object").join("")).find((s) => s.startsWith("Clip:"));
+  const seed = emptySave(); seed.players = [createPlayer("Aubrey", "a")];
+  seed.players[0].skills[skillKey("dock", "hello")] = { ...emptyProgress(), correct: 1 };
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(Speaking))); });
+  await act(async () => action(renderer, "Enable microphone practice for this session").props.onPress());
+  for (const take of [1, 2]) {
+    await act(async () => { action(renderer, "Record up to 30 seconds").props.onPress(); await flush(); });
+    assert.deepEqual(audioModes.at(-1), { playsInSilentMode: true, allowsRecording: true });
+    assert.ok(text(renderer).includes("Recording. Stop whenever you are ready."), `take ${take} records`);
+    assert.equal(clip(renderer), "Clip: 2 seconds");
+    await act(async () => { action(renderer, "Stop recording").props.onPress(); await flush(); });
+    assert.deepEqual(audioModes.at(-1), { playsInSilentMode: true, allowsRecording: false }, "playback stays audible on silent");
+    assert.ok(text(renderer).includes("Ready to play back"));
+    assert.equal(clip(renderer), "Clip: 2 seconds", "the clip length survives stopping");
+    await act(async () => { action(renderer, "Play my recording").props.onPress(); await flush(); });
+    assert.equal(clipPlayer.sources.at(-1), `file:///take-${take}.m4a`, `take ${take} plays its own file`);
+    assert.equal(clipPlayer.plays, take);
+  }
+  assert.ok(audioModes.every((mode) => mode.playsInSilentMode === true), "no mode change can mute the session");
+  await act(async () => { action(renderer, "Delete recording").props.onPress(); await flush(); });
+  assert.ok(text(renderer).includes("Recording deleted."));
+  assert.equal(action(renderer, "Play my recording"), undefined);
   await act(async () => renderer.unmount());
 });
