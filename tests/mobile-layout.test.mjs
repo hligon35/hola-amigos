@@ -23,6 +23,7 @@ Module._extensions[".ts"] = Module._extensions[".tsx"] = (module, file) => {
   module._compile(result.outputText, file);
 };
 Module._extensions[".png"] = (module, file) => { module.exports = { uri: `/art/${file.split(/[\\/]/).at(-1)}` }; };
+Module._extensions[".mp3"] = (module, file) => { module.exports = { uri: `/speech/${file.split(/[\\/]/).at(-1)}` }; };
 Module._load = function(request, parent, isMain) {
   if (request === "react-native") return { ...nativeWeb, useWindowDimensions: () => ({ width, height: 844, scale: 1, fontScale }) };
   if (request === "expo-router") return { useGlobalSearchParams: () => params, useLocalSearchParams: () => params, usePathname: () => path, useFocusEffect() {}, router: { push() {}, replace() {}, back() {} } };
@@ -33,7 +34,7 @@ Module._load = function(request, parent, isMain) {
   if (request === "expo-speech") return { stop: async () => {}, speak() {}, getAvailableVoicesAsync: async () => [] };
   if (request === "expo-updates") return {};
   if (request === "expo-file-system") return { File: class {} };
-  if (request === "expo-audio") return { RecordingPresets: { HIGH_QUALITY: {} }, useAudioRecorder: () => ({}), useAudioRecorderState: () => ({ isRecording: false, durationMillis: 0 }), useAudioPlayer: () => ({}) };
+  if (request === "expo-audio") return { RecordingPresets: { HIGH_QUALITY: {} }, useAudioRecorder: () => ({}), useAudioRecorderState: () => ({ isRecording: false, durationMillis: 0 }), useAudioPlayer: () => ({ play() {}, pause() {}, replace() {}, addListener: () => ({ remove() {} }) }) };
   return originalLoad.call(this, request, parent, isMain);
 };
 const { createPlayer, emptySave, emptyRun } = require("../src/game/model.ts");

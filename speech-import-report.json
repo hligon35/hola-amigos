@@ -1,0 +1,24 @@
+{
+  "imported": 363,
+  "expectedCharacterAndConversation": 204,
+  "missingCharacterAndConversation": [
+    "conversations/2/turn-1",
+    "conversations/2/turn-4",
+    "conversations/3/turn-3",
+    "conversations/4/turn-2",
+    "conversations/5/turn-1",
+    "conversations/5/turn-4",
+    "conversations/6/turn-3"
+  ],
+  "skipped": [
+    "care/1.mp3",
+    "care/3.mp3",
+    "pet-training/come.mp3",
+    "pet-training/rest.mp3"
+  ],
+  "curriculumCount": 166,
+  "notes": [
+    "All recordings remain on your local machine until you commit and push them.",
+    "This does not certify voice quality, audio/text alignment, or complete curriculum coverage."
+  ]
+}

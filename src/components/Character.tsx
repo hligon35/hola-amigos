@@ -103,12 +103,18 @@ export function Character({
     void Speech.stop();
     clipPlayer.pause();
   }, [clipPlayer]);
+  // Clear the speaking pose during render when audio is switched off;
+  // the effect below only silences the external speech and clip players.
+  const [prevAudio, setPrevAudio] = useState(save.settings.audio);
+  if (prevAudio !== save.settings.audio) {
+    setPrevAudio(save.settings.audio);
+    if (!save.settings.audio) setSpeaking(false);
+  }
   useEffect(() => {
     if (!save.settings.audio) {
       speechGeneration.current++;
       void Speech.stop();
       clipPlayer.pause();
-      setSpeaking(false);
     }
   }, [save.settings.audio, line, clipPlayer]);
   return (

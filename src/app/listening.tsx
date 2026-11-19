@@ -27,6 +27,13 @@ export default function Listening() {
     setLine(-1);
   }, [setLine, clipPlayer]);
   useFocusEffect(useCallback(() => () => stop(), [stop]));
+  // Reset the spoken-line indicator during render when audio is switched off;
+  // the effect below only silences the external speech and clip players.
+  const [prevAudio, setPrevAudio] = useState(save.settings.audio);
+  if (prevAudio !== save.settings.audio) {
+    setPrevAudio(save.settings.audio);
+    if (!save.settings.audio) setLine(-1);
+  }
   useEffect(() => {
     if (!save.settings.audio) {
       generation.current++;
@@ -34,7 +41,6 @@ export default function Listening() {
       clipSubscription.current?.remove();
       clipSubscription.current = null;
       clipPlayer.pause();
-      setLine(-1);
     }
   }, [save.settings.audio, clipPlayer]);
   if (!p)
