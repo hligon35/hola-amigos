@@ -1,5 +1,5 @@
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import { artwork, bedArt, decorations, outfitArt } from "../game/artwork";
+import { artwork, bedArt, characterArt, decorations, outfitArt, petIdentity, shopArt } from "../game/artwork";
 import { Artwork } from "./Artwork";
 import { MaterialIcons } from "@expo/vector-icons";
 import { Mascot } from "./Playful";
@@ -26,6 +26,11 @@ export function SanctuaryScene({
 }) {
   const pet = player.pets.find((p) => p.mission === selected);
   const decoration = items.find((i) => i.id === player.decoration);
+  const decorArt = decoration && decorations[decoration.id];
+  const bed = pet && bedArt(pet.bed);
+  const identity = pet && petIdentity(pet.mission);
+  const petArt = identity && characterArt(identity, "neutral");
+  const outfit = petArt && pet && outfitArt(pet.mission, pet.outfit);
   return (
     <View
       style={{
@@ -46,24 +51,21 @@ export function SanctuaryScene({
           gap: 12,
         }}
       >
-        <View pointerEvents="none" accessible={false}
-          style={{ width: "100%", aspectRatio: 4 / 3, borderRadius: 16, overflow: "hidden" }}>
-          <Image source={artwork.sky} resizeMode="cover" style={StyleSheet.absoluteFill} />
-          <Image source={artwork.ground} resizeMode="cover" style={StyleSheet.absoluteFill} />
-          <Image source={artwork.house} resizeMode="contain"
-            style={{ position: "absolute", width: "48%", height: "72%", left: "26%", bottom: "10%" }} />
-          {decoration && decorations[decoration.id] && (
-            <Image source={decorations[decoration.id]} resizeMode="contain"
-              style={{ position: "absolute", width: "24%", height: "44%", left: "2%", bottom: "8%" }} />
-          )}
-          <Image source={artwork.foreground} resizeMode="cover" style={StyleSheet.absoluteFill} />
+        <View pointerEvents="none" accessible accessibilityRole="image"
+          accessibilityLabel={pet ? `${pet.name}’s sanctuary with ${pet.bed}${decoration ? ` and ${decoration.name}` : ""}` : "Sanctuary courtyard"}
+          style={styles.scene}>
+          <Image source={artwork.sky} resizeMode="stretch" style={[styles.layer, styles.sky]} />
+          <Image source={artwork.ground} resizeMode="stretch" style={styles.layer} />
+          <Image source={artwork.house} resizeMode="contain" style={styles.house} />
+          {decorArt && <Image source={decorArt} resizeMode="contain" style={styles.decoration} />}
+          {bed && <Image source={bed} resizeMode="contain" style={styles.bed} />}
+          {petArt && <Image source={petArt} resizeMode="contain" style={styles.pet} />}
+          {outfit && <Image source={outfit} resizeMode="contain" style={styles.pet} />}
+          <Image source={artwork.foreground} resizeMode="stretch" style={styles.layer} />
         </View>
-        <Text style={{ fontSize: 20, fontWeight: "800", color: "#22546a" }}>
-          Home, sweet sanctuary
-        </Text>
-        <Text style={{ color: "#43616b", fontSize: 16 }}>
+        {player.pets.length > 0 && <Text style={{ color: "#43616b", fontSize: 15 }}>
           Choose a friend to play together
-        </Text>
+        </Text>}
         <View
           style={{
             flexDirection: "row",
@@ -123,7 +125,7 @@ export function SanctuaryScene({
             value:
               items.find((i) => i.id === pet?.outfit)?.name ??
               "Ready for an outfit",
-            art: pet && outfitArt(pet.mission, pet.outfit),
+            art: pet && shopArt(pet.outfit),
           },
         ].map((x) => (
           <View
@@ -163,6 +165,7 @@ export function SanctuaryScene({
             </Text>
             <MaterialIcons name="add-circle" size={18} color="#614586" />
           </View>
+          {decorArt && <Artwork source={decorArt} size={56} />}
           <Text style={{ color: "#614586" }}>
             {decoration?.name ?? "Choose a decoration"}
           </Text>
@@ -172,3 +175,13 @@ export function SanctuaryScene({
   );
 }
 
+const styles = StyleSheet.create({
+  scene: { width: "100%", aspectRatio: 4 / 3, backgroundColor: "#d6ebdf", borderRadius: 16, overflow: "hidden" },
+  // Absolute offsets alone leave native images at their intrinsic size.
+  layer: { position: "absolute", width: "100%", height: "100%", top: 0, left: 0 },
+  sky: { top: "-11%", height: "111%" },
+  house: { position: "absolute", width: "39%", height: "52%", left: "30.5%", top: "19.3%" },
+  decoration: { position: "absolute", width: "26%", height: "35%", left: "64.25%", top: "36.7%" },
+  bed: { position: "absolute", width: "27%", height: "27%", left: "33.5%", top: "67.7%" },
+  pet: { position: "absolute", width: "28.75%", height: "38.33%", left: "52.25%", top: "57.67%" },
+});

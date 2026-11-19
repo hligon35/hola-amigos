@@ -316,7 +316,7 @@ const outfitOverlays: Record<string, Record<string, ImageSourcePropType>> = {
     festival: require("../../assets/runtime/equipment/stars-festival.png"),
   },
 };
-/** Outfit overlay fitted to the mission pet's neutral-pose canvas; shown beside the pet, never composited over poses. */
+/** Outfit overlay fitted to the mission pet's neutral-pose canvas; use that same canvas when layering it. */
 export function outfitArt(mission: string, outfit?: string): ImageSourcePropType | undefined {
   if (!outfit) return undefined;
   const species = outfitSpecies[mission];

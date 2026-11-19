@@ -299,6 +299,33 @@ test("compact native updates allow deferring and save before restarting", async 
   }
 });
 
+test("sanctuary home layers the selected pet and equipment on the courtyard canvas", async () => {
+  params = { id: "a" }; route = "/sanctuary";
+  const seed = emptySave();
+  seed.players = [createPlayer("Aubrey", "a")];
+  seed.players[0].pets = [{ mission: "dock", name: "Puppy", bed: "Ocean bed", outfit: "bandana" }];
+  seed.players[0].inventory = ["ocean", "bandana", "castle"];
+  seed.players[0].decoration = "castle";
+  let renderer;
+  await act(async () => { renderer = create(tree(seed, React.createElement(Sanctuary))); });
+  try {
+    await act(async () => action(renderer, "A cozy little home").props.onPress());
+    const scene = renderer.root.findAllByType("View").find((node) => node.props.accessibilityRole === "image");
+    const sprites = scene.findAllByType("Image");
+    const names = sprites.map((node) => node.props.source.uri.split(/[\\/]/).at(-1));
+    assert.deepEqual(names, ["sky.png", "ground.png", "sanctuary-pet-house.png", "castle.png", "ocean-bed.png", "pet-dock-neutral.png", "bandana-dock.png", "foreground.png"]);
+    for (const index of [0, 1, 7]) {
+      const style = Object.assign({}, ...[sprites[index].props.style].flat());
+      assert.equal(style.width, "100%", "The layer uses scene width instead of intrinsic width");
+      assert.match(style.height, /%$/);
+    }
+    assert.deepEqual(sprites[5].props.style, sprites[6].props.style, "The outfit and neutral pose share a canvas");
+    assert.ok(artFiles(renderer).includes("bandana-thumbnail.png"));
+  } finally {
+    await act(async () => renderer.unmount());
+  }
+});
+
 test("home shows chapter art, derives locked badges from masters and opens a claimed daily chest", async () => {
   params = { id: "a" }; route = "/journey";
   const seed = emptySave(); seed.players = [createPlayer("Aubrey", "a")];
@@ -335,8 +362,15 @@ test("chapter artwork keeps locks and map navigation functional", async () => {
   await act(async () => press(renderer, "Close panel").props.onPress());
   await act(async () => action(renderer, "See the whole journey map").props.onPress());
   assert.ok(artFiles(renderer).includes("journey-map.png"));
-  await act(async () => press(renderer, "Close panel").props.onPress());
-  await act(async () => press(renderer, "Critter Cove, ready to explore").props.onPress());
+  const mapLabels = renderer.root.findAllByType("Pressable")
+    .map((node) => node.props.accessibilityLabel).filter((label) => label?.startsWith("Map stop:"));
+  assert.equal(mapLabels.length, missions.length);
+  for (const chapter of missions) assert.ok(artFiles(renderer).includes(`${chapter.id}-island.png`), chapter.id);
+  await act(async () => press(renderer, "Map stop: Whisker Village, locked").props.onPress());
+  assert.ok(artFiles(renderer).includes("cafe-background.png"));
+  assert.equal(action(renderer, "Let’s explore!").props.disabled, true);
+  await act(async () => action(renderer, "Back to journey map").props.onPress());
+  await act(async () => press(renderer, "Map stop: Critter Cove, ready to explore").props.onPress());
   await act(async () => action(renderer, "Let’s explore!").props.onPress());
   assert.deepEqual(opened, ["dock"]);
   await act(async () => renderer.unmount());

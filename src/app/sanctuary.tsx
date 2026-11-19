@@ -48,7 +48,7 @@ function SanctuaryContent({ p }: { p: Player }) {
     </Card>}
     <ActivityCard title="A cozy little home" subtitle="Bed, outfits & decorations" source={activityIcons.cozyHome} onPress={() => setPanel("home")} />
     <ActivityCard title="Shop & decorate" subtitle="Little treasures for your earned shells" source={activityIcons.shopDecorate} onPress={() => setPanel("shop")} />
-    <Sheet visible={panel === "home"} title="Home, sweet sanctuary" onClose={() => setPanel(null)}>
+    <Sheet visible={panel === "home"} title="Home, sweet sanctuary" headingArt={activityIcons.cozyHome} onClose={() => setPanel(null)}>
       <SanctuaryScene player={p} selected={active?.mission ?? ""} onSelect={(mission) => { setSelectedPet(mission); setPanel(null); }} onDecorate={() => setPanel("shop")} />
     </Sheet>
     <SanctuaryShop key={p.id} visible={panel === "shop"} player={p} change={change} onClose={() => setPanel(null)} />
