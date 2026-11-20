@@ -151,7 +151,7 @@ test("empty and invalid explorers have a recovery path instead of another childâ
   save.players = [];
   assert.match(render("index", "/", undefined), /Begin your learning journey/);
   assert.match(render("explorers", "/explorers", undefined), /data-redirect="\/"/);
-  assert.match(render("family", "/family", undefined), /Create an explorer/);
+  assert.match(render("family", "/family", undefined), /Begin your learning journey/);
   assert.doesNotMatch(render("index", "/", undefined), /role="tab"/);
 });
 

@@ -305,7 +305,7 @@ test("pet training separates teaching, hints, recall and the saved reaction", as
   await act(async () => renderer.unmount());
 });
 
-test("compact learning and team panels keep details and eligible rewards available", async () => {
+test("the shared learning panel keeps rules and chapter details available", async () => {
   params = { id: "a" }; route = "/journey";
   const seed = emptySave();
   seed.players = [createPlayer("Aubrey", "a"), createPlayer("Roldy", "b")];
@@ -327,21 +327,49 @@ test("compact learning and team panels keep details and eligible rewards availab
   await act(async () => press(renderer, "Close panel").props.onPress());
   await act(async () => renderer.unmount());
 
-  route = "/family";
+});
+
+test("Family Corner shows shared progress, the next explorer, and one-time quest rewards without a hero", async () => {
+  params = { id: "a" }; route = "/family"; navigation.length = 0;
+  const seed = emptySave();
+  seed.players = [createPlayer("Aubrey", "a"), createPlayer("Lake", "b")];
+  seed.players[0].runs.dock = { ...emptyRun(), completed: true };
+  let renderer;
   await act(async () => { renderer = create(tree(seed, React.createElement(Family))); });
-  await act(async () => press(renderer, "Learning details for Aubrey").props.onPress());
-  assert.match(text(renderer), /Shop shells/);
-  assert.match(text(renderer), /Practice history/);
-  assert.match(text(renderer), /Earned badges/);
-  await act(async () => press(renderer, "Close panel").props.onPress());
-  await act(async () => action(renderer, "Team discoveries").props.onPress());
+  assert.match(text(renderer), /Welcome two friends/);
+  assert.doesNotMatch(text(renderer), /Family corner|Every explorer shines|Learning details|Grown-up settings/i);
+  assert.match(text(renderer), /Aubrey\s+✓ Rescue complete\s+Lake\s+Rescue still to do/);
+  await act(async () => action(renderer, "Try another phrase").props.onPress());
+  assert.match(text(renderer), /Me llamo…/);
+  assert.deepEqual(latest.players.map((player) => player.coins), [0, 0]);
   assert.doesNotMatch(text(renderer), /recover a story map page/);
   await act(async () => press(renderer, "Cove Explorer, 0 / 2 explorers ready").props.onPress());
   assert.match(text(renderer), /recover a story map page/);
   assert.equal(action(renderer, "Collect discovery reward"), undefined);
+  await act(async () => action(renderer, "See next step").props.onPress());
+  await act(async () => action(renderer, "Continue as Lake").props.onPress());
+  assert.equal(latest.activeExplorerId, "b");
+  assert.deepEqual(navigation.at(-1), { pathname: "/explore", params: { id: "b", mission: "dock" } });
+  await act(async () => renderer.unmount());
+
+  const solo = { ...seed, players: [seed.players[0]] };
+  await act(async () => { renderer = create(tree(solo, React.createElement(Family))); });
+  assert.ok(action(renderer, "Try another phrase"));
+  await act(async () => action(renderer, "See next step").props.onPress());
+  assert.match(text(renderer), /Add another explorer from the profile icon/);
+  await act(async () => renderer.unmount());
+
+  const ready = { ...seed, players: seed.players.map((player) =>
+    ({ ...player, runs: { dock: { ...emptyRun(), completed: true } }, story: { dock: 3 } })) };
+  await act(async () => { renderer = create(tree(ready, React.createElement(Family))); });
   await act(async () => action(renderer, "Collect team reward").props.onPress());
   assert.deepEqual(latest.players.map((player) => player.coins), [20, 20]);
   assert.match(text(renderer), /Team reward collected/);
+  assert.equal(action(renderer, "Collect team reward"), undefined);
+  await act(async () => press(renderer, "Cove Explorer, 2 / 2 explorers ready").props.onPress());
+  await act(async () => action(renderer, "Collect discovery reward").props.onPress());
+  assert.deepEqual(latest.players.map((player) => player.coins), [40, 40]);
+  assert.equal(action(renderer, "Collect discovery reward"), undefined);
   await act(async () => renderer.unmount());
 });
 
