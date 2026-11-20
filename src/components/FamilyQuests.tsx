@@ -8,6 +8,7 @@ import { useGame } from "../game/store";
 import { Artwork } from "./Artwork";
 import { Progress } from "./Playful";
 import { DisclosureRow } from "./SettingsRow";
+import { FactRows, InfoNote } from "./InfoPanels";
 import { colors, layout } from "./theme";
 import { Action } from "./ui";
 
@@ -25,8 +26,10 @@ export function FamilyQuests() {
         </View>
       </View>
       <Progress label="Dock rescues completed" value={count} total={2} color="#8c722f" compact />
-      <Text style={styles.reward}>20 shells per eligible explorer</Text>
-      <Text style={layout.small}>Two explorers each complete the dock rescue.</Text>
+      <FactRows facts={[
+        { label: "What to do", detail: "Two explorers each complete the dock rescue." },
+        { label: "Reward per eligible explorer", value: "20 shells" },
+      ]} />
       {save.siblingClaimed ? <Text style={styles.reward}>Team reward collected</Text> :
         count === 2 && <Action label="Collect team reward" artwork={artwork.rewardClosed} onPress={() => update(claimSibling)} />}
     </View>
@@ -40,15 +43,19 @@ export function FamilyQuests() {
             description={claimed ? "Reward collected" : eligible === 2 ? "Reward ready" : undefined}
             trailing={`${eligible} / 2`} expanded={expanded} onPress={() => setOpen(expanded ? null : id)} />
           {expanded && <View style={styles.details}>
-            <Text style={layout.small}>Two explorers each recover a story map page in this difficulty.</Text>
-            <Text style={styles.reward}>20 shop shells per eligible explorer</Text>
+            <FactRows facts={[
+              { label: "What to do", detail: "Two explorers each recover a story map page in this difficulty." },
+              { label: "Reward per eligible explorer", value: "20 shop shells" },
+            ]} />
             {!claimed && eligible === 2 && <Action label="Collect discovery reward" artwork={artwork.rewardClosed}
               onPress={() => update((value) => claimFamily(value, id))} />}
           </View>}
         </View>;
       })}
     </View>
-    <Text style={layout.small}>Each qualifying explorer can collect once. Individual learning progress stays separate.</Text>
+    <InfoNote icon="info-outline" title="Shared quests">
+      Each qualifying explorer can collect once. Individual learning progress stays separate.
+    </InfoNote>
   </View>;
 }
 

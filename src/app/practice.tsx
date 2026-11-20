@@ -1,4 +1,5 @@
 import { Sheet } from "../components/Sheet";
+import { FactRows, StatTiles } from "../components/InfoPanels";
 import { useRef, useState } from "react";
 import { router, useLocalSearchParams } from "expo-router";
 import { Action, Body, Card, Screen, Title } from "../components/ui";
@@ -51,19 +52,18 @@ export default function Practice() {
         <Body>Follow your memory trail. We’ll start with the phrases that need a little practice.</Body>
         <Action label="How reviews work" secondary icon="info-outline" onPress={() => setRules(true)} />
         <Sheet visible={rules} title="A little practice, a little growth" onClose={() => setRules(false)}>
-        <Body>
-          Practice focuses on your weakest due phrases first. Review familiar
-          words with fewer clues. Words return sooner when you need help, and
-          later as your memory grows. Scheduled reviews on new days earn
-          learning shells, up to five rewards per phrase. Free practice is
-          always available; early repeats do not earn shells or mastery credit.
-        </Body>
+          <FactRows facts={[
+            { label: "Start with the phrases that need practice", detail: "The weakest due phrases come first. Familiar words get fewer clues." },
+            { label: "Review at your pace", detail: "Words return sooner when you need help and later as your memory grows." },
+            { label: "Earn learning shells", detail: "Scheduled reviews on new days can earn up to five rewards per phrase." },
+            { label: "Practise any time", detail: "Free practice is always available. Early repeats do not earn shells or mastery credit." },
+          ]} />
         </Sheet>
         <Card>
-          <Body>
-            {due.length} due for review · {learned.length} words and phrases
-            learned
-          </Body>
+          <StatTiles stats={[
+            { label: "Due for review", value: due.length },
+            { label: "Words and phrases learned", value: learned.length },
+          ]} />
           <Action
             label={due.length ? "Start due review" : "Practice learned words"}
             disabled={!due.length && !learned.length}

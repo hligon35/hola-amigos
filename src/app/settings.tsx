@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { FactRows, InfoNote } from "../components/InfoPanels";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { ButtonRow, SettingRow, ToggleRow } from "../components/SettingsRow";
-import { colors } from "../components/theme";
+import { colors, layout } from "../components/theme";
 import { Body, Card, Screen, Title, s } from "../components/ui";
 import { useGame } from "../game/store";
 import { UpdatePanel } from "../components/UpdatePanel";
@@ -45,24 +46,20 @@ export default function Settings() {
       </Card>
       <Card>
         <Title>Character intelligence</Title>
-        <Body>
-          Local character responses work offline. Optional Workers AI chooses
-          approved responses using only the game event, chapter, and character
-          type. Names, typed answers, voice recordings, and learning history are
-          not sent. Requests still expose network information to the hosting
-          provider.
-        </Body>
-        <Body>
-          AI must also be enabled on the deployed Worker. Until then, the app
-          uses local responses.
-        </Body>
+        <FactRows facts={[
+          { label: "Local responses", detail: "Work offline. The app uses them while Workers AI is disabled on the deployed Worker." },
+          { label: "Optional Workers AI", detail: "Chooses approved responses using only the game event, chapter, and character type." },
+          { label: "Privacy", detail: "Names, typed answers, recordings, and learning history are not sent. The hosting provider still receives network information." },
+        ]} />
         <ToggleRow label="Optional AI responses" description="Use approved, event-only character responses." value={save.settings.ai}
           onValueChange={(enabled) => {
             if (enabled) setConsent(true);
             else { setConsent(false); update((v) => ({ ...v, settings: { ...v.settings, ai: false } })); }
           }} />
         {consent && <>
-          <Body>Parent: enable event-only requests to the app’s Cloudflare Worker?</Body>
+          <InfoNote tone="cream" icon="lock-outline" title="Parent approval">
+            Enable event-only requests to the app’s Cloudflare Worker?
+          </InfoNote>
           <ButtonRow label="Enable for this device" icon="check-circle" onPress={() => {
             update((v) => ({ ...v, settings: { ...v.settings, ai: true } })); setConsent(false);
           }} />
@@ -71,11 +68,12 @@ export default function Settings() {
       </Card>
       <Card>
         <Title>Backup and transfer</Title>
-        <Body>
-          Profiles are saved only on this device/browser. Copy a backup
-          somewhere private to transfer progress. A restore replaces all
-          profiles and settings on this device.
-        </Body>
+        <InfoNote icon="content-copy" title="Keep a private copy">
+          Profiles are saved only on this device or browser. Copy a backup somewhere private to transfer progress.
+        </InfoNote>
+        <InfoNote icon="info-outline" tone="cream" title="Before you restore">
+          A restore replaces all profiles and settings on this device.
+        </InfoNote>
         <ButtonRow
           label="Show backup text"
 
@@ -124,7 +122,7 @@ export default function Settings() {
             }
           }}
         />
-        {!!message && <Body>{message}</Body>}
+        {!!message && <InfoNote icon="info-outline"><Text accessibilityLiveRegion="polite" style={layout.small}>{message}</Text></InfoNote>}
         {confirm && (
           <>
             <ButtonRow
@@ -152,16 +150,17 @@ export default function Settings() {
       </Card>
       <Card>
         <Title>Install on iPhone or iPad</Title>
-        <Body>
-          Open hola.alphazonelabs.com in Safari, choose Share, then Add to Home
-          Screen. First open needs internet. The app caches its screens for
-          later offline use; AI needs a connection. Voice availability depends
-          on your device.
-        </Body>
-        <Body>
-          No ads, real-money purchases, public chat, or public leaderboards.
-          This family build does not sync profiles through the cloud.
-        </Body>
+        <FactRows facts={[
+          { label: "1. Open Safari", detail: "Go to hola.alphazonelabs.com." },
+          { label: "2. Open the Share menu" },
+          { label: "3. Choose Add to Home Screen" },
+        ]} />
+        <InfoNote title="Internet and audio" icon="wifi">
+          The first launch needs internet. Screens are saved for offline use. Optional AI needs a connection, and voice availability depends on your device.
+        </InfoNote>
+        <InfoNote title="Family privacy" icon="lock-outline" tone="lavender">
+          No ads, real-money purchases, public chat, or public leaderboards. Profiles stay on this device or browser.
+        </InfoNote>
       </Card>
     </Screen>
   );

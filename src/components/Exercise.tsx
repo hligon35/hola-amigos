@@ -229,7 +229,7 @@ export function Exercise({
     <>
       <View style={styles.chip}><MaterialIcons name="auto-awesome" size={16} color={colors.purpleDark} /><Text style={styles.chipText}>Discover · {q.skill}</Text></View>
       {!scene && <Title>{text(q.spanish)}</Title>}
-      {scene ? <TeachingContext key={signature} note={teachingNote(q)} /> : <Text style={styles.note}>{teachingNote(q)}</Text>}
+      <TeachingContext key={signature} note={teachingNote(q)} />
       {!scene && illustration && <View style={{ alignItems: "center" }}><Artwork source={illustration} size={128} /></View>}
       {spokenExample && <Text style={styles.note}>Spoken example: {spokenExample} Use your own name when you answer.</Text>}
       {!scene && guided && <Body>{text(q.meaning)}</Body>}

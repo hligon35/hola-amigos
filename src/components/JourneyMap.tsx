@@ -11,6 +11,7 @@ import { Sheet } from "./Sheet";
 import { Artwork } from "./Artwork";
 import { ChapterArtwork } from "./ChapterArtwork";
 import { LearningProgress } from "./LearningProgress";
+import { InfoNote } from "./InfoPanels";
 import { colors, layout } from "./theme";
 import { Glyph } from "./Glyph";
 
@@ -43,7 +44,9 @@ export function JourneyMap({ player, onOpen, initialMission }: {
         <ChapterArtwork mission={mission.id} kind="background" label={`${mission.place} chapter setting`} />
         <Text style={layout.heading}>{mission.title}</Text><Body>{mission.story}</Body>
         <Progress value={run.completed ? mission.challenges.length : run.step + Number(run.solved)} total={mission.challenges.length} label="Chapter progress" />
-        {!available && <Body>{player.unlockedDifficulties.includes(mission.difficulty) ? "Finish the previous chapter to meet this friend." : "Complete the previous difficulty’s learning goals to unlock this world."}</Body>}
+        {!available && <InfoNote title="Chapter locked" icon="lock-outline" tone="cream">
+          {player.unlockedDifficulties.includes(mission.difficulty) ? "Finish the previous chapter to meet this friend." : "Complete the previous difficulty’s learning goals to unlock this world."}
+        </InfoNote>}
         <Action label={run.completed ? "Play again" : run.step ? "Continue adventure" : "Let’s explore!"} disabled={!available}
           onPress={() => { closePreview(); onOpen(mission.id); }} />
       </>}

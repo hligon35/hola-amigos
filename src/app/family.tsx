@@ -7,6 +7,7 @@ import { Artwork } from "../components/Artwork";
 import { Sheet } from "../components/Sheet";
 import { FamilyQuests } from "../components/FamilyQuests";
 import { LearningProgress } from "../components/LearningProgress";
+import { InfoNote, StatTiles } from "../components/InfoPanels";
 import { useExplorerId } from "../components/ExplorerProvider";
 import { colors, layout } from "../components/theme";
 import { badges, dueQuestions } from "../game/model";
@@ -59,9 +60,23 @@ export default function Family() {
     <Sheet visible={panel !== null} title={panel?.type === "quests" ? "Team discoveries" : `${explorer?.name ?? "Explorer"}’s learning`} headingArt={panel?.type === "quests" ? activityIcons.teamDiscoveries : undefined} onClose={() => setPanel(null)}>
       {panel?.type === "quests" && <FamilyQuests />}
       {explorer && <>
-        <Body>{explorer.pets.length} rescues · {explorer.coins} shells · {dueQuestions(explorer).length} reviews ready</Body>
-        <Body>{Object.values(explorer.skills).reduce((n, skill) => n + skill.correct, 0)} correct responses / {Object.values(explorer.skills).reduce((n, skill) => n + skill.attempts, 0)} attempts. Includes retries; this is practice history, not a fluency score.</Body>
-        <Body>{badges(explorer).join(" · ") || "First badge in progress"}</Body>
+        <StatTiles stats={[
+          { label: "Rescues", value: explorer.pets.length },
+          { label: "Shop shells", value: explorer.coins },
+          { label: "Reviews ready", value: dueQuestions(explorer).length },
+        ]} />
+        <InfoNote tone="lavender" icon="school" title="Practice history">
+          <Text style={layout.section}>{Object.values(explorer.skills).reduce((n, skill) => n + skill.correct, 0)} correct / {Object.values(explorer.skills).reduce((n, skill) => n + skill.attempts, 0)} attempts</Text>
+          <Text style={layout.small}>Includes retries. These totals track practice, not fluency.</Text>
+        </InfoNote>
+        <InfoNote title="Earned badges" icon="star" tone="cream">
+          {badges(explorer).length ? <View style={styles.badges}>
+            {badges(explorer).map((badge) => <View key={badge} style={layout.row}>
+              {badgeArtwork[badge] && <Artwork source={badgeArtwork[badge]} size={27} />}
+              <Text style={[layout.small, layout.grow]}>{badge}</Text>
+            </View>)}
+          </View> : "First badge in progress."}
+        </InfoNote>
         <LearningProgress key={explorer.id} player={explorer} />
       </>}
     </Sheet>
@@ -73,5 +88,6 @@ const styles = StyleSheet.create({
   linkText: { fontSize: 13, fontWeight: "800", color: colors.purpleDark },
   stat: { flex: 1, minWidth: 85, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line, borderRadius: 18, alignItems: "center", padding: 13, gap: 5 },
   statValue: { fontSize: 25, fontWeight: "800", color: colors.purpleDark },
+  badges: { gap: 4 },
 });
 

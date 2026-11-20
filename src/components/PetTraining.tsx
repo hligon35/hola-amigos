@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { InfoNote } from "./InfoPanels";
 import { Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
 import { characterArt, petIdentity, storyIcons } from "../game/artwork";
 import { bond, commands, trainPet } from "../game/adventure";
@@ -119,7 +120,9 @@ export function PetTraining({ player, mission, name, change }: {
     </>}
     {!!notice && <Text accessibilityRole="alert" style={layout.small}>{notice}</Text>}
     {audioError && <Text accessibilityRole="alert" style={layout.small}>Audio is unavailable. You can still read the command.</Text>}
-    <Text style={layout.small}>Commands build your bond without earning learning shells. Your bond stays safe while you’re away.</Text>
+    <InfoNote icon="favorite" title="Build your friendship bond">
+      Commands build your bond without earning learning shells. Your bond stays safe while you’re away.
+    </InfoNote>
   </View>;
 }
 

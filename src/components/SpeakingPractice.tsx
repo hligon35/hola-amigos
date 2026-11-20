@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AppState, Platform } from "react-native";
+import { AppState, Platform, Text } from "react-native";
 import { useFocusEffect } from "expo-router";
 import {
   AudioModule,
@@ -13,7 +13,9 @@ import * as Speech from "expo-speech";
 import { useGameSpeech, stopGameSpeech } from "./useGameSpeech";
 import { playbackSession, recordingSession } from "./audioSession";
 import { speechRecording } from "../game/speech";
-import { Action, Body, Card, Title } from "./ui";
+import { Action, Card, Title } from "./ui";
+import { InfoNote, StatTiles } from "./InfoPanels";
+import { layout } from "./theme";
 export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: string; speechId?: string; audio?: boolean }) {
   const { play: playExample, stop: stopExample } = useGameSpeech(audio);
   const spokenExample = speechRecording({ id: speechId, text: phrase })?.text;
@@ -121,13 +123,14 @@ export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: s
   return (
     <Card>
       <Title>Listen, repeat, compare</Title>
-      <Body>{phrase}</Body>
-      {spokenExample && spokenExample !== phrase && <Body>Spoken example: {spokenExample} Use your own name when you practise.</Body>}
-      <Body>
-        Optional, temporary recording on this device. Nothing is uploaded or
-        included in backups. Listen to yourself; this is not pronunciation
-        scoring.
-      </Body>
+      <InfoNote icon="record-voice-over" title="Your Spanish phrase" tone="lavender">
+        <Text accessibilityLanguage="es-MX" style={layout.section}>{phrase}</Text>
+        {spokenExample && spokenExample !== phrase && <>
+          <Text style={layout.small}>Spoken example</Text>
+          <Text accessibilityLanguage="es-MX" style={layout.section}>{spokenExample}</Text>
+          <Text style={layout.small}>Use your own name when you practise.</Text>
+        </>}
+      </InfoNote>
       <Action
         label="Hear the example"
         icon="volume-up"
@@ -138,11 +141,12 @@ export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: s
         }}
       />
       {!consent && (
-        <Action
-          label="Enable microphone practice for this session"
-          icon="mic"
-          onPress={() => setConsent(true)}
-        />
+        <>
+          <InfoNote icon="lock-outline" title="Recording is optional" tone="cream">
+            Clips stay on this device for this session. They are never uploaded or included in backups. You can listen back without a pronunciation score. Recording is never required for progress.
+          </InfoNote>
+          <Action label="Enable microphone practice for this session" icon="mic" onPress={() => setConsent(true)} />
+        </>
       )}
       {consent && (
         <Action
@@ -194,9 +198,8 @@ export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: s
         />
       )}
       {(status.isRecording ? status.durationMillis : clipMs) > 0 && (
-        <Body>
-          Clip: {Math.max(1, Math.min(30, Math.round((status.isRecording ? status.durationMillis : clipMs) / 1000)))} seconds
-        </Body>
+        <StatTiles stats={[{ label: status.isRecording ? "Recording time" : "Clip length",
+          value: `${Math.max(1, Math.min(30, Math.round((status.isRecording ? status.durationMillis : clipMs) / 1000)))} s` }]} />
       )}
       {!status.isRecording && (uri || fileCount > 0) && (
         <>
@@ -234,9 +237,9 @@ export function SpeakingPractice({ phrase, speechId, audio = true }: { phrase: s
           />
         </>
       )}
-      <Body>
-        {message || "Recording is optional and never required for progress."}
-      </Body>
+      {!!message && <InfoNote icon="info-outline">
+        <Text accessibilityLiveRegion="polite" style={layout.small}>{message}</Text>
+      </InfoNote>}
     </Card>
   );
 }

@@ -5,6 +5,7 @@ import { navigation } from "../game/artwork";
 import { useGame } from "../game/store";
 import { Artwork } from "./Artwork";
 import { DisclosureRow } from "./SettingsRow";
+import { FactRows } from "./InfoPanels";
 import { colors, layout } from "./theme";
 import { Action } from "./ui";
 
@@ -96,10 +97,10 @@ function NativeUpdatePanel() {
       </View>
     </> : <Action label={working ? "Working…" : "Check for an update"} disabled={working} onPress={() => { void check(); }} />)}
     <DisclosureRow label="Build details" expanded={detailsOpen} onPress={() => setDetailsOpen(!detailsOpen)} />
-    {detailsOpen && <View style={styles.details}>
-      <Text style={layout.small}>Channel: {Updates.channel ?? "development"}</Text>
-      <Text style={layout.small}>Runtime: {Updates.runtimeVersion ?? "not configured"}</Text>
-    </View>}
+    {detailsOpen && <FactRows facts={[
+      { label: "Channel", value: Updates.channel ?? "development" },
+      { label: "Runtime", value: Updates.runtimeVersion ?? "Not configured" },
+    ]} />}
   </View>;
 }
 
@@ -107,5 +108,4 @@ const styles = StyleSheet.create({
   card: { gap: 7, padding: 12, borderRadius: 17, borderWidth: 1, borderColor: "#e2d8ed", backgroundColor: colors.lavender },
   actions: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   stackedActions: { gap: 6 },
-  details: { gap: 3, paddingHorizontal: 10 },
 });

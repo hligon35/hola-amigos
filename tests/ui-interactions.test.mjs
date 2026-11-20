@@ -314,15 +314,26 @@ test("compact learning and team panels keep details and eligible rewards availab
   await act(async () => { renderer = create(tree(seed, React.createElement(Journey))); });
   await act(async () => action(renderer, "Learning progress →").props.onPress());
   assert.match(text(renderer), /Chapters complete/);
-  assert.doesNotMatch(text(renderer), /Still needed:/);
+  assert.doesNotMatch(text(renderer), /Still needed/);
   await act(async () => press(renderer, "Difficulty details").props.onPress());
-  assert.match(text(renderer), /Still needed:/);
+  assert.match(text(renderer), /Still needed/);
+  assert.match(text(renderer), /How to earn learning shells/);
+  assert.match(text(renderer), /First correct answer\s+Without help/);
   await act(async () => press(renderer, "Skill mastery").props.onPress());
   assert.match(text(renderer), /Cove Explorer\s+skill groups/);
+  assert.doesNotMatch(text(renderer), /0 \/ 3 review days/);
+  await act(async () => press(renderer, "A friend at the dock").props.onPress());
+  assert.match(text(renderer), /0 \/ 3 review days/);
+  await act(async () => press(renderer, "Close panel").props.onPress());
   await act(async () => renderer.unmount());
 
   route = "/family";
   await act(async () => { renderer = create(tree(seed, React.createElement(Family))); });
+  await act(async () => press(renderer, "Learning details for Aubrey").props.onPress());
+  assert.match(text(renderer), /Shop shells/);
+  assert.match(text(renderer), /Practice history/);
+  assert.match(text(renderer), /Earned badges/);
+  await act(async () => press(renderer, "Close panel").props.onPress());
   await act(async () => action(renderer, "Team discoveries").props.onPress());
   assert.doesNotMatch(text(renderer), /recover a story map page/);
   await act(async () => press(renderer, "Cove Explorer, 0 / 2 explorers ready").props.onPress());
@@ -666,8 +677,9 @@ test("typed and sentence challenges keep their check controls inside the story p
 
 test("speaking studio records, plays back with the ringer switch on silent, and handles repeat takes", async () => {
   const Speaking = require("../src/app/speaking.tsx").default;
+  const { StatTiles } = require("../src/components/InfoPanels.tsx");
   params = { id: "a" }; route = "/speaking"; audioModes.length = 0;
-  const clip = (renderer) => renderer.root.findAllByType("Text").map((n) => n.children.filter((c) => typeof c !== "object").join("")).find((s) => s.startsWith("Clip:"));
+  const clip = (renderer) => renderer.root.findByType(StatTiles).props.stats[0];
   const seed = emptySave(); seed.players = [createPlayer("Aubrey", "a")];
   seed.players[0].skills[skillKey("dock", "hello")] = { ...emptyProgress(), correct: 1 };
   let renderer;
@@ -677,11 +689,11 @@ test("speaking studio records, plays back with the ringer switch on silent, and 
     await act(async () => { action(renderer, "Record up to 30 seconds").props.onPress(); await flush(); });
     assert.deepEqual(audioModes.at(-1), { playsInSilentMode: true, allowsRecording: true });
     assert.ok(text(renderer).includes("Recording. Stop whenever you are ready."), `take ${take} records`);
-    assert.equal(clip(renderer), "Clip: 2 seconds");
+    assert.deepEqual(clip(renderer), { label: "Recording time", value: "2 s" });
     await act(async () => { action(renderer, "Stop recording").props.onPress(); await flush(); });
     assert.deepEqual(audioModes.at(-1), { playsInSilentMode: true, allowsRecording: false }, "playback stays audible on silent");
     assert.ok(text(renderer).includes("Ready to play back"));
-    assert.equal(clip(renderer), "Clip: 2 seconds", "the clip length survives stopping");
+    assert.deepEqual(clip(renderer), { label: "Clip length", value: "2 s" }, "the clip length survives stopping");
     await act(async () => { action(renderer, "Play my recording").props.onPress(); await flush(); });
     assert.equal(clipPlayer.sources.at(-1), `file:///take-${take}.m4a`, `take ${take} plays its own file`);
     assert.equal(clipPlayer.plays, take);

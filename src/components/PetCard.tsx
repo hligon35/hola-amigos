@@ -10,6 +10,7 @@ import { PetTraining } from "./PetTraining";
 import { ButtonRow } from "./SettingsRow";
 import { Sheet } from "./Sheet";
 import { ActivityCard } from "./CompactCards";
+import { InfoNote } from "./InfoPanels";
 import { colors, layout } from "./theme";
 import { activities, activityIcons, bedArt, outfitArt, shopArt } from "../game/artwork";
 import { activeCareRequest, answerPetCare, careBonus, careDailyLimit, careNeeds, careQuestions, careWindowMs, dayKey, isCorrectCareAnswer, type Pet, type Player } from "../game/model";
@@ -73,10 +74,15 @@ export function PetCard({
         />
         <View style={{ alignItems: "center", gap: 4 }}><Title>{pet.name}</Title><Text style={layout.small}>A happy friend, even when you’re away.</Text></View>
         <View style={layout.spread}><Text style={layout.section}>A little care</Text><Text style={layout.small}>{offered} / {careDailyLimit} chances today</Text></View>
-        {requested ? <View style={layout.spread}>
-          <Text accessibilityLiveRegion="polite" style={[layout.small, layout.grow]}>{pet.name} would like to {requested === "food" ? "have a snack" : requested}. Earn {careBonus} shop shells.</Text>
-          <Text accessibilityLabel={`${seconds} seconds left`} style={{ color: colors.purpleDark, fontWeight: "800", fontVariant: ["tabular-nums"] }}>{seconds}s</Text>
-        </View> : <Text style={layout.small}>{offered >= careDailyLimit ? "All care chances have appeared today." : "Look for the Pets badge when a friend asks for care."}</Text>}
+        {requested ? <InfoNote tone="cream" icon="pets">
+          <View style={layout.spread}>
+            <View style={layout.grow}>
+              <Text accessibilityLiveRegion="polite" style={layout.section}>{pet.name} would like to {requested === "food" ? "have a snack" : requested}.</Text>
+              <Text style={layout.small}>Earn {careBonus} shop shells.</Text>
+            </View>
+            <Text accessibilityLabel={`${seconds} seconds left`} style={{ color: colors.purpleDark, fontWeight: "800", fontVariant: ["tabular-nums"] }}>{seconds}s</Text>
+          </View>
+        </InfoNote> : <Text style={layout.small}>{offered >= careDailyLimit ? "All care chances have appeared today." : "Look for the Pets badge when a friend asks for care."}</Text>}
         <View style={{ flexDirection: "row", gap: 8 }}>
           {careNeeds.map((need) => {
             const pending = requested === need;
@@ -98,7 +104,7 @@ export function PetCard({
         </View>
         {activity && selected && request && (
           <>
-            <Body>{selected.prompt}</Body>
+            <InfoNote title={selected.prompt} tone="lavender" icon="school" />
             {options.map((choice) => (
               <Action
                 key={choice}
@@ -125,7 +131,7 @@ export function PetCard({
             ))}
             {audio && <Action label="Hear a hint" icon="volume-up" secondary
               onPress={() => { void play({ id: selected.recording, text: selected.spanish, voice: "lesson-a", language: "es-MX" }); }} />}
-            {hint ? <Text accessibilityLiveRegion="polite" style={layout.small}>Listen for or look for “{selected.correct}”.</Text>
+            {hint ? <InfoNote icon="lightbulb-outline"><Text accessibilityLiveRegion="polite" style={layout.small}>Listen for or look for “{selected.correct}”.</Text></InfoNote>
               : !!lastChoice && <ButtonRow label="Show a hint" onPress={() => setHint(true)} />}
           </>
         )}
@@ -134,7 +140,9 @@ export function PetCard({
             <Body>{answer}</Body>
           </FeedbackPanel>
         )}
-        {openedAt !== undefined && !request && <Text accessibilityLiveRegion="polite" style={layout.small}>This care chance ended. Another may pop up later.</Text>}
+        {openedAt !== undefined && !request && <InfoNote tone="cream" icon="schedule">
+          <Text accessibilityLiveRegion="polite" style={layout.small}>This care chance ended. Another may pop up later.</Text>
+        </InfoNote>}
         <ActivityCard title="Learn together" subtitle="Spanish commands & your friendship bond" source={activityIcons.learnTogether} onPress={() => setPanel("training")} />
         <ActivityCard title="Name & wardrobe" subtitle={`${getMission(pet.mission)?.pet} · ${pet.bed}`} source={activityIcons.nameWardrobe} onPress={() => setPanel("wardrobe")} />
         <Sheet visible={panel === "training"} title={`Learn with ${pet.name}`} headingArt={activityIcons.learnTogether} onClose={() => setPanel(null)}>

@@ -19,6 +19,7 @@ import { Exercise } from "../components/Exercise";
 import { Wallet } from "../components/Playful";
 import { StoryPanel, StoryScene } from "../components/StoryScene";
 import { FloatingCompanion } from "../components/FloatingCompanion";
+import { InfoNote } from "../components/InfoPanels";
 import { layout } from "../components/theme";
 
 export default function Mission() {
@@ -75,14 +76,12 @@ export default function Mission() {
         <StoryPanel>
           <Title>A new friend is home!</Title>
           <Wallet coins={p.coins} />
-          <Body>
-            {earned
-              ? `+${earned} rescue bonus shells!`
-              : "A lovely adventure together!"}
-          </Body>
-          {r.completed && <Text style={layout.small}>
-            {`${m.pet} has a cozy home in your sanctuary. First-time rescues earn ${m.reward} bonus shells for the shop. Learning shells are earned separately through answers and scheduled reviews.`}
-          </Text>}
+          <InfoNote tone="cream" icon="pets" title={earned ? `+${earned} rescue bonus shells!` : "A lovely adventure together!"}>
+            {r.completed && `${m.pet} has a cozy home in your sanctuary. The first rescue earns ${m.reward} shop shells.`}
+          </InfoNote>
+          {r.completed && <InfoNote icon="school" title="Learning shells">
+            Earned separately through answers and scheduled reviews.
+          </InfoNote>}
           <Action
             label="Visit sanctuary"
             icon="pets"

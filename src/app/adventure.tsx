@@ -6,6 +6,7 @@ import { Artwork } from "../components/Artwork";
 import { PageHeading } from "../components/CompactCards";
 import { Glyph } from "../components/Glyph";
 import { FloatingCompanion } from "../components/FloatingCompanion";
+import { InfoNote } from "../components/InfoPanels";
 import { Progress } from "../components/Playful";
 import { colors, layout } from "../components/theme";
 import { useGame } from "../game/store";
@@ -148,7 +149,9 @@ function DiscoveryCard({ chapter, explorer, wide, onAnswer }: {
         })}
       </View>
       {status === "Locked" ? <>
-        <Body>Complete this chapter’s lessons and recover the previous map page to unlock this discovery.</Body>
+        <InfoNote icon="lock-outline" tone="cream" title="To unlock this discovery">
+          Complete this chapter’s lessons and recover the previous map page.
+        </InfoNote>
         <Action label="Discovery locked" secondary disabled onPress={() => {}} />
       </> : recovered ? <View style={styles.reward} accessibilityLiveRegion="polite">
         <Text accessibilityRole="header" style={layout.section}>Page recovered!</Text>
@@ -163,7 +166,9 @@ function DiscoveryCard({ chapter, explorer, wide, onAnswer }: {
           </View>
           {explorer.training?.[chapter.id]?.includes("search") && <Action
             secondary label="Ask your pet to scout · Busca la pelota" onPress={() => setScouted(true)} />}
-          {scouted && <Body>Your pet found a clue: {scene.answer.replaceAll("{name}", explorer.name)}</Body>}
+          {scouted && <InfoNote icon="lightbulb-outline" tone="cream" title="Your pet found a clue">
+            <Text accessibilityLanguage="es-MX" style={layout.section}>{scene.answer.replaceAll("{name}", explorer.name)}</Text>
+          </InfoNote>}
           <View style={styles.answers}>
             {scene.choices.map((choice) => <Action key={choice} secondary label={choice.replaceAll("{name}", explorer.name)}
               onPress={() => {
