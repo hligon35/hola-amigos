@@ -5,7 +5,6 @@ import { Action, Body, Screen } from "../components/ui";
 import { Artwork } from "../components/Artwork";
 import { PageHeading } from "../components/CompactCards";
 import { Glyph } from "../components/Glyph";
-import { FloatingCompanion } from "../components/FloatingCompanion";
 import { InfoNote } from "../components/InfoPanels";
 import { Progress } from "../components/Playful";
 import { colors, layout } from "../components/theme";
@@ -111,7 +110,6 @@ function FriendshipMap({ explorer, mission, onAnswer }: {
     </View>
     <DiscoveryCard key={chapter.id} chapter={chapter} explorer={explorer} wide={wide}
       onAnswer={(step, choice) => onAnswer(chapter.id, step, choice)} />
-    <FloatingCompanion player={explorer} inline />
     <Action label="Return to journey" secondary icon="explore" onPress={() => router.replace({ pathname: "/journey", params: { id: explorer.id } })} />
   </Screen>;
 }

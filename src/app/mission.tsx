@@ -18,7 +18,6 @@ import { chapterBeat, speciesFor, type StoryBeat } from "../game/story";
 import { Exercise } from "../components/Exercise";
 import { Wallet } from "../components/Playful";
 import { StoryPanel, StoryScene } from "../components/StoryScene";
-import { FloatingCompanion } from "../components/FloatingCompanion";
 import { InfoNote } from "../components/InfoPanels";
 import { layout } from "../components/theme";
 
@@ -34,6 +33,7 @@ export default function Mission() {
   const [earned, setEarned] = useState(0);
   const [round, setRound] = useState(0);
   const [opened, setOpened] = useState(false);
+  const [paused, setPaused] = useState(false);
   if (!ready)
     return (
       <Screen resetKey={`${mission}/${round}/${finished}`}>
@@ -66,9 +66,8 @@ export default function Mission() {
     <StoryScene mission={mission} title={m.title} beat={beat} progress={finished ? m.challenges.length : r.step + Number(r.solved)}
       total={m.challenges.length} pet={pet} petName={m.pet} explorer={explorerArt(p.name, p.avatar)}
       companion={companionIdentity(p.companion)} stage={extra.stage && worldArt(mission, extra.stage)}
-      found={extra.found} onExit={exit} />
+      found={extra.found} paused={paused} onPauseChange={setPaused} onExit={exit} />
   );
-  const companion = <FloatingCompanion inline player={p} />;
   if (finished)
     return (
       <Screen immersive resetKey={`${mission}/${round}/${finished}`}>
@@ -106,7 +105,6 @@ export default function Mission() {
         <StoryPanel>
           <Text style={layout.eyebrow}>{m.place.toUpperCase()}</Text>
           <Text accessibilityRole="header" style={layout.section}>{m.story}</Text>
-          {companion}
           <Action label="Begin adventure" artwork={storyIcons.continueStory} onPress={() => setOpened(true)} />
         </StoryPanel>
       </Screen>
@@ -127,7 +125,7 @@ export default function Mission() {
         solved={r.solved}
         mission={mission}
         scene={(beat) => scene(beat, { found: lessonArt(mission, q.id) })}
-        companionSlot={companion}
+        paused={paused}
         onHelp={() => change((x) => help(x, mission))}
         onAnswer={(ok) => change((x) => answer(x, ok, mission))}
         onNext={() => {

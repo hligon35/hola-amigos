@@ -78,7 +78,7 @@ test("every chapter plays as an immersive story scene across opening, discovery,
         assert.ok(html.includes(m.title), `${m.id}: title`);
         assert.match(html, /Rescue progress/);
         assert.equal((html.match(/role="tab"/g) ?? []).length, 0, `${m.id}: the scene replaces app chrome`);
-        for (const label of ["Pause adventure", "Replay dialogue", "Turn spoken audio off", "Talk to Coral axolotl", "Switch explorer, currently Lake’lynn"]) assert.ok(html.includes(label), `${m.id}: ${label}`);
+        for (const label of ["Pause adventure", "Replay dialogue", "Turn spoken audio off", "Switch explorer, currently Lake’lynn"]) assert.ok(html.includes(label), `${m.id}: ${label}`);
         if (step === 0 && !solved) {
           assert.match(html, /Begin adventure/);
           assert.ok(html.includes(`aria-label="${m.title}"`), `${m.id}: opening vignette`);
@@ -166,7 +166,7 @@ test("rescued pets render care controls and lessons retain navigation and floati
   const focused = renderToStaticMarkup(React.createElement(ExplorerProvider, null, React.createElement(AppShell, null, "Lesson")));
   assert.match(focused, /Pause adventure/);
   assert.equal((focused.match(/role="tab"/g) ?? []).length, 5);
-  assert.match(focused, /Talk to Coral axolotl/);
+  assert.doesNotMatch(focused, /for a hint/);
 });
 
 
@@ -195,10 +195,10 @@ test("onboarding skips the old explorer picker and returning players resume thei
 test("settings use named switches and preserve current values", () => {
   reset();
   const html = render("settings", "/settings");
-  for (const label of ["Game sounds", "Gentle haptics", "Spoken audio", "Reduce motion", "Optional AI responses"]) {
+  for (const label of ["Game sounds", "Gentle haptics", "Spoken audio", "Reduce motion", "English help", "Optional AI responses"]) {
     assert.ok(html.includes(`aria-label="${label}"`), label);
   }
-  assert.equal((html.match(/role="switch"/g) ?? []).length, 5);
+  assert.equal((html.match(/role="switch"/g) ?? []).length, 6);
   assert.match(html, /5 challenges per day/);
 });
 

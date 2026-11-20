@@ -1,15 +1,16 @@
 import { useState, type ReactNode } from "react";
 import { router, usePathname } from "expo-router";
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useGame } from "../game/store";
-import { pendingPetCare } from "../game/model";
+import { companions, pendingPetCare } from "../game/model";
 import { activeTab, explorerDestination, parentRoute, tabs } from "../game/navigation";
 import { characterArt, companionIdentity, explorerArt, navigation, storyIcons } from "../game/artwork";
 import { useExplorerId } from "./ExplorerProvider";
 import { Artwork } from "./Artwork";
 import { Sheet } from "./Sheet";
 import { FloatingCompanion } from "./FloatingCompanion";
+import { useCompanion } from "./CompanionProvider";
 import { ButtonRow } from "./SettingsRow";
 import { useKeyboardVisible } from "./useKeyboardVisible";
 import { colors, layout } from "./theme";
@@ -27,7 +28,8 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
   const p = id ? player(id) : undefined;
   const pendingCare = pendingPetCare(p);
   const careLabel = pendingCare === 1 ? "1 pet needs care" : `${pendingCare} pets need care`;
-  const [profiles, setProfiles] = useState(false);
+  const [profiles, setProfiles] = useState<"explorers" | "companions" | null>(null);
+  const hint = useCompanion();
   const keyboard = useKeyboardVisible();
   const insets = useSafeAreaInsets();
   const current = activeTab(path);
@@ -44,30 +46,46 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
   );
   const explorerButton = !!save.players.length && (
     <Pressable accessibilityRole="button" accessibilityLabel={p ? `Switch explorer, currently ${p.name}` : "Explorers"}
-      onPress={() => setProfiles(true)} style={styles.profile}>
+      onPress={() => setProfiles("explorers")} style={styles.profile}>
       {p && <Artwork source={explorerArt(p.name, p.avatar) ?? characterArt(companionIdentity(p.companion), "happy")!} size={28} />}
       {!p && <Artwork source={storyIcons.chooseExplorer} size={28} />}
       {!mobile && <Text numberOfLines={1} style={styles.profileName}>{p?.name ?? "Explorers"}</Text>}
     </Pressable>
   );
   const explorerPicker = (
-    <Sheet visible={profiles} title="Explorers" headingArt={storyIcons.chooseExplorer} onClose={() => setProfiles(false)}>
-      {save.players.map((explorer) => (
-        <Pressable key={explorer.id} accessibilityRole="button" accessibilityLabel={`Switch to ${explorer.name}`} accessibilityState={{ selected: explorer.id === p?.id }} aria-pressed={explorer.id === p?.id}
-          onPress={() => {
-            setProfiles(false);
-            update((value) => value.activeExplorerId === explorer.id ? value : { ...value, activeExplorerId: explorer.id });
-            if (explorer.id !== p?.id || !explorer.avatar) router.replace(explorerDestination(explorer));
-          }}
-          style={[styles.explorer, explorer.id === p?.id && styles.selected]}>
-          <Artwork source={explorerArt(explorer.name, explorer.avatar) ?? characterArt(companionIdentity(explorer.companion), "happy")!} size={60} />
-          <View style={layout.grow}><Text style={layout.section}>{explorer.name}</Text><Text style={layout.small}>{explorer.pets.length} friends · {explorer.coins} shells</Text></View>
-          <Glyph name={explorer.id === p?.id ? "check-circle" : "arrow-forward"} size={22} color={colors.purpleDark} />
-        </Pressable>
-      ))}
-      {p && <ButtonRow label="Change my character" icon="face" onPress={() => { setProfiles(false); router.push({ pathname: "/characters", params: { id: p.id } }); }} />}
-      {save.players.length < 12 && <ButtonRow label="Add another explorer" artwork={storyIcons.chooseExplorer}
-        onPress={() => { setProfiles(false); router.push({ pathname: "/characters", params: { add: "1" } }); }} />}
+    <Sheet visible={profiles !== null} title={profiles === "companions" ? "Choose your companion" : "Explorers"}
+      headingArt={storyIcons.chooseExplorer} onClose={() => setProfiles(null)}>
+      {profiles === "companions" && p ? <>
+        {companions.map((companion) => (
+          <ButtonRow key={companion} label={companion} artwork={characterArt(companionIdentity(companion), "happy")}
+            selected={p.companion === companion} onPress={() => {
+              update((value) => ({ ...value, players: value.players.map((explorer) => explorer.id === p.id ? { ...explorer, companion } : explorer) }));
+              setProfiles("explorers");
+            }} />
+        ))}
+        <ButtonRow label="Back to explorers" icon="arrow-back" onPress={() => setProfiles("explorers")} />
+      </> : <>
+        {save.players.map((explorer) => (
+          <Pressable key={explorer.id} accessibilityRole="button" accessibilityLabel={`Switch to ${explorer.name}`} accessibilityState={{ selected: explorer.id === p?.id }} aria-pressed={explorer.id === p?.id}
+            onPress={() => {
+              setProfiles(null);
+              update((value) => value.activeExplorerId === explorer.id ? value : { ...value, activeExplorerId: explorer.id });
+              if (explorer.id !== p?.id || !explorer.avatar) router.replace(explorerDestination(explorer));
+            }}
+            style={[styles.explorer, explorer.id === p?.id && styles.selected]}>
+            <Artwork source={explorerArt(explorer.name, explorer.avatar) ?? characterArt(companionIdentity(explorer.companion), "happy")!} size={60} />
+            <View style={layout.grow}><Text style={layout.section}>{explorer.name}</Text><Text style={layout.small}>{explorer.pets.length} friends · {explorer.coins} shells</Text></View>
+            <Glyph name={explorer.id === p?.id ? "check-circle" : "arrow-forward"} size={22} color={colors.purpleDark} />
+          </Pressable>
+        ))}
+        {p && <>
+          <ButtonRow label="Change my character" icon="face" onPress={() => { setProfiles(null); router.push({ pathname: "/characters", params: { id: p.id } }); }} />
+          <ButtonRow label="Change companion" description={p.companion}
+            artwork={characterArt(companionIdentity(p.companion), "happy")} onPress={() => setProfiles("companions")} />
+        </>}
+        {save.players.length < 12 && <ButtonRow label="Add another explorer" artwork={storyIcons.chooseExplorer}
+          onPress={() => { setProfiles(null); router.push({ pathname: "/characters", params: { add: "1" } }); }} />}
+      </>}
     </Sheet>
   );
   if (immersive)
@@ -83,6 +101,12 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
         {explorerButton}
       </View>}
       {children}
+      {focusedLesson && p && hint && <KeyboardAvoidingView pointerEvents="box-none" style={styles.helperLayer}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <View pointerEvents="box-none" style={{ alignItems: "flex-end", marginRight: Math.max(insets.right, (width - 740) / 2) + 12, marginBottom: insets.bottom + 12 }}>
+          <FloatingCompanion key={`${p.id}/${hint.owner}`} companion={p.companion} hint={hint} />
+        </View>
+      </KeyboardAvoidingView>}
       {explorerPicker}
     </SafeAreaView>;
   return (
@@ -123,12 +147,7 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
           </Pressable>
         </View>
       )}
-      <View style={{ flex: 1, minHeight: 0 }}>
-        {children}
-        {showNav && !["/sanctuary", "/adventure", "/family"].includes(path) && <View pointerEvents="box-none" style={{ position: "absolute", bottom: 12, right: Math.max(12, (width - 740) / 2 + 12), zIndex: 20 }}>
-          <FloatingCompanion key={p.id} player={p} />
-        </View>}
-      </View>
+      <View style={styles.content}>{children}</View>
       {showNav && (
         <View accessibilityRole="tablist" style={[styles.nav, { paddingBottom: Math.max(insets.bottom, 8) }]}>
           {tabs.map((tab) => (
@@ -153,6 +172,8 @@ export function AppShell({ children, immersive = false }: { children: ReactNode;
 
 const styles = StyleSheet.create({
   shell: { flex: 1, minHeight: 0, backgroundColor: colors.paper },
+  content: { flex: 1, minHeight: 0 },
+  helperLayer: { ...StyleSheet.absoluteFill, justifyContent: "flex-end", zIndex: 20 },
   header: { width: "100%", maxWidth: 740, alignSelf: "center", paddingHorizontal: 16, paddingVertical: 9, minHeight: 65, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
   brand: { fontSize: 20, fontWeight: "900", letterSpacing: -0.7, color: colors.ink },
   brandCenter: { flex: 1, minHeight: 44, alignItems: "center", justifyContent: "center" },

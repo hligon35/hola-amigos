@@ -23,7 +23,7 @@ type Control = { label: string; onPress: () => void; disabled?: boolean; muted?:
  * The cinematic half of a chapter: the chapter background, characters, the current speech bubble
  * and scene controls. Progress pans the camera and brings the pet closer; correct answers light the scene.
  */
-export function StoryScene({ mission, title, beat, progress, total, pet, petName, explorer, companion, stage, found, onExit }: {
+export function StoryScene({ mission, title, beat, progress, total, pet, petName, explorer, companion, stage, found, paused, onPauseChange, onExit }: {
   mission: string; title: string; beat: StoryBeat; progress: number; total: number;
   /** Posed character identity for the chapter pet. */
   pet?: string; petName: string; explorer?: ImageSourcePropType;
@@ -33,6 +33,8 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
   stage?: ImageSourcePropType;
   /** Lesson object revealed when an answer succeeds. */
   found?: ImageSourcePropType;
+  paused: boolean;
+  onPauseChange: (paused: boolean) => void;
   onExit: () => void;
 }) {
   const { save, update } = useGame();
@@ -41,7 +43,6 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
   const { play, stop } = useGameSpeech(audio);
   const [speakingKey, setSpeakingKey] = useState("");
   const [failedKey, setFailedKey] = useState("");
-  const [paused, setPaused] = useState(false);
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const keyboard = useKeyboardVisible();
@@ -124,7 +125,7 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
   );
   const controls = (
     <View style={[styles.topBar, stage ? styles.stageControls : styles.liveControls]}>
-      <SceneControl label="Pause adventure" source={storyIcons.pauseAdventure} onPress={() => { stop(); setPaused(true); }} />
+      <SceneControl label="Pause adventure" source={storyIcons.pauseAdventure} onPress={() => { stop(); onPauseChange(true); }} />
       <View style={styles.titlePill}>
         <Text numberOfLines={1} style={styles.title}>{title}</Text>
         <View accessible accessibilityRole="progressbar" accessibilityLabel="Rescue progress"
@@ -181,11 +182,11 @@ export function StoryScene({ mission, title, beat, progress, total, pet, petName
       {!stage && dialogue}
       {!stage && controls}
 
-      <Sheet visible={paused} title="Adventure paused" onClose={() => setPaused(false)}>
+      <Sheet visible={paused} title="Adventure paused" onClose={() => onPauseChange(false)}>
         <Text style={styles.pauseText}>Your progress is saved after every answer.</Text>
-        <ButtonRow label="Keep playing" icon="arrow-forward" onPress={() => setPaused(false)} />
+        <ButtonRow label="Keep playing" icon="arrow-forward" onPress={() => onPauseChange(false)} />
         <ButtonRow label="Exit adventure" description="Return to your journey map" icon="logout"
-          onPress={() => { setPaused(false); onExit(); }} />
+          onPress={() => { onPauseChange(false); onExit(); }} />
       </Sheet>
     </View>
   );

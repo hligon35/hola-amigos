@@ -14,7 +14,6 @@ import { activityIcons, artwork, characterArt, navigation } from "../game/artwor
 import { useGame } from "../game/store";
 import { activeCareRequest, careQuestions, type Player } from "../game/model";
 import { CareBadge } from "../components/CareBadge";
-import { FloatingCompanion } from "../components/FloatingCompanion";
 
 export default function Sanctuary() {
   const { id, fromLesson } = useLocalSearchParams<{ id: string; fromLesson?: string }>();
@@ -59,7 +58,6 @@ function SanctuaryContent({ p, fromLesson }: { p: Player; fromLesson: boolean })
     </Card>}
     <ActivityCard title="A cozy little home" subtitle="Bed, outfits & decorations" source={activityIcons.cozyHome} onPress={() => setPanel("home")} />
     <ActivityCard title="Shop & decorate" subtitle="Little treasures for your earned shells" source={activityIcons.shopDecorate} onPress={() => setPanel("shop")} />
-    <FloatingCompanion player={p} inline />
     <Sheet visible={panel === "home"} title="Home, sweet sanctuary" headingArt={activityIcons.cozyHome} onClose={() => setPanel(null)}>
       <SanctuaryScene player={p} selected={active?.mission ?? ""} onSelect={(mission) => { setSelectedPet(mission); setPanel(null); }} onDecorate={() => setPanel("shop")} />
     </Sheet>

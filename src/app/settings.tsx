@@ -7,8 +7,12 @@ import { Body, Card, Screen, Title, s } from "../components/ui";
 import { useGame } from "../game/store";
 import { UpdatePanel } from "../components/UpdatePanel";
 import { decode } from "../game/model";
+import { resumeExplorer } from "../game/navigation";
+import { useExplorerId } from "../components/ExplorerProvider";
 export default function Settings() {
-  const { save, update, ready } = useGame();
+  const { save, update, ready, player } = useGame();
+  const id = useExplorerId();
+  const explorer = (id ? player(id) : undefined) ?? resumeExplorer(save);
   const [backup, setBackup] = useState("");
   const [restore, setRestore] = useState("");
   const [confirm, setConfirm] = useState(false);
@@ -33,6 +37,10 @@ export default function Settings() {
           ["reducedMotion", "Reduce motion", "Keep animations still and transitions simple."],
         ] as const).map(([key, label, description]) => <ToggleRow key={key} label={label} description={description} compact
           value={save.settings[key]} onValueChange={(value) => update((v) => ({ ...v, settings: { ...v.settings, [key]: value } }))} />)}
+        {explorer && <ToggleRow label="English help" compact description={`Show translations and English guidance for ${explorer.name}.`}
+          value={explorer.guided} onValueChange={(guided) => update((v) => ({
+            ...v, players: v.players.map((p) => p.id === explorer.id ? { ...p, guided } : p),
+          }))} />}
         <SettingRow label="Daily practice" description="Different challenges per day">
           <View style={{ flexDirection: "row", gap: 3 }}>
             {[3, 5, 8].map((goal) => <Pressable key={goal} accessibilityRole="button" accessibilityLabel={`${goal} challenges per day`}

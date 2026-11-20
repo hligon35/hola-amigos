@@ -152,6 +152,9 @@ test("the header menu switches explorers during a lesson and is the entry point 
   let renderer;
   await act(async () => { renderer = create(tree(seed, React.createElement(AppShell, { immersive: true }, "Lesson"))); });
   await act(async () => press(renderer, "Switch explorer, currently Aubrey").props.onPress());
+  await act(async () => press(renderer, "Change companion").props.onPress());
+  await act(async () => press(renderer, "Moon axolotl").props.onPress());
+  assert.deepEqual(latest.players.map(({ companion }) => companion), ["Moon axolotl", "Coral axolotl"]);
   await act(async () => press(renderer, "Switch to Lake").props.onPress());
   assert.deepEqual(navigation.at(-1), { pathname: "/journey", params: { id: "b" } });
   assert.equal(latest.activeExplorerId, "b");
@@ -164,11 +167,15 @@ test("the header menu switches explorers during a lesson and is the entry point 
 });
 
 test("settings switches and trailing daily-goal controls write the actual saved preferences", async () => {
-  const seed = emptySave(); seed.players = [createPlayer("Roldy", "a")];
+  const seed = emptySave(); seed.players = [createPlayer("Roldy", "a"), createPlayer("Lake", "b")];
   params = { id: "a" }; route = "/settings";
   let renderer;
   await act(async () => { renderer = create(tree(seed, React.createElement(Settings))); });
   const toggle = (label) => renderer.root.findAllByType("Switch").find((n) => n.props.accessibilityLabel === label);
+  const guided = seed.players[0].guided;
+  await act(async () => toggle("English help").props.onValueChange(!guided));
+  assert.equal(latest.players[0].guided, !guided);
+  assert.equal(latest.players[1].guided, seed.players[1].guided);
   await act(async () => toggle("Spoken audio").props.onValueChange(false));
   assert.equal(latest.settings.audio, false);
   await act(async () => toggle("Reduce motion").props.onValueChange(true));
@@ -188,8 +195,8 @@ test("floating companion exposes the current clue only after a tap and records h
   const clues = [];
   function Lesson({ q }) {
     const game = React.useContext(Store);
-    return React.createElement(Screen, null, React.createElement(Exercise, {
-      key: q.id, q, name: "Roldy", guided: false, review: true, mission: "dock",
+    return React.createElement(Screen, { immersive: true }, React.createElement(Exercise, {
+      key: q.id, q, name: "Roldy", guided: false, review: true, mission: "dock", scene: () => null,
       onHelp: () => { clues.push(q.id); game.update((v) => ({ ...v, players: v.players.map((p) => help(p, "dock")) })); },
       onAnswer() {}, onNext() {},
     }));
@@ -198,17 +205,21 @@ test("floating companion exposes the current clue only after a tap and records h
   const q1 = missions[0].challenges[0];
   const q2 = missions[0].challenges[1];
   await act(async () => { renderer = create(tree(seed, React.createElement(Lesson, { q: q1 }))); });
-  assert.equal(renderer.root.findAllByType("Pressable").filter((n) => n.props.accessibilityRole === "tab").length, 5);
+  assert.equal(renderer.root.findAllByType("Pressable").filter((n) => n.props.accessibilityRole === "tab").length, 0);
   assert.ok(!text(renderer).includes("Your Coral axolotl companion"), "No inline companion card");
-  await act(async () => { press(renderer, "Talk to Coral axolotl. Adventure help and hints").props.onPress(); await flush(); });
+  const helper = () => press(renderer, "Ask Coral axolotl for a hint");
+  await act(async () => helper().props.onPress());
   assert.equal(clues.length, 0, "Opening the companion does not reveal or record a clue");
+  assert.equal(press(renderer, "Change companion"), undefined);
+  assert.doesNotMatch(text(renderer), /English help/);
   await act(async () => press(renderer, "Give me a hint").props.onPress());
   assert.deepEqual(clues, [q1.id]);
   assert.equal(latest.players[0].runs.dock.helped, true);
   assert.ok(text(renderer).includes(q1.hint));
-  assert.equal(press(renderer, "Hint shown").props.disabled, true);
+  assert.equal(press(renderer, "Give me a hint"), undefined);
   await act(async () => renderer.update(tree(seed, React.createElement(Lesson, { q: q2 }))));
-  assert.equal(press(renderer, "Give me a hint").props.disabled, false, "The next question registers its own clue");
+  assert.equal(press(renderer, "Give me a hint"), undefined, "The next question closes the previous hint panel");
+  await act(async () => helper().props.onPress());
   await act(async () => press(renderer, "Give me a hint").props.onPress());
   assert.deepEqual(clues, [q1.id, q2.id]);
   assert.ok(text(renderer).includes(q2.hint));
@@ -628,13 +639,16 @@ test("a chapter plays as a story: opening, teaching, retry, success, pause and e
   const seed = emptySave(); seed.players = [createPlayer("Aubrey", "a")]; seed.players[0].avatar = "aubrey";
   const spoken = () => speechPlayers.map((player) => player.source.uri.replaceAll("\\", "/"));
   let renderer;
+  const helper = () => press(renderer, "Ask Coral axolotl for a hint");
   await act(async () => { renderer = create(tree(seed, React.createElement(Mission))); await flush(); });
+  assert.equal(helper(), undefined);
   assert.ok(!artFiles(renderer).includes("dock-background.png"), "the opening illustration already contains its scenery");
   assert.ok(artFiles(renderer).includes("dock-mission.png"), "opening vignette");
   assert.ok(spoken().at(-1).includes("/speech/pet-dock/welcome-"), "the pet opens the chapter in its recorded voice");
   assert.equal(renderer.root.findAllByType("Pressable").filter((n) => n.props.accessibilityRole === "tab").length, 0);
 
   await act(async () => { action(renderer, "Begin adventure").props.onPress(); await flush(); });
+  assert.equal(helper(), undefined);
   assert.ok(text(renderer).includes("Hola"), "the pet teaches the phrase in its speech bubble");
   assert.ok(artFiles(renderer).includes("dock-background.png"), "live gameplay uses the chapter background");
   assert.ok(!artFiles(renderer).includes("dock-mission.png"));
@@ -643,6 +657,11 @@ test("a chapter plays as a story: opening, teaching, retry, success, pause and e
   assert.ok(spoken().at(-1).endsWith("curriculum/dock/hello.mp3"));
 
   await act(async () => { action(renderer, "Ready to try").props.onPress(); await flush(); });
+  assert.ok(helper());
+  await act(async () => press(renderer, "Pause adventure").props.onPress());
+  assert.equal(helper(), undefined);
+  await act(async () => press(renderer, "Keep playing").props.onPress());
+  assert.ok(helper());
   assert.ok(artFiles(renderer).includes("pet-dock-thinking.png"));
   const check = () => press(renderer, "Check answer");
   const sizes = renderer.root.findAllByType("Pressable").filter((n) => n.props.accessibilityRole === "radio")
@@ -663,6 +682,7 @@ test("a chapter plays as a story: opening, teaching, retry, success, pause and e
   await act(async () => press(renderer, "Hola").props.onPress());
   await act(async () => { check().props.onPress(); await flush(); });
   assert.equal(latest.players[0].runs.dock.solved, true);
+  assert.equal(helper(), undefined);
   assert.ok(artFiles(renderer).includes("pet-dock-celebrate.png"));
   assert.ok(artFiles(renderer).includes("greet.png"), "a correct answer adds the lesson object to the scene");
   assert.ok(spoken().at(-1).includes("/speech/coral/correct-"));

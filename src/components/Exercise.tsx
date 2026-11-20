@@ -40,7 +40,7 @@ export function Exercise({
   review = false,
   nextLabel = "Continue",
   scene,
-  companionSlot,
+  paused = false,
 }: {
   q: Challenge;
   name: string;
@@ -54,7 +54,7 @@ export function Exercise({
   review?: boolean;
   nextLabel?: string;
   scene?: (beat: StoryBeat) => ReactNode;
-  companionSlot?: ReactNode;
+  paused?: boolean;
 }) {
   const { save } = useGame();
   const { play, stop } = useGameSpeech(save.settings.audio);
@@ -74,10 +74,15 @@ export function Exercise({
   const [audioError, setAudioError] = useState("");
   const [spelling, setSpelling] = useState("");
   const submitted = useRef(solved);
+  const answering = phase === "try" && !correct;
+  const revealHint = () => {
+    if (!answering || paused || hint) return;
+    setHint(true);
+    onHelp();
+  };
   useCompanionHint({
-    text: q.hint, used: hint, disabled: correct || phase === "learn", mission,
-    event: correct ? "correct" : attempt ? "retry" : "welcome",
-    onHint: () => { if (!hint && !correct && phase === "try") { setHint(true); onHelp(); } },
+    available: !!scene && answering && !paused,
+    text: personalize(q.hint, name), used: hint, onHint: revealHint,
   });
   const text = (v: string) => personalize(v, name);
   // Choices and word tiles are shuffled once per challenge, and never in the answer's own order.
@@ -223,6 +228,7 @@ export function Exercise({
     <View style={styles.space}>
       {q.kind === "listen" && save.settings.audio && <IconButton label="Listen again" icon="volume-up" onPress={speak} />}
       {q.kind === "sentence" && !!words.length && !correct && <IconButton label="Start sentence again" icon="restart-alt" onPress={() => setWords([])} />}
+      {!scene && answering && !hint && <IconButton label="Show a hint" icon="lightbulb-outline" onPress={revealHint} />}
     </View>
   );
   const learn = (
@@ -245,12 +251,12 @@ export function Exercise({
 
       {!scene && correct && attempt > 0 && <Burst key={attempt} seed={attempt} />}
       {!!spelling && <Text style={styles.note}>Spanish spelling: {spelling}</Text>}
-      {hint && <View style={styles.hint}><Artwork source={storyIcons.hintClue} size={24} /><Text style={[styles.note, { flex: 1 }]}>{q.hint}</Text></View>}
+      {hint && <View style={styles.hint}><Artwork source={storyIcons.hintClue} size={24} /><Text style={[styles.note, { flex: 1 }]}>{text(q.hint)}</Text></View>}
     </>
   );
   const status = phase === "try" && attempt > 0 && (
     <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={[styles.status, { color: correct ? "#16532e" : "#8a3924" }]}>
-      {correct ? "¡Muy bien! You helped your friend!" : "Not quite. Try again, or ask your companion for a clue."}
+      {correct ? "¡Muy bien! You helped your friend!" : scene ? "Not quite. Try again, or ask your companion for a clue." : "Not quite. Try again, or show a hint."}
     </Text>
   );
   const actions = (
@@ -267,13 +273,12 @@ export function Exercise({
             <View style={styles.grow}>{status}</View>
           </>
         )}
-        {companionSlot}
       </View>
       {!!audioError && <Text style={styles.note}>{audioError}</Text>}
     </View>
   );
   const body = <>{phase === "learn" ? learn : tryIt}{actions}</>;
-  if (scene) return <>{scene(beat)}<StoryPanel>{body}</StoryPanel></>;
+  if (scene) return <>{scene(beat)}<StoryPanel>{body}{answering && <View style={styles.helperClearance} />}</StoryPanel></>;
   return <Card>{body}</Card>;
 }
 
@@ -367,5 +372,6 @@ const styles = StyleSheet.create({
   unrevealed: { color: "transparent" },
   status: { flexShrink: 1, fontSize: 15, lineHeight: 21, fontWeight: "800", textAlign: "center" },
   hint: { flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 10, borderRadius: 14, backgroundColor: colors.lavender },
+  helperClearance: { height: 67 },
   actions: { marginTop: "auto", gap: 10 },
 });
